@@ -358,5 +358,61 @@
   "source_page": "https://www.pexels.com/",
   "file_url": "https://static.pexels.com/1/images/meta/safari-pinned-tab.svg",
   "notes": "Official Pexels icon from pexels.com (Safari pinned-tab mask icon): black rounded square with a white 'P'. Pexels now uses black (no longer green). Low contrast on dark tiles."
+ },
+ {
+  "product": "Claude",
+  "file": "claude.svg",
+  "format": "SVG",
+  "source_page": "https://commons.wikimedia.org/wiki/File:Claude_AI_symbol.svg",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Claude_AI_symbol.svg",
+  "notes": "Wikimedia Commons. Added 10 Dec 2026 for the Applied AI course."
+ },
+ {
+  "product": "Microsoft Power Automate",
+  "file": "microsoft-power-automate.svg",
+  "format": "SVG",
+  "source_page": "https://commons.wikimedia.org/wiki/File:Microsoft_Power_Automate.svg",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Microsoft_Power_Automate.svg",
+  "notes": "Wikimedia Commons. Added 10 Dec 2026 for the Applied AI course."
+ },
+ {
+  "product": "Google Apps Script",
+  "file": "google-apps-script.svg",
+  "format": "SVG",
+  "source_page": "https://commons.wikimedia.org/wiki/File:Google_Apps_Script.svg",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_Apps_Script.svg",
+  "notes": "Wikimedia Commons. Added 10 Dec 2026 for the Applied AI course."
+ },
+ {
+  "product": "Google Forms",
+  "file": "google-forms.svg",
+  "format": "SVG",
+  "source_page": "https://commons.wikimedia.org/wiki/File:Google_Forms_icon_(2026).svg",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Google_Forms_icon_%282026%29.svg",
+  "notes": "2026 icon (Wikimedia Commons). Added 10 Dec 2026 for the Applied AI course."
+ },
+ {
+  "product": "Zapier",
+  "file": "zapier.svg",
+  "format": "SVG",
+  "source_page": "https://simpleicons.org/?q=zapier",
+  "file_url": "https://cdn.simpleicons.org/zapier",
+  "notes": "Simple Icons (CC0), brand colour. Added 10 Dec 2026 for the Applied AI course."
+ },
+ {
+  "product": "Make",
+  "file": "make.svg",
+  "format": "SVG",
+  "source_page": "https://simpleicons.org/?q=make",
+  "file_url": "https://cdn.simpleicons.org/make",
+  "notes": "Simple Icons (CC0), brand colour. Added 10 Dec 2026 for the Applied AI course."
+ },
+ {
+  "product": "NotebookLM",
+  "file": "notebooklm.svg",
+  "format": "SVG",
+  "source_page": "https://simpleicons.org/?q=notebooklm",
+  "file_url": "https://cdn.simpleicons.org/notebooklm",
+  "notes": "Simple Icons (CC0), black mark: show with class mono. Added 10 Dec 2026 for the Applied AI course."
  }
 ]
