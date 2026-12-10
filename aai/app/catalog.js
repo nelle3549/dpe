@@ -167,7 +167,7 @@ window.CATALOG = [
     ],
     "deck": "Deck - 2.3 No-Code Workflows - 2026-12-10.html",
     "video": null,
-    "slides": 12,
+    "slides": 14,
     "activities": [
      {
       "id": "aai2.3-qc",
@@ -175,12 +175,12 @@ window.CATALOG = [
       "title": "Quick check: the safest workflow design",
       "slide": "Quick check",
       "minutes": 1,
-      "slideNo": 11,
+      "slideNo": 13,
       "files": []
      }
     ],
     "files": [],
-    "v": "cfebc024"
+    "v": "c659e0bf"
    }
   ]
  },
