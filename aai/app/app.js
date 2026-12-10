@@ -799,7 +799,7 @@
     var back = sessionStorage.getItem('aaiBack'); sessionStorage.removeItem('aaiBack');
     // participants get course/p/: the same slides with the answers taken out of the page source; DICT viewers see the full decks
     var full = isAdmin() || isViewer();
-    var src = kind === 'deck' ? 'course/' + (full ? '' : 'p/') + encodeURIComponent(T.deck) + (full ? '' : '?p=1') + (slide ? '#/' + slide : '')
+    var src = kind === 'deck' ? 'course/' + (full ? '' : 'p/') + encodeURIComponent(T.deck) + '?v=' + (T.v || '') + (full ? '' : '&p=1') + (slide ? '#/' + slide : '')
       : 'course/videos/' + tid + '/index.html';
     render('<div class="present"><div class="pbar vbar">' + (back ? '<a href="' + esc(back) + '">← Activity</a>' : '') + '<a href="#/">' + ico('house') + ' Home</a>' +
       '<span class="t">' + tid + ' ' + esc(T.title) + '</span>' +
@@ -1223,7 +1223,7 @@
       '<a class="res" href="#/results/' + tid + '" id="resbtn">Results →</a></span>' + toolsBtn() + '</div>' +
       '<div class="lockbar fac' + (topicOpen(tid) ? ' hide' : '') + '" id="lockbar">' + ico('lock') + ' This topic is closed to participants.<button id="openit">Open to class</button></div>' +
       '<div class="endbar fac hide" id="endbar"></div>' +
-      '<div class="pbody"><iframe id="deck" src="course/' + encodeURIComponent(T.deck) + (slide ? '#/' + slide : '') + '" title="' + esc(T.title) + '" allow="autoplay; fullscreen" allowfullscreen></iframe><aside class="livepanel hide" id="live"></aside></div>' +
+      '<div class="pbody"><iframe id="deck" src="course/' + encodeURIComponent(T.deck) + '?v=' + (T.v || '') + (slide ? '#/' + slide : '') + '" title="' + esc(T.title) + '" allow="autoplay; fullscreen" allowfullscreen></iframe><aside class="livepanel hide" id="live"></aside></div>' +
       '<div class="pnav"><button id="prev" aria-label="Previous slide">‹ Back</button><span id="pcount" aria-live="polite"></span><button id="next" aria-label="Next slide">Next ›</button></div></div>');
     var sendKey = function (k) { $f.contentWindow.postMessage({ type: 'dpe-key', key: k }, '*'); $f.contentWindow.focus(); };
     document.getElementById('prev').onclick = function () { sendKey('ArrowLeft'); };
