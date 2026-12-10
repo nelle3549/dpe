@@ -201,7 +201,8 @@
   function vOtherClass() {
     render(topbar() + '<main class="narrow page"><div class="card stack"><h2>Join the Applied AI class</h2>' +
       '<p>You are signed in as <b>' + esc(S.profile.email) + '</b>, registered in another DICT class: <b>' + esc(S.cohort.name) + '</b>.</p>' +
-      (isViewer() ? '<p class="muted">This is a preview account for that class. Ask the facilitator for access to this course.</p>'
+      (isAdmin() ? '<p><b>Facilitator:</b> the class for this course (code ' + esc(C.cohortCode) + ') is not in the database yet. Run the file "Run this - Applied AI class and keys - 2026-12-10.sql" in the Supabase SQL editor, then reload this page.</p>'
+        : isViewer() ? '<p class="muted">This is a preview account for that class. Ask the facilitator for access to this course.</p>'
         : '<p>Use the same account for today\'s webinar? Your name and organization stay the same, and your records in the other class are kept.</p>' +
           '<div class="row"><button class="btn primary" id="oc-join">Join this class</button><button class="btn" id="oc-out">Sign out</button></div>') +
       '</div></main>');
