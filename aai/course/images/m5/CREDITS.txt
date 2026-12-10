@@ -1,0 +1,3 @@
+Product screenshots in this folder (wispr-*.jpg) come from the official Wispr Flow media kit
+(https://wisprflow.ai/media-kit, 'Product UI - Wispr.zip'), downloaded 10 December 2026 and resized.
+They show Wispr's own sample content. Used to illustrate the product in the training deck 5.1.

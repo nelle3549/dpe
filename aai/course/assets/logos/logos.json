@@ -414,5 +414,21 @@
   "source_page": "https://simpleicons.org/?q=notebooklm",
   "file_url": "https://cdn.simpleicons.org/notebooklm",
   "notes": "Simple Icons (CC0), black mark: show with class mono. Added 10 Dec 2026 for the Applied AI course."
+ },
+ {
+  "product": "Wispr Flow",
+  "file": "wispr-flow.png",
+  "format": "PNG",
+  "source_page": "https://wisprflow.ai/media-kit",
+  "file_url": "https://cdn.prod.website-files.com/682f84b3838c89f8ff7667db/6a5530e6c33709fced273820_Wispr%20Flow%20Logo%20Kit.zip",
+  "notes": "App symbol (dark), from the official Wispr Flow Logo Kit. Added 10 Dec 2026."
+ },
+ {
+  "product": "Wispr Flow",
+  "file": "wispr-flow-full.png",
+  "format": "PNG",
+  "source_page": "https://wisprflow.ai/media-kit",
+  "file_url": "https://cdn.prod.website-files.com/682f84b3838c89f8ff7667db/6a5530e6c33709fced273820_Wispr%20Flow%20Logo%20Kit.zip",
+  "notes": "Symbol + wordmark (dark), from the official Wispr Flow Logo Kit. Added 10 Dec 2026."
  }
 ]

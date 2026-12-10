@@ -398,7 +398,7 @@ window.CATALOG = [
     ],
     "deck": "Deck - 5.1 Wispr Flow, Write by Voice - 2026-12-10.html",
     "video": null,
-    "slides": 14,
+    "slides": 16,
     "activities": [
      {
       "id": "aai5.1-qc",
@@ -406,12 +406,12 @@ window.CATALOG = [
       "title": "Quick check: before you send a dictated reply",
       "slide": "Quick check",
       "minutes": 1,
-      "slideNo": 13,
+      "slideNo": 15,
       "files": []
      }
     ],
     "files": [],
-    "v": "76e1f819"
+    "v": "d9b54942"
    }
   ]
  }

@@ -26,6 +26,18 @@ kbd{font-family:var(--font-mono);font-size:.88em;background:#fff;border:1px soli
 .feat .card h4{font-size:calc(var(--u)*1.35)}
 .feat .card p{font-size:calc(var(--u)*1.1)}
 .note{font-size:calc(var(--u)*1.05);color:var(--text-3)}
+/* official product shots (Wispr Flow media kit) */
+.cvlogo{height:calc(var(--u)*3);width:auto;background:#fff;border-radius:calc(var(--u)*.6);padding:calc(var(--u)*.6) calc(var(--u)*1);margin-bottom:calc(var(--u)*1.4);display:block;align-self:flex-start;object-fit:contain;max-width:100%}
+.shot{margin:0;background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow);overflow:hidden}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{padding:calc(var(--u)*.6) calc(var(--u)*1);font-size:calc(var(--u)*1.05);color:var(--text-2);border-top:1px solid var(--border);line-height:1.35}
+.shot figcaption b{color:var(--text-1)}
+.looks{display:grid;grid-template-columns:auto auto;justify-content:center;gap:calc(var(--u)*3);align-items:center}
+.looks .phone{height:calc(var(--u)*24);width:auto;display:block;margin:0 auto}
+.looks .shot{justify-self:center;width:calc(var(--u)*34)}
+.looks .shot img{width:100%;height:auto}
+.looks .phone-wrap{text-align:center;font-size:calc(var(--u)*1.05);color:var(--text-2)}
+.shots3{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*1.4);align-items:start}
 .tb.keys td:first-child{white-space:normal}
 .tb.keys td:not(:first-child),.tb.keys th:not(:first-child){white-space:nowrap}
 .grid .card .k{display:block;font-size:calc(var(--u)*.9);font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mod);margin-bottom:.4em}
@@ -37,6 +49,7 @@ kbd{font-family:var(--font-mono);font-size:.88em;background:#fff;border:1px soli
   <!-- 1 · Cover -->
   <section class="slide cover" data-title="Cover">
     <div class="cv-text">
+      <img class="cvlogo" src="assets/logos/wispr-flow-full.png" alt="Wispr Flow">
       <p class="kicker">Bonus module · Work by Voice</p>
       <h1 class="h1" data-anim="fade-up">Wispr Flow: <span style="color:var(--gold)">Write by Voice</span></h1>
       <p class="lede" data-anim="fade-up">Speak your email, memo or prompt. AI turns it into clean text. You read it before it goes out.</p>
@@ -86,7 +99,7 @@ kbd{font-family:var(--font-mono);font-size:.88em;background:#fff;border:1px soli
   <!-- 4 · What it is -->
   <section class="slide" data-title="What Wispr Flow is">
     <div class="slide-head">
-      <div><p class="kicker">What it is</p><h2 class="h2">An AI dictation tool that works in any app</h2></div>
+      <div><p class="kicker">What it is</p><h2 class="h2"><img class="logo sq" src="assets/logos/wispr-flow.png" alt="">An AI dictation tool that works in any app</h2></div>
       <span class="tag gold">Details checked on wisprflow.ai, December 2026</span>
     </div>
     <div class="grid g4 anim-stagger-list">
@@ -100,6 +113,24 @@ kbd{font-family:var(--font-mono);font-size:.88em;background:#fff;border:1px soli
       <p>Wispr Flow is a dictation app from a company called Wispr. You speak, it types. What makes it an AI tool is the clean-up: it does not just write every sound you make.</p>
       <p>Go through the four cards. The last one matters most for office work: it is not tied to one program. Wherever your cursor is blinking, that is where the text goes.</p>
       <p>Everything on these slides was checked on the company's own website and help pages in December 2026. Apps change quickly, so the screens and limits you see may differ.</p>
+    </div>
+  </section>
+
+  <!-- 5 · What it looks like -->
+  <section class="slide" data-title="What it looks like">
+    <div class="slide-head">
+      <div><p class="kicker">A first look</p><h2 class="h2">What it looks like</h2></div>
+      <span class="tag gold">Official product pictures from the Wispr Flow media kit</span>
+    </div>
+    <div class="looks">
+      <figure class="shot"><img src="images/m5/wispr-home-windows.jpg" alt="The Wispr Flow home screen on Windows, with a menu on the left and a list of today's dictations">
+        <figcaption><b>On a computer:</b> the home screen lists what you dictated today. The menu on the left opens the Dictionary, Snippets and Style settings.</figcaption></figure>
+      <div class="phone-wrap"><img class="phone" src="images/m5/wispr-dictation-iphone.jpg" alt="Wispr Flow listening while dictating a message on an iPhone"><br><b>On a phone:</b> speak into any message box.</div>
+    </div>
+    <div class="notes">
+      <p>Before the setup steps, here is what you will see. These are the company's own product pictures, with their sample names and messages, not a real office.</p>
+      <p>On the left is the app on a computer. You rarely need to open this window: the dictation happens in whatever app you are typing in. You come here to see your history and to change settings.</p>
+      <p>On the right is a phone. The keyboard is replaced by a "Listening" panel. You talk, tap the check mark, and the text goes into the message.</p>
     </div>
   </section>
 
@@ -188,8 +219,8 @@ kbd{font-family:var(--font-mono);font-size:.88em;background:#fff;border:1px soli
     </div>
     <div class="grid g3 feat anim-stagger-list">
       <div class="card top"><span class="k">Accuracy</span><h4>Dictionary</h4><p>Add names, places and acronyms once. It uses them the next time you speak.</p></div>
-      <div class="card top"><span class="k">Speed</span><h4>Snippets</h4><p>Save text you use often, such as your office address, so you do not have to say it in full each time.</p></div>
-      <div class="card top"><span class="k">Reach</span><h4>100+ languages</h4><p>Choose the languages you speak in Settings. Choosing only the one you are using gives better results.</p></div>
+      <div class="card top"><span class="k">Speed</span><h4>Snippets</h4><p>Say a short phrase and it expands into a longer text you saved, such as your office address.</p></div>
+      <div class="card top"><span class="k">Reach</span><h4>100+ languages</h4><p>English and Tagalog work well. Bisaya and other Philippine languages are not reliable yet. Pick your language in Settings.</p></div>
       <div class="card top"><span class="k">Long messages</span><h4>Hands-free</h4><p>Start once, speak without holding a key, stop when you are done.</p></div>
       <div class="card top"><span class="k">Editing · paid plans</span><h4>Command Mode</h4><p>Select text and say what to change, for example "make this shorter". It is off until you turn it on.</p></div>
       <div class="card top"><span class="k">Meetings</span><h4>Notetaker</h4><p>Records a meeting and writes notes from it. Tell everyone before you record.</p></div>
@@ -197,8 +228,30 @@ kbd{font-family:var(--font-mono);font-size:.88em;background:#fff;border:1px soli
     <div class="notes">
       <p>Six features. You will not use all of them on day one.</p>
       <p>Start with the <b>Dictionary</b>. Put in the names it will never guess: your office, your barangay, your boss's surname, the acronyms you use every day. This one step fixes most of the spelling mistakes.</p>
-      <p>On <b>languages</b>: the company says it supports more than 100. I have not tested Filipino or Bisaya with it, so check the language list in Settings and test it yourself before you rely on it.</p>
+      <p>On <b>languages</b>: the company says it supports more than 100. For us, English and <b>Tagalog</b> work well. <b>Bisaya</b> and the other Philippine languages, such as Ilocano, Hiligaynon and Waray, are a limit: expect wrong words, or the app turning your sentence into Tagalog or English. Dictate in English or Tagalog, and type the Bisaya parts yourself.</p>
       <p><b>Notetaker</b> records meetings. Remember Module 4: a recording contains people's voices and what they said. Ask before you record, and follow your office rules.</p>
+    </div>
+  </section>
+
+  <!-- 8b · A look at the features -->
+  <section class="slide" data-title="A look at three features">
+    <div class="slide-head">
+      <div><p class="kicker">Inside the app</p><h2 class="h2">Three settings to visit in your first week</h2></div>
+      <span class="tag gold">Official product pictures from the Wispr Flow media kit</span>
+    </div>
+    <div class="shots3">
+      <figure class="shot"><img src="images/m5/wispr-dictionary-mac.jpg" alt="The Dictionary screen in Wispr Flow with a button to add a new word">
+        <figcaption><b>Dictionary.</b> Add the names and terms it should always spell right.</figcaption></figure>
+      <figure class="shot"><img src="images/m5/wispr-snippets-mac.jpg" alt="The Snippets screen in Wispr Flow showing short phrases that expand into longer text">
+        <figcaption><b>Snippets.</b> A short phrase you say that expands into a longer text, such as an address or a link.</figcaption></figure>
+      <figure class="shot"><img src="images/m5/wispr-styles-mac.jpg" alt="The Styles screen in Wispr Flow with formal, casual and very casual options">
+        <figcaption><b>Style.</b> Choose formal or casual writing for each kind of app. The app notes this works in English for now.</figcaption></figure>
+    </div>
+    <div class="notes">
+      <p>Three screens from inside the app. Again, these are the company's sample pictures.</p>
+      <p><b>Dictionary</b>: you press "Add new" and type the word. Do this for the names your office uses every day.</p>
+      <p><b>Snippets</b>: look at the examples in the picture. You say a short phrase, and it writes the long version. Good for your office address, a standard closing line, or a link you send often.</p>
+      <p><b>Style</b>: you can ask for formal writing in email and casual writing in chat. For office letters and replies to citizens, choose Formal. The picture itself says style formatting applies in English only, with more languages coming.</p>
     </div>
   </section>
 
@@ -230,7 +283,7 @@ kbd{font-family:var(--font-mono);font-size:.88em;background:#fff;border:1px soli
           <li><b>Find a quiet spot</b> and keep the microphone close.</li>
           <li><b>Think first, then speak</b> in full sentences.</li>
           <li><b>Say the shape you want:</b> "three bullet points", "new paragraph".</li>
-          <li><b>Teach it your names</b> in the Dictionary.</li>
+          <li><b>Speak English or Tagalog,</b> one language per message, and add your names to the Dictionary.</li>
           <li><b>Read before you send.</b> Check names, numbers and dates.</li>
         </ul>
       </div>
@@ -250,7 +303,7 @@ kbd{font-family:var(--font-mono);font-size:.88em;background:#fff;border:1px soli
       <span class="tag gold">Prices as of December 2026. Check the pricing page.</span>
     </div>
     <div class="grid g3 anim-stagger-list">
-      <div class="card top"><span class="k">Limits</span><h4>It can mishear</h4><p>Names, numbers and mixed languages are where it slips. It needs the internet. Other people can hear what you dictate.</p></div>
+      <div class="card top"><span class="k">Limits</span><h4>It can mishear</h4><p>Names and numbers are where it slips. Tagalog is fine, but Bisaya and other Philippine languages are not reliable yet. It needs the internet.</p></div>
       <div class="card top"><span class="k">Cost</span><h4>Free to start</h4><p>The free plan has a weekly word limit. The paid Pro plan is listed at US$15 a month, or US$12 a month when paid yearly.</p></div>
       <div class="card top"><span class="k">Privacy</span><h4>Your voice leaves your device</h4><p>Speech is processed online. Review Settings, then Data and Privacy. Do not dictate personal data or confidential records.</p></div>
     </div>
@@ -258,7 +311,7 @@ kbd{font-family:var(--font-mono);font-size:.88em;background:#fff;border:1px soli
     <div class="callout mt-s"><b>Free options already on your device:</b> voice typing in Windows (<kbd>Win</kbd> + <kbd>H</kbd>), Dictation on a Mac, Voice typing in <img class="logo" src="assets/logos/google-docs.svg" alt="">Google Docs, and the microphone key on your phone keyboard.</div>
     <div class="notes">
       <p>Three things to know before you depend on it.</p>
-      <p><b>Limits</b>: it can mishear, it needs the internet, and in an open office your neighbours hear everything you dictate. Do not dictate a sensitive reply at your desk.</p>
+      <p><b>Limits</b>: it can mishear, and it needs the internet. The big one for us here in Mindanao is <b>language</b>. English and Tagalog are fine. Bisaya and the other Philippine languages are not reliable yet, and mixing languages in one sentence makes it worse. Also, in an open office your neighbours hear everything you dictate, so do not dictate a sensitive reply at your desk.</p>
       <p><b>Cost</b>: you can start free, with a weekly word limit. The paid plan removes the limit. The prices on the slide are from the company's pricing page this December and may change. I am not selling the tool; try the free plan first and see if it fits how you work.</p>
       <p><b>Privacy</b>: your speech is sent over the internet to be turned into text. The company publishes its security certifications and gives you data settings, but the rule from Topic 4.1 does not change. Names with ID numbers, health details, case files, passwords: never.</p>
       <p>And if you cannot install anything, the bottom box lists free dictation that is already on your devices. It writes every word you say with less clean-up, but it costs nothing.</p>
@@ -311,11 +364,11 @@ kbd{font-family:var(--font-mono);font-size:.88em;background:#fff;border:1px soli
 
   <!-- 14 · Recap -->
   <section class="slide statement" data-title="Recap">
-    <p class="kicker">Recap · Bonus topic 5.1</p>
+    <p class="kicker"><img class="logo sq" src="assets/logos/wispr-flow.png" alt="">Recap · Bonus topic 5.1</p>
     <h2 class="h2">Speak the draft. Read it before it leaves.</h2>
     <div class="recap mt-l">
       <div class="card dark"><h4>Set up</h4><p>Install, sign in, choose your data setting, allow the microphone, practise.</p></div>
-      <div class="card dark"><h4>Use</h4><p>Hold, speak, release, read. Add your names to the Dictionary.</p></div>
+      <div class="card dark"><h4>Use</h4><p>Hold, speak, release, read. English or Tagalog; Bisaya is not reliable yet.</p></div>
       <div class="card dark"><h4>Protect</h4><p>Nothing personal or confidential by voice. Ask ICT before installing at work.</p></div>
     </div>
     <div class="notes">
