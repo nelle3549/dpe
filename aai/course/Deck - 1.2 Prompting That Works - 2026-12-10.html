@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1.2 Prompting That Works · Applied AI for Automation &amp; Decision Support</title>
+<link rel="stylesheet" href="assets/base.css?v=7ec0fa28">
+<link rel="stylesheet" href="assets/animations/animations.css?v=cd8ec112">
+<link rel="stylesheet" href="assets/dpe.css?v=abcc599e">
+<style>
+/* 1.2 only: formula cards, prompt boxes with RTCF marks, chat bubbles, drawn memo and table */
+.fm .card{padding:calc(var(--u)*1.3) calc(var(--u)*1.2)}
+.fm .big{font-size:calc(var(--u)*3.2);font-weight:800;color:var(--mod);line-height:1}
+.fm .card h4{font-size:calc(var(--u)*1.45)}
+.fm .card p{font-size:calc(var(--u)*1.2)}
+.fm .eg{font-size:calc(var(--u)*1.08);color:var(--text-2);margin-top:calc(var(--u)*.6);font-style:italic}
+.fm .card.chk{background:var(--gold-soft);border-top-color:var(--gold)}
+.fm .card.chk .big{color:#8A6200}
+.prompt{font-family:var(--font-mono);font-size:calc(var(--u)*1.15);line-height:1.55;background:#fff;border:1px solid var(--border-strong);border-radius:var(--radius);padding:calc(var(--u)*1) calc(var(--u)*1.2);color:var(--text-1)}
+.prompt.bad{border-color:var(--coral);background:var(--coral-soft)}
+.prompt.good{border-color:var(--green);background:var(--green-soft)}
+.prompt p+p{margin-top:.55em}
+.prompt .v{color:var(--mod);font-weight:700}
+.pt{display:inline-block;font-family:var(--font-sans);font-size:.72em;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--mod);color:#fff;border-radius:.35em;padding:.05em .5em;margin-right:.5em;vertical-align:.1em}
+.n{display:inline-flex;align-items:center;justify-content:center;font-family:var(--font-sans);font-size:.8em;font-weight:800;width:1.6em;height:1.6em;border-radius:50%;background:var(--mod);color:#fff;margin-right:.45em;vertical-align:.05em}
+.chatw .body{display:flex;flex-direction:column;gap:calc(var(--u)*.7)}
+.bub{border-radius:calc(var(--u)*1);padding:calc(var(--u)*.8) calc(var(--u)*1.1);font-size:calc(var(--u)*1.25);line-height:1.45;max-width:92%}
+.bub.me{align-self:flex-end;background:var(--mod);color:#fff}
+.bub.ai{align-self:flex-start;background:var(--surface-2);border:1px solid var(--border);color:var(--text-1)}
+.bub.ai ol{margin:.3em 0 0;padding-left:1.3em}.bub.ai li{margin:.12em 0}
+.bub.ai p+p{margin-top:.45em}
+.flag{background:var(--coral-soft);color:var(--coral-ink);font-weight:700;padding:0 .3em;border-radius:3px}
+.ok{background:var(--green-soft);color:var(--green-ink);font-weight:700;padding:0 .3em;border-radius:3px}
+.page{background:#fff;border:1px solid var(--border-strong);box-shadow:var(--shadow);padding:calc(var(--u)*1.2) calc(var(--u)*1.5);font-family:Calibri,'Segoe UI',Arial,sans-serif;font-size:calc(var(--u)*1.12);line-height:1.5;color:#222;border-radius:calc(var(--u)*.4)}
+.page p+p{margin-top:.5em}
+.lbl{font-size:calc(var(--u)*.9);font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.lbl.bad{color:var(--coral-ink)}.lbl.good{color:var(--green-ink)}
+.tbl.mini{font-size:calc(var(--u)*1.15)}
+.tbl.mini th,.tbl.mini td{padding:calc(var(--u)*.4) calc(var(--u)*.9)}
+.tbl.mini td.y{color:var(--green-ink);font-weight:700}.tbl.mini td.no{color:var(--coral-ink);font-weight:700}
+.tbl.mini td.d{text-align:right;font-family:var(--font-mono)}
+.try2{display:grid;grid-template-columns:1.15fr .85fr;gap:calc(var(--u)*2)}
+.try2 h4{font-size:calc(var(--u)*1.35);margin-bottom:calc(var(--u)*.6)}
+.try2 .prompt{font-size:calc(var(--u)*1.08)}
+.try2 .facts{font-size:calc(var(--u)*1.15);color:var(--text-2);line-height:1.45;margin-top:calc(var(--u)*.6)}
+</style>
+</head>
+<body class="m1" data-brand="Applied AI for Automation &amp; Decision Support · <b>Module 1</b> · 1.2 Prompting That Works">
+<div class="deck">
+
+  <!-- 1 · Cover -->
+  <section class="slide cover" data-title="Cover">
+    <div class="cv-text">
+      <p class="kicker">Module 1 · AI at Work: the Fundamentals</p>
+      <h1 class="h1" data-anim="fade-up">Prompting <span style="color:var(--gold)">That Works</span></h1>
+      <p class="lede" data-anim="fade-up">A four-part formula for asking, one step for checking, and the follow-ups that turn a rough draft into a usable one.</p>
+      <div class="cv-meta">
+        <span class="tag ghost">Topic 1.2</span><span class="tag ghost">~25 minutes</span><span class="tag ghost">Hands-on: fix a weak prompt</span>
+      </div>
+    </div>
+    <div class="cv-img"><img src="images/m1/1-3-cover.jpg" alt="Person typing a search on a laptop"><div class="cv-num">1.2</div></div>
+    <div class="notes">
+      <p>In Topic 1.1 we learned that a chat AI predicts likely words and fills every gap with a guess. So the skill that matters most is how we <b>ask</b>.</p>
+      <p>This topic gives you one formula to carry through the whole morning. We will use it again in Modules 2 and 3, so it is worth learning well now.</p>
+      <p>There is a five-minute hands-on near the end, in the portal. Ask the room: "When an AI answer disappoints you, what do you usually do next? Retype, give up, or fix the prompt?"</p>
+    </div>
+  </section>
+
+  <!-- 2 · Objectives -->
+  <section class="slide" data-title="Objectives">
+    <div class="slide-head">
+      <div><p class="kicker">By the end of this topic</p><h2 class="h2">You will be able to…</h2></div>
+      <span class="tag gold">Reused in Modules 2 and 3</span>
+    </div>
+    <div class="obj anim-stagger-list">
+      <div class="card top"><span class="k">Ask</span><h4>Write a strong prompt</h4><p>Use Role, Task, Context and Format, then Check the result.</p></div>
+      <div class="card top"><span class="k">Shape</span><h4>Steer the answer</h4><p>Add examples, limits and a format. Improve the draft with follow-ups.</p></div>
+      <div class="card top"><span class="k">Keep</span><h4>Reuse what works</h4><p>Save a good prompt as a template with blanks for next time.</p></div>
+    </div>
+    <div class="callout mt-l"><b>Our example all topic:</b> Sir Ben needs a memo to Service Desk staff about the 3-working-day standard. Ana drafts it with AI.</div>
+    <div class="notes">
+      <p>Three skills: <b>ask</b> with a formula, <b>shape</b> the answer with examples, limits and follow-ups, and <b>keep</b> the prompts that work.</p>
+      <p>Our example stays the same the whole topic. At the City Administrator's Office, Service Desk, Sir Ben the section chief needs a memo to staff about the three-working-day service standard. Ana, the admin assistant, will draft it with AI. All of it is fictional.</p>
+      <p>Ask: "What is one document you write again and again at work?" Keep your answer. You will use it at the end.</p>
+    </div>
+  </section>
+
+  <!-- 3 · The big idea -->
+  <section class="slide" data-title="The big idea">
+    <div class="split rev">
+      <div class="media"><img src="images/m2/2-6-laptop.jpg" alt="Hands typing on a laptop"></div>
+      <div>
+        <p class="kicker">The big idea</p>
+        <h2 class="h2">A prompt is a <em class="mod">briefing</em>, not a search.</h2>
+        <ul class="ticks mt-l anim-stagger-list">
+          <li>Brief the AI the way you would brief a <b>new staff member</b> on day one.</li>
+          <li>It does not know your office, your reader or your facts <b>unless you say so</b>.</li>
+          <li>Every gap you leave, it fills with a <b>guess</b>.</li>
+        </ul>
+        <div class="callout gold mt-m"><b>So:</b> vague in, vague out. Clear in, useful out.</div>
+      </div>
+    </div>
+    <div class="notes">
+      <p>Many of us type into a chat AI the way we type into a search box: three or four keywords. That habit is the main reason answers come back generic.</p>
+      <p>Imagine a new staff member on the first day. If you only say "make a memo about the service desk," what comes back? Something generic, maybe with the wrong details. Not because they are not capable. Because you did not brief them.</p>
+      <p>The AI is the same. Capable, fast, and knows nothing about your office. Ask: "What do you always tell a new staff member before they write their first memo?" Who it is for, what it is about, how long. That is the formula on the next slide.</p>
+    </div>
+  </section>
+
+  <!-- 4 · The RTCF formula -->
+  <section class="slide" data-title="The RTCF formula">
+    <div class="slide-head">
+      <div><p class="kicker">The prompt formula</p><h2 class="h2">Role · Task · Context · Format, then Check</h2></div>
+      <span class="tag gold">RTCF + Check</span>
+    </div>
+    <div class="grid g5 fm anim-stagger-list">
+      <div class="card top"><span class="big">R</span><h4 class="mt-s">Role</h4><p>Who should the AI act as?</p><p class="eg">"You are an administrative assistant in a city government office."</p></div>
+      <div class="card top"><span class="big">T</span><h4 class="mt-s">Task</h4><p>What exactly should it produce?</p><p class="eg">"Write a memo from the section chief to all Service Desk staff."</p></div>
+      <div class="card top"><span class="big">C</span><h4 class="mt-s">Context</h4><p>The facts it cannot know.</p><p class="eg">"Our standard is 3 working days. In October, Complaints averaged 6.5 days."</p></div>
+      <div class="card top"><span class="big">F</span><h4 class="mt-s">Format</h4><p>Length, shape and tone.</p><p class="eg">"Under 150 words, three short paragraphs, formal but warm."</p></div>
+      <div class="card top chk"><span class="big"><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="m9 12 2 2 4-4" /></svg></span><h4 class="mt-s">Check</h4><p>Your step, after the draft.</p><p class="eg">Review, fact-check and edit before anyone else sees it.</p></div>
+    </div>
+    <div class="callout tip mt-l"><b>The part people skip is Context.</b> No real facts in the prompt means invented facts in the draft.</div>
+    <div class="notes">
+      <p>Here is the formula for the whole course: <b>R-T-C-F</b>, then <b>Check</b>.</p>
+      <p><b>Role</b>: who the AI should act as. <b>Task</b>: what to produce. <b>Context</b>: the facts it cannot know, which you supply. <b>Format</b>: how long, what shape, what tone. Four parts go into the prompt.</p>
+      <p>The fifth card is a different colour on purpose. <b>Check</b> is not something you type. It is what you do after: review, fact-check, edit. The copilot rule from Topic 1.1.</p>
+      <p>Ask: "Which of the four do you think people leave out most?" Context. And that is where the invented details come from.</p>
+    </div>
+  </section>
+
+  <!-- 5 · Weak vs strong -->
+  <section class="slide" data-title="Weak prompt vs strong prompt">
+    <div class="slide-head">
+      <div><p class="kicker">Side by side</p><h2 class="h2">Same memo, two ways of asking</h2></div>
+      <span class="tag">Service Desk memo</span>
+    </div>
+    <div class="grid g2" style="grid-template-columns:.7fr 1.3fr;align-items:start">
+      <div>
+        <p class="lbl bad">Weak prompt</p>
+        <div class="prompt bad mt-s">Write a memo about the service desk.</div>
+        <ul class="ticks x mt-m">
+          <li>From whom? To whom?</li>
+          <li>About what, exactly?</li>
+          <li>No facts, no length, no tone.</li>
+        </ul>
+      </div>
+      <div>
+        <p class="lbl good">Strong prompt</p>
+        <div class="prompt good mt-s">
+          <p><span class="pt">Role</span>You are an administrative assistant in a city government office.</p>
+          <p><span class="pt">Task</span>Write a memo from the section chief to all Service Desk staff about meeting our service standard.</p>
+          <p><span class="pt">Context</span>Standard: resolve requests within 3 working days. In October 2026 we handled 350 requests. Two types missed the standard: Permit follow-ups (4.8 days average) and Complaints (6.5 days). There is a 30-minute huddle on Monday, 16 November 2026, 9:00 AM, Conference Room. Use only these facts.</p>
+          <p><span class="pt">Format</span>Under 150 words, three short paragraphs, formal but warm. No bullet points.</p>
+        </div>
+      </div>
+    </div>
+    <div class="notes">
+      <p>Left: the prompt most people type. Seven words. Read it aloud and ask the three questions under it. The AI has to guess all of that.</p>
+      <p>Right: the same request as a proper briefing. Point to each label. <b>Role</b>, one line. <b>Task</b>, one line. <b>Context</b> is the longest part, and that is normal: the real standard, the real October figures, the real meeting details. <b>Format</b>, one line.</p>
+      <p>Notice the last sentence of Context: "Use only these facts." A small instruction that reduces invented details.</p>
+      <p>Yes, the strong prompt takes a minute longer to type. Ask: "Which one would you rather fix afterwards?" The next slide shows what came back.</p>
+    </div>
+  </section>
+
+  <!-- 6 · Same AI, two drafts -->
+  <section class="slide" data-title="Same AI, two drafts">
+    <div class="slide-head">
+      <div><p class="kicker">What came back · sample drafts</p><h2 class="h2">Same AI, two very different drafts</h2></div>
+      <span class="tag coral">Illustration</span>
+    </div>
+    <div class="grid g2" style="align-items:start">
+      <div>
+        <p class="lbl bad">From the weak prompt</p>
+        <div class="page mt-s">
+          <p><b>TO:</b> <span class="flag">[Recipient]</span> · <b>FROM:</b> <span class="flag">[Your Name]</span></p>
+          <p><b>SUBJECT:</b> Service Desk Updates</p>
+          <p>The Service Desk is committed to excellent service. Effective <span class="flag">[Date]</span>, all requests must be resolved <span class="flag">within 24 hours</span>. Please be guided accordingly.</p>
+        </div>
+        <p class="small mt-s">Placeholders, and a rule nobody gave it.</p>
+      </div>
+      <div>
+        <p class="lbl good">From the strong prompt</p>
+        <div class="page mt-s">
+          <p><b>TO:</b> All Service Desk staff · <b>FROM:</b> Section Chief</p>
+          <p><b>SUBJECT:</b> Meeting our 3-working-day standard</p>
+          <p>In October 2026 we handled <span class="ok">350</span> requests. Two types missed our <span class="ok">3-working-day</span> standard: Permit follow-ups (<span class="ok">4.8 days</span>) and Complaints (<span class="ok">6.5 days</span>).</p>
+          <p>Please join a 30-minute huddle on <span class="ok">Monday, 16 November 2026</span>, 9:00 AM, Conference Room, so we can agree on fixes together.</p>
+        </div>
+        <p class="small mt-s">Usable. Now Ana does the Check.</p>
+      </div>
+    </div>
+    <div class="callout gold mt-m"><b>Check:</b> each green item traced back to the October table and the calendar. Sir Ben reads it and signs. Not the AI.</div>
+    <div class="notes">
+      <p>These are sample drafts written for this course, to show the pattern. Your own results will differ each time.</p>
+      <p>Left: polite and empty. Three placeholders, and look at "within 24 hours." Nobody said that. The AI needed a rule, so it produced a likely-sounding one. Imagine that memo going out to staff.</p>
+      <p>Right: the facts are the ones Ana gave. But she is not finished. The <b>Check</b>: she compares every green item with the October table and looks at a calendar to confirm 16 November 2026 is a Monday. It is. Then Sir Ben reads and signs.</p>
+      <p>Ask: "In the left draft, which mistake would cause the most trouble in your office?" Most will say the invented 24-hour rule.</p>
+    </div>
+  </section>
+
+  <!-- 7 · Examples and constraints -->
+  <section class="slide" data-title="Examples and constraints">
+    <div class="slide-head">
+      <div><p class="kicker">Steer the answer · 1</p><h2 class="h2">Show it an example. Set the limits.</h2></div>
+    </div>
+    <div class="grid g2">
+      <div class="card top"><h4>Give an example of your style</h4>
+        <p>Paste a short sample of how your office writes, with any real names removed.</p>
+        <div class="prompt mt-m">Follow the style of this sample:<br>"For your information and guidance. Kindly coordinate with the undersigned for any concern."</div>
+        <p class="small mt-m">One good example often works better than a long description.</p>
+      </div>
+      <div class="card top" style="border-top-color:var(--gold)"><h4>Add constraints</h4>
+        <p>Say what it must not do, and what to do when it is unsure.</p>
+        <div class="prompt mt-m">Use only the facts I gave.<br>If something is missing, write <span class="v">[CHECK]</span> instead of guessing.<br>Do not cite any law or memo number.<br>No more than 150 words.</div>
+        <p class="small mt-m">Then search the draft for [CHECK] before you use it.</p>
+      </div>
+    </div>
+    <div class="callout warn mt-m"><b>Sample text only.</b> Remove names and personal details before you paste an office document as an example. Module 4 covers this.</div>
+    <div class="notes">
+      <p>Two ways to steer the answer before it is written. First, <b>examples</b>. Instead of describing your office's style in ten sentences, paste two lines of it. The AI copies patterns very well. That is what it is built to do.</p>
+      <p>Second, <b>constraints</b>. Tell it the limits. My favourite is the second line: if something is missing, write CHECK in brackets instead of guessing. It turns a hidden guess into a visible gap you can search for.</p>
+      <p>The red box is a preview of Module 4: clean your sample first. No real names, no personal details.</p>
+      <p>Ask: "What phrase does your office always use in memos?" That phrase belongs in your example.</p>
+    </div>
+  </section>
+
+  <!-- 8 · Ask for a format -->
+  <section class="slide" data-title="Ask for a format">
+    <div class="split" style="grid-template-columns:.9fr 1.1fr">
+      <div>
+        <p class="kicker">Steer the answer · 2</p>
+        <h2 class="h2">Ask for the shape you need</h2>
+        <div class="chips mt-m"><span class="chip">A table</span><span class="chip">3 bullets</span><span class="chip">Under 100 words</span><span class="chip">Numbered steps</span><span class="chip">One paragraph</span></div>
+        <div class="prompt mt-m">Put the October results in a table with three columns: Request type, Average days, Meets the 3-day standard (Yes or No). Use only the figures I gave.</div>
+        <p class="small mt-m">If you do not ask for a shape, you get whatever shape is most common: usually long paragraphs.</p>
+      </div>
+      <div class="win">
+        <div class="bar"><i></i><i></i><i></i><span>AI assistant · sample answer</span></div>
+        <div class="body">
+          <table class="tbl mini">
+            <thead><tr><th>Request type</th><th style="text-align:right">Average days</th><th>Meets standard</th></tr></thead>
+            <tbody>
+              <tr><td>Document requests</td><td class="d">2.1</td><td class="y">Yes</td></tr>
+              <tr><td>Permit follow-ups</td><td class="d">4.8</td><td class="no">No</td></tr>
+              <tr><td>Complaints</td><td class="d">6.5</td><td class="no">No</td></tr>
+              <tr><td>IT support</td><td class="d">1.4</td><td class="y">Yes</td></tr>
+              <tr><td>Venue booking</td><td class="d">0.9</td><td class="y">Yes</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="notes">
+      <p>The <b>F</b> in the formula does a lot of work. A chat AI can give the same content as a table, as bullets, as numbered steps, or within a word limit. You only have to ask.</p>
+      <p>Here Ana asks for the October results as a table with a Yes or No column. One glance now shows the two request types above three days: Permit follow-ups at 4.8 and Complaints at 6.5.</p>
+      <p>A table like this is also easier to check, row by row, against your own records. Asking for a format helps the Check step too.</p>
+      <p>Ask: "Your chief has thirty seconds to read your update. Which shape do you ask for?" Three bullets, or a small table.</p>
+    </div>
+  </section>
+
+  <!-- 9 · Iterate with follow-ups -->
+  <section class="slide" data-title="Iterate with follow-ups">
+    <div class="split" style="grid-template-columns:1.05fr .95fr">
+      <div class="win chatw">
+        <div class="bar"><i></i><i></i><i></i><span>AI assistant · same chat</span></div>
+        <div class="body">
+          <div class="bub ai">Here is the memo draft. <i>(148 words)</i></div>
+          <div class="bub me">Shorten it to 90 words. Keep all the figures and the meeting details.</div>
+          <div class="bub ai">Done. <i>(shorter memo, same figures)</i></div>
+          <div class="bub me">Make the last paragraph warmer. Staff should feel invited, not blamed.</div>
+          <div class="bub ai">Revised. <i>(new closing paragraph)</i></div>
+          <div class="bub me">Now turn it into a 3-line reminder for our group chat, in Filipino.</div>
+        </div>
+      </div>
+      <div>
+        <p class="kicker">It is a conversation</p>
+        <h2 class="h2">The first draft is rarely the final. Follow up.</h2>
+        <ul class="ticks mt-m">
+          <li>Say <b>what to change</b> and <b>what to keep</b>.</li>
+          <li>Change <b>one thing at a time</b>: length, tone, language, shape.</li>
+          <li>Stay in the <b>same chat</b>, so it keeps your facts.</li>
+        </ul>
+        <div class="callout warn mt-m"><b>After every revision, check again.</b> A rewrite can quietly drop or change a figure.</div>
+      </div>
+    </div>
+    <div class="notes">
+      <p>Nobody gets a perfect draft from one prompt, and you do not need to. Treat it as a conversation. This is called <b>iterating</b>.</p>
+      <p>Look at Ana's three follow-ups. Each says what to change, and the first also says what to keep: "keep all the figures and the meeting details." Short, specific, one change at a time.</p>
+      <p>She stays in the same chat, so she does not have to retype the facts. And the last one shows the reuse: the same memo becomes a three-line reminder in Filipino for the group chat. You can ask for Bisaya too, then read it carefully, kay translations also need a human check.</p>
+      <p>Mind the red box. Every rewrite is a new draft. Ask: "After the 90-word version, what is the first thing you would check?" The figures and the date.</p>
+    </div>
+  </section>
+
+  <!-- 10 · Let AI ask you first -->
+  <section class="slide" data-title="Let AI ask you first">
+    <div class="split" style="grid-template-columns:.95fr 1.05fr">
+      <div>
+        <p class="kicker">When you are not sure what to include</p>
+        <h2 class="h2">Ask the AI to <em class="mod">interview you</em> first</h2>
+        <div class="prompt good mt-m">Before you write, ask me up to 5 questions about anything you need to know. Wait for my answers. Do not guess.</div>
+        <ul class="ticks mt-m">
+          <li>It shows you the <b>gaps</b> in your own briefing.</li>
+          <li>Your answers become the <b>Context</b>.</li>
+          <li>Answer with sample details if the real ones are confidential.</li>
+        </ul>
+      </div>
+      <div class="win chatw">
+        <div class="bar"><i></i><i></i><i></i><span>AI assistant · sample answer</span></div>
+        <div class="body">
+          <div class="bub me">I need a memo for our Service Desk staff about our service standard. Before you write, ask me up to 5 questions. Wait for my answers.</div>
+          <div class="bub ai">Happy to help. First:
+            <ol>
+              <li>Who is the memo from?</li>
+              <li>What is the standard, exactly?</li>
+              <li>Which results or figures should I mention?</li>
+              <li>Is there a meeting or a deadline to include?</li>
+              <li>How long should it be, and what tone?</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="notes">
+      <p>Sometimes you do not know what the AI needs. Then turn it around: ask it to ask <b>you</b>.</p>
+      <p>Read the green prompt aloud. Three short sentences: ask me up to five questions, wait for my answers, do not guess. Look at what comes back on the right. Sender, the standard, the figures, the meeting, the length and tone. That is Role, Task, Context and Format, as questions.</p>
+      <p>This is a good habit for bigger documents: a proposal, an activity design, a report. The questions often show you what you had not thought through yet.</p>
+      <p>Ask: "Which of those five questions would you not have thought to answer in your own prompt?"</p>
+    </div>
+  </section>
+
+  <!-- 11 · Templates -->
+  <section class="slide" data-title="Save good prompts as templates">
+    <div class="slide-head">
+      <div><p class="kicker">Keep what works</p><h2 class="h2">A good prompt is worth saving</h2></div>
+      <span class="tag green">Your prompt library</span>
+    </div>
+    <div class="grid g2" style="grid-template-columns:1.15fr .85fr;align-items:start">
+      <div>
+        <div class="prompt">
+          <p><span class="pt">Role</span>You are an administrative assistant at <span class="v">[OFFICE]</span>.</p>
+          <p><span class="pt">Task</span>Write a <span class="v">[DOCUMENT TYPE]</span> from <span class="v">[SENDER]</span> to <span class="v">[READERS]</span> about <span class="v">[SUBJECT]</span>.</p>
+          <p><span class="pt">Context</span>Facts: <span class="v">[PASTE THE FACTS]</span>. Use only these facts. If something is missing, write [CHECK].</p>
+          <p><span class="pt">Format</span><span class="v">[WORD LIMIT]</span>, <span class="v">[SHAPE]</span>, <span class="v">[TONE]</span>.</p>
+        </div>
+        <p class="small mt-s">The blanks in capital letters are what you fill in each time.</p>
+      </div>
+      <div class="card top"><h4>Where to keep it</h4>
+        <ul class="ticks">
+          <li>One document or notes file called <b>Prompt library</b></li>
+          <li>One prompt per recurring task: memo, reply, minutes</li>
+          <li>Share the good ones with your section</li>
+        </ul>
+        <p class="small mt-s">Some assistants can also store saved instructions. Availability depends on your plan and account.</p>
+      </div>
+    </div>
+    <div class="callout mt-m"><b>This is level 1 of automation.</b> A saved prompt is a template. Module 2 starts from here.</div>
+    <div class="notes">
+      <p>When a prompt gives you a good result, do not let it disappear into your chat history. <b>Save it</b>, and replace the specific details with blanks.</p>
+      <p>Here is Ana's memo prompt as a template. Office, document type, sender, readers, subject, facts, word limit, shape, tone. Next month she fills in the blanks and has a draft in a minute.</p>
+      <p>Where to keep it: a simple document or notes file is enough. Call it your Prompt library. One prompt for each task you repeat. Some assistants can store saved instructions for you, but that depends on your plan and account, so a plain file is the safe start.</p>
+      <p>Ask: "Remember the document you write again and again? That is your first template." This is also the first step of automation, which is where Module 2 begins.</p>
+    </div>
+  </section>
+
+  <!-- 12 · Try it now -->
+  <section class="slide" data-title="Try it now: fix a weak prompt">
+    <div class="slide-head">
+      <div><p class="kicker">Hands-on · in the portal</p><h2 class="h2">Label the parts, then fix a weak prompt</h2></div>
+      <button class="timer" data-min="5">5:00</button>
+    </div>
+    <div class="try">
+      <div class="try-head"><span class="try-label">Try it now</span><span class="tiny">Answer in the portal. Sample case, fictional details.</span></div>
+      <div class="try2">
+        <div>
+          <h4>Part 1 · Which part is each sentence?</h4>
+          <div class="prompt">
+            <p><span class="n">1</span>You are an administrative assistant at a city government service desk.</p>
+            <p><span class="n">2</span>Write a reply to a citizen who is following up on a permit application.</p>
+            <p><span class="n">3</span>The request was received 5 working days ago. Our standard is 3 working days. It is still with the reviewing office. We will send an update by Friday.</p>
+            <p><span class="n">4</span>Keep it under 120 words, in two short paragraphs, polite and in plain English.</p>
+          </div>
+        </div>
+        <div>
+          <h4>Part 2 · Rewrite this with RTCF</h4>
+          <div class="prompt bad">Make a reply to the complaint.</div>
+          <p class="facts"><b>The case:</b> a citizen complained that the Service Desk phone line was not answered for two days. The line was down for repair and is working again. Ana must reply by email and apologise.</p>
+        </div>
+      </div>
+      <div class="row mt-m"><button class="reveal-btn" data-target="ans-rtcf">Show Part 1 answers</button></div>
+      <div class="answer mt-s" id="ans-rtcf">
+        <div class="grid g4">
+          <div class="callout tip"><b>1 Role:</b> who the AI acts as.</div>
+          <div class="callout tip"><b>2 Task:</b> what to produce.</div>
+          <div class="callout tip"><b>3 Context:</b> the facts only you know.</div>
+          <div class="callout tip"><b>4 Format:</b> length, shape and tone.</div>
+        </div>
+      </div>
+    </div>
+    <div class="notes">
+      <p>Open the activity in the portal and start the <b>5-minute</b> timer. Two parts.</p>
+      <p><b>Part 1:</b> the prompt on the left has four numbered sentences. In the portal, choose which part of the formula each one is. The questions are in a mixed order, so read them carefully. There is also one question on the last step.</p>
+      <p><b>Part 2:</b> the prompt on the right is weak: "Make a reply to the complaint." Rewrite it using Role, Task, Context and Format. The facts of the case are under it. Type your version in the portal. There is no single correct answer, and I will read a few aloud.</p>
+      <p>When time is up, reveal Part 1, then pick two or three rewrites from the portal and ask: "Which part made this one strong?" Praise any that added "use only these facts."</p>
+    </div>
+  </section>
+
+  <!-- 13 · Quick check -->
+  <section class="slide act" data-act="Portal activity" data-title="Quick check">
+    <div class="slide-head">
+      <div><p class="kicker">Quick check · click an answer</p><h2 class="h2">Ana types "Write a memo about late requests." The draft is generic and has a made-up date. What is the best fix?</h2></div>
+    </div>
+    <div class="qc g2">
+      <div class="opt"><span class="l">A</span><div>Send the same prompt again until the draft comes out right.<div class="why">No. The same gaps get filled with new guesses each time.</div></div></div>
+      <div class="opt" data-correct><span class="l">B</span><div>Add the missing parts: a role, the real facts, and the format she wants.<div class="why">Yes. Role, Task, Context and Format. Her real facts leave less room for guesses. Then she checks.</div></div></div>
+      <div class="opt"><span class="l">C</span><div>Add "please be accurate" at the end of the prompt.<div class="why">No. Asking for accuracy does not give it the facts it is missing.</div></div></div>
+      <div class="opt"><span class="l">D</span><div>Keep the draft and fix only the date.<div class="why">No. If one detail was invented, the rest needs checking too, and it is still generic.</div></div></div>
+    </div>
+    <div class="notes">
+      <p>Open the quick check in the portal. One minute, then click to reveal. The answer is <b>B</b>.</p>
+      <p>Talk about C for a moment. "Please be accurate" feels like it should work. But the AI was not being careless. It was missing the facts. Only Ana can supply those.</p>
+      <p>And D: fixing one invented date is not a check. If it invented the date, what else did it invent? Ask the room: "Which part of RTCF would have stopped the made-up date?" Context.</p>
+    </div>
+  </section>
+
+  <!-- 14 · Recap -->
+  <section class="slide statement" data-title="Recap">
+    <p class="kicker">Recap · Topic 1.2 and Module 1</p>
+    <h2 class="h2">Brief it well. Follow up. Then check.</h2>
+    <div class="recap mt-l">
+      <div class="card dark"><h4>RTCF + Check</h4><p>Role, Task, Context, Format in the prompt. Then you review, fact-check and edit.</p></div>
+      <div class="card dark"><h4>Steer and iterate</h4><p>Give an example, set limits, ask for a format. Follow up one change at a time, or let it ask you first.</p></div>
+      <div class="card dark"><h4>Save what works</h4><p>Turn a good prompt into a template with blanks. That is your prompt library.</p></div>
+    </div>
+    <p class="lede mt-l">Next · Module 2 · <b style="color:var(--gold)">2.1 Finding Tasks to Automate</b>.</p>
+    <div class="notes">
+      <p>To sum up Topic 1.2: <b>brief it well</b> with Role, Task, Context and Format. <b>Follow up</b> instead of starting over. Then <b>check</b>, every time.</p>
+      <p>That also closes Module 1. You now know how a chat AI works, where it fails, and how to ask. Salamat for the answers in the portal.</p>
+      <p>Next is Module 2, AI-Powered Automation. We start by looking at your own weekly tasks and asking which ones are worth automating. Ask: "Any question on prompting before we move to Module 2?"</p>
+    </div>
+  </section>
+
+</div>
+<script src="assets/runtime.js?v=31e08e36"></script>
+<script src="assets/dpe.js?v=77026d04"></script>
+</body>
+</html>

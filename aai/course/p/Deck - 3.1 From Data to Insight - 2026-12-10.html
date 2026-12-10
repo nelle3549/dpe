@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base href="../">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3.1 From Data to Insight · Applied AI for Automation & Decision Support</title>
+<link rel="stylesheet" href="assets/base.css?v=7ec0fa28">
+<link rel="stylesheet" href="assets/animations/animations.css?v=cd8ec112">
+<link rel="stylesheet" href="assets/dpe.css?v=abcc599e">
+<style>
+/* deck-local helpers: drawn spreadsheet, formula bar, chat bubbles, CSS bar chart */
+.xlwin .body{padding:0}
+.fbar{display:flex;align-items:stretch;border-bottom:1px solid var(--border-strong);font-size:calc(var(--u)*1.1);background:#fff}
+.fbar .nb{min-width:calc(var(--u)*4.5);padding:.3em .6em;border-right:1px solid var(--border-strong);font-family:var(--font-mono);color:var(--text-2)}
+.fbar .fx{padding:.3em .7em;border-right:1px solid var(--border);color:var(--text-3);font-style:italic;font-weight:700}
+.fbar .f{padding:.3em .8em;font-family:var(--font-mono);color:var(--text-1);font-weight:600}
+.xl{border-collapse:collapse;width:100%;font-size:calc(var(--u)*1.3);background:#fff}
+.xl.sm{font-size:calc(var(--u)*1.12)}
+.xl th{background:#EEF1F5;color:var(--text-3);font-weight:600;font-size:.82em;border:1px solid #D9DEE5;padding:.12em .4em;text-align:center}
+.xl th.rh{width:calc(var(--u)*2.4)}
+.xl td{border:1px solid #E3E7EC;padding:.28em .6em;color:var(--text-1);white-space:nowrap;line-height:1.35}
+.xl td.n{text-align:right;font-family:var(--font-mono);font-size:.95em}
+.xl td.h{font-weight:700;background:var(--mod-soft);color:var(--mod-deep)}
+.xl td.s{outline:calc(var(--u)*.22) solid var(--mod);outline-offset:calc(var(--u)*-.11)}
+.xl td.b{background:var(--coral-soft);color:var(--coral-ink);font-weight:700}
+.xl td.g{background:var(--green-soft);color:var(--green-ink);font-weight:700}
+.xl td.k{font-weight:700}
+.xl tr.tot td{border-top:calc(var(--u)*.18) solid var(--mod-deep);font-weight:700}
+.chat{display:flex;flex-direction:column;gap:calc(var(--u)*.8);font-size:calc(var(--u)*1.25)}
+.bub{border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*.8) calc(var(--u)*1.2);line-height:1.45;max-width:96%}
+.bub.me{align-self:flex-end;background:var(--mod);color:#fff;border-bottom-right-radius:.2em}
+.bub.ai{align-self:flex-start;background:var(--surface-2);border:1px solid var(--border);color:var(--text-1);border-bottom-left-radius:.2em}
+.bub .who{display:block;font-size:.72em;font-weight:800;letter-spacing:.1em;text-transform:uppercase;opacity:.75;margin-bottom:.25em}
+.bub code,.code{font-family:var(--font-mono);font-weight:600;background:rgba(11,37,69,.07);padding:.05em .35em;border-radius:.3em;font-size:.95em}
+.bub.me code{background:rgba(0,0,0,.22)}
+.pr{font-family:var(--font-mono);font-size:calc(var(--u)*1.02);line-height:1.5;background:var(--surface-2);border:1px solid var(--border);border-radius:calc(var(--u)*.6);padding:calc(var(--u)*.7) calc(var(--u)*.9);color:var(--text-1);margin-top:calc(var(--u)*.7)}
+.ck .card .big{font-size:calc(var(--u)*3);font-weight:800;color:var(--mod);line-height:1}
+.ck .card .eg{font-size:calc(var(--u)*1.18);color:var(--text-2);margin-top:calc(var(--u)*.7);padding-top:calc(var(--u)*.7);border-top:1px dashed var(--border-strong);line-height:1.45}
+.ok{color:var(--green-ink);font-weight:700}
+.no{color:var(--coral-ink);font-weight:700}
+.bars{display:grid;gap:calc(var(--u)*.75);position:relative;font-size:calc(var(--u)*1.2)}
+.bars .r{display:grid;grid-template-columns:calc(var(--u)*11.5) 1fr;align-items:center;gap:calc(var(--u)*.8)}
+.bars .lb{text-align:right;color:var(--text-1);font-weight:600}
+.bars .tr{position:relative;height:calc(var(--u)*2.3);background:#F3F5F8;border-radius:calc(var(--u)*.3)}
+.bars .br{position:absolute;left:0;top:0;bottom:0;border-radius:calc(var(--u)*.3);background:var(--mod)}
+.bars .br.over{background:var(--coral)}
+.bars .v{position:absolute;top:50%;transform:translateY(-50%);font-family:var(--font-mono);font-weight:700;color:var(--text-1);padding-left:.5em}
+.bars .std{position:absolute;top:calc(var(--u)*-.5);bottom:calc(var(--u)*-.5);left:37.5%;border-left:calc(var(--u)*.2) solid var(--text-1)}
+.axis{display:grid;grid-template-columns:calc(var(--u)*11.5) 1fr;gap:calc(var(--u)*.8);font-size:calc(var(--u)*.95);color:var(--text-3);margin-top:calc(var(--u)*.6)}
+.axis .ax{position:relative;height:1.4em}
+.axis .ax span{position:absolute;transform:translateX(-50%)}
+.bigstat{font-size:calc(var(--u)*5.2);font-weight:800;color:var(--mod);line-height:1}
+.claims{list-style:none;padding:0;margin:0}
+.claims li{font-size:calc(var(--u)*1.32);line-height:1.45;margin:0 0 calc(var(--u)*.6);padding-left:calc(var(--u)*2.6);position:relative}
+.claims li b.nn{position:absolute;left:0;top:0;width:calc(var(--u)*1.9);height:calc(var(--u)*1.9);border-radius:50%;background:var(--mod);color:#fff;font-size:.8em;display:flex;align-items:center;justify-content:center}
+</style>
+</head>
+<body class="m3" data-brand="Applied AI for Automation &amp; Decision Support · <b>Module 3</b> · 3.1 From Data to Insight">
+<div class="deck">
+
+  
+  <section class="slide cover" data-title="Cover">
+    <div class="cv-text">
+      <p class="kicker">Module 3 · AI for Decision Support</p>
+      <h1 class="h1" data-anim="fade-up">From Data <span style="color:var(--gold)">to Insight</span></h1>
+      <p class="lede" data-anim="fade-up">Let AI read a table, suggest a formula and point out what stands out. Then run three checks before anyone reads your report.</p>
+      <div class="cv-meta">
+        <span class="tag ghost">Topic 3.1</span><span class="tag ghost">Hands-on</span><span class="tag ghost">Quick check</span>
+      </div>
+    </div>
+    <div class="cv-img"><img src="images/m3/3-1-cover.jpg" alt="Hands typing on a laptop showing a spreadsheet"><div class="cv-num">3.1</div></div>
+    
+  </section>
+
+  
+  <section class="slide" data-title="Objectives">
+    <div class="slide-head"><div><p class="kicker">By the end of this topic</p><h2 class="h2">You will be able to…</h2></div></div>
+    <div class="obj anim-stagger-list">
+      <div class="card top"><span class="k">Ask</span><h4>Ask AI about a table</h4><p>Get a summary, a formula, a chart suggestion or a trend from a small table of totals.</p></div>
+      <div class="card top"><span class="k">Check</span><h4>Run the three checks</h4><p>Recompute one number, confirm the function exists, and check each claim against the table.</p></div>
+      <div class="card top"><span class="k">Question</span><h4>Look behind the average</h4><p>Ask "compared to what?" before a number goes into a report.</p></div>
+    </div>
+    <div class="callout tip mt-l"><b>Same rule as this morning:</b> AI is a copilot. You review, fact-check and own the result.</div>
+    
+  </section>
+
+  
+  <section class="slide" data-title="The big idea">
+    <div class="slide-head"><div><p class="kicker">The big idea</p><h2 class="h2">AI is a fast <em class="mod">junior analyst</em>. You are the reviewer.</h2></div></div>
+    <div class="grid g2">
+      <div class="card top">
+        <h4>What the junior analyst does well</h4>
+        <ul class="ticks mt-s anim-stagger-list">
+          <li>Reads a table in seconds and says what stands out.</li>
+          <li>Suggests a formula when you describe the columns.</li>
+          <li>Suggests which chart fits the question.</li>
+          <li>Writes the summary paragraph for your report.</li>
+        </ul>
+      </div>
+      <div class="card top" style="border-top-color:var(--coral)">
+        <h4>Where it slips</h4>
+        <ul class="ticks x mt-s anim-stagger-list">
+          <li>Arithmetic: a total or a percentage that is a little off.</li>
+          <li>Reading: it mixes up the highest and the lowest row.</li>
+          <li>Functions: it may name one your app does not have.</li>
+          <li>Reasons: it sees numbers, not why they happened.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout gold mt-m"><b>So:</b> it drafts the analysis in seconds, you check it in two minutes, and your name goes on the report.</div>
+    
+  </section>
+
+  
+  <section class="slide" data-title="The Service Desk table">
+    <div class="split">
+      <div>
+        <div class="win xlwin">
+          <div class="bar"><i></i><i></i><i></i><span><img class="logo" src="assets/logos/google-sheets.svg" alt="">Service Desk requests · October 2026</span></div>
+          <div class="body">
+            <div class="fbar"><span class="nb">B7</span><span class="fx">fx</span><span class="f">=SUM(B2:B6)</span></div>
+            <table class="xl">
+              <tr><th class="rh"></th><th>A</th><th>B</th><th>C</th></tr>
+              <tr><th class="rh">1</th><td class="h">Request type</td><td class="h">Requests</td><td class="h">Average days to resolve</td></tr>
+              <tr><th class="rh">2</th><td>Document requests</td><td class="n">124</td><td class="n">2.1</td></tr>
+              <tr><th class="rh">3</th><td>Permit follow-ups</td><td class="n">86</td><td class="n b">4.8</td></tr>
+              <tr><th class="rh">4</th><td>Complaints</td><td class="n">37</td><td class="n b">6.5</td></tr>
+              <tr><th class="rh">5</th><td>IT support</td><td class="n">58</td><td class="n">1.4</td></tr>
+              <tr><th class="rh">6</th><td>Venue booking</td><td class="n">45</td><td class="n">0.9</td></tr>
+              <tr class="tot"><th class="rh">7</th><td>Total</td><td class="n s">350</td><td></td></tr>
+            </table>
+          </div>
+        </div>
+        <p class="tiny mt-s">Sample data for a fictional City Administrator's Office. Service standard: resolve within 3 working days.</p>
+      </div>
+      <div>
+        <p class="kicker">Our data for Module 3</p>
+        <h2 class="h2">One month, five request types, 350 requests</h2>
+        <ul class="ticks mt-m">
+          <li><b>Column B:</b> how many requests came in.</li>
+          <li><b>Column C:</b> average working days to resolve one.</li>
+          <li><b>The standard:</b> 3 working days. Two rows are above it.</li>
+        </ul>
+        <div class="callout tip mt-m"><b>Safe to share with AI:</b> totals like these, with no names and no case details. The raw request records stay out.</div>
+      </div>
+    </div>
+    
+  </section>
+
+  
+  <section class="slide" data-title="Four things to ask">
+    <div class="slide-head"><div><p class="kicker">AI as the analyst's helper</p><h2 class="h2">Four useful things to ask about a table</h2></div><span class="tag gold">Role, Task, Context, Format</span></div>
+    <div class="grid g4 anim-stagger-list">
+      <div class="card top"><span class="ic-badge"><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M16 13H8" /><path d="M16 17H8" /><path d="M10 9H8" /></svg></span><h4>A summary</h4><p>What stands out, in plain words.</p><p class="pr">List the 3 most important points in this table. One sentence each.</p></div>
+      <div class="card top"><span class="ic-badge"><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2" /><line x1="8" x2="16" y1="6" y2="6" /><line x1="16" x2="16" y1="14" y2="18" /><path d="M16 10h.01" /><path d="M12 10h.01" /><path d="M8 10h.01" /><path d="M12 14h.01" /><path d="M8 14h.01" /><path d="M12 18h.01" /><path d="M8 18h.01" /></svg></span><h4>A formula</h4><p>Describe the columns and rows.</p><p class="pr">Column B, rows 2 to 6, total in B7. Give a formula for each type's share.</p></div>
+      <div class="card top"><span class="ic-badge"><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16" /><path d="M7 16h8" /><path d="M7 11h12" /><path d="M7 6h3" /></svg></span><h4>A chart suggestion</h4><p>Which chart answers the question.</p><p class="pr">Which chart best shows which types miss the 3-day standard? Why?</p></div>
+      <div class="card top"><span class="ic-badge"><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 7h6v6" /><path d="m22 7-8.5 8.5-5-5L2 17" /></svg></span><h4>A trend</h4><p>What changed between periods.</p><p class="pr">Here are September and October. What changed the most?</p></div>
+    </div>
+    <div class="row mt-m" style="flex-wrap:wrap">
+      <span class="chip"><img class="logo mono" src="assets/logos/chatgpt.svg" alt="">ChatGPT</span>
+      <span class="chip"><img class="logo" src="assets/logos/google-gemini.svg" alt="">Gemini</span>
+      <span class="chip"><img class="logo" src="assets/logos/microsoft-copilot.png" alt="">Copilot</span>
+      <span class="chip">Claude</span>
+      <span class="tiny">Any chat assistant can do these. Assistants built into a spreadsheet app depend on your plan and account.</span>
+    </div>
+    
+  </section>
+
+  
+  <section class="slide" data-title="Worked example: the AI summary">
+    <div class="slide-head"><div><p class="kicker">Worked example</p><h2 class="h2">Ana asks for a summary. Read the answer like a reviewer.</h2></div><span class="tag">Sample answer</span></div>
+    <div class="grid g2" style="align-items:start">
+      <div>
+        <div class="win xlwin">
+          <div class="bar"><i></i><i></i><i></i><span><img class="logo" src="assets/logos/google-sheets.svg" alt="">Service Desk requests · October 2026</span></div>
+          <div class="body">
+            <table class="xl sm">
+              <tr><th class="rh"></th><th>A</th><th>B</th><th>C</th></tr>
+              <tr><th class="rh">1</th><td class="h">Request type</td><td class="h">Requests</td><td class="h">Average days</td></tr>
+              <tr><th class="rh">2</th><td>Document requests</td><td class="n">124</td><td class="n">2.1</td></tr>
+              <tr><th class="rh">3</th><td>Permit follow-ups</td><td class="n">86</td><td class="n">4.8</td></tr>
+              <tr><th class="rh">4</th><td>Complaints</td><td class="n">37</td><td class="n">6.5</td></tr>
+              <tr><th class="rh">5</th><td>IT support</td><td class="n">58</td><td class="n">1.4</td></tr>
+              <tr><th class="rh">6</th><td>Venue booking</td><td class="n">45</td><td class="n">0.9</td></tr>
+              <tr class="tot"><th class="rh">7</th><td>Total</td><td class="n">350</td><td></td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="row mt-m"><button class="reveal-btn" data-target="ans-sum">Show the review</button></div>
+        
+      </div>
+      <div class="chat">
+        <div class="bub me"><span class="who">Ana</span>You are a data analyst for a city service desk. This table shows our requests for October 2026. Our standard is to resolve within 3 working days. Give my section chief the 3 most important points, one sentence each.</div>
+        <div class="bub ai"><span class="who">AI assistant</span><b>1.</b> You handled 350 requests, and Document requests were the biggest group at 124, about 35%.<br><b>2.</b> Two types miss the 3-day standard: Permit follow-ups (4.8 days) and Complaints (6.5 days).<br><b>3.</b> IT support is the slowest type and should be looked at first.</div>
+      </div>
+    </div>
+    
+  </section>
+
+  
+  <section class="slide" data-title="The three checks">
+    <div class="slide-head"><div><p class="kicker">Human verification</p><h2 class="h2">Three checks before an AI number leaves your desk</h2></div><span class="tag gold">About 2 minutes</span></div>
+    <div class="grid g3 ck anim-stagger-list">
+      <div class="card top"><span class="big">1</span><h4 class="mt-s">Recompute one number yourself</h4><p>Pick one figure and redo it on a calculator or in the sheet.</p><p class="eg">"About 35%": 124 ÷ 350 = 0.354. <span class="ok">Correct.</span></p></div>
+      <div class="card top"><span class="big">2</span><h4 class="mt-s">Check the formula or function really exists</h4><p>Type it in your own app. A made-up name gives an error, not an answer.</p><p class="eg">Start typing the name after <span class="code">=</span> and look for it in the list your app shows.</p></div>
+      <div class="card top"><span class="big">3</span><h4 class="mt-s">Check the claim against the table</h4><p>Find the row. Does the sentence say what the row says?</p><p class="eg">"IT support is the slowest": row 5 says 1.4 days. <span class="no">Wrong.</span></p></div>
+    </div>
+    <div class="callout mt-m"><b>Which number to recompute?</b> The one your boss will repeat in a meeting. If that one is wrong, everything else is doubted too.</div>
+    
+  </section>
+
+  
+  <section class="slide" data-title="Ask for a formula">
+    <div class="slide-head"><div><p class="kicker">Check 2 in action</p><h2 class="h2">Ask for a formula, then test it in your own sheet</h2></div></div>
+    <div class="grid g2" style="align-items:start">
+      <div class="chat">
+        <div class="bub me"><span class="who">Ana</span>I use Google Sheets. A is Request type, B is Requests, C is Average days. Data is in rows 2 to 6 and the total is in B7. Give me a formula for each type's share of the total, and one that counts how many types are above 3 days.</div>
+        <div class="bub ai"><span class="who">AI assistant</span>Share, in <b>D2</b>: <code>=B2/$B$7</code> then fill down to D6 and format as percent. The $ signs keep the total fixed.<br>Types above 3 days: <code>=COUNTIF(C2:C6,"&gt;3")</code></div>
+        <ul class="ticks" style="font-size:calc(var(--u)*1.25)">
+          <li><b>D2 shows 35.4%.</b> Calculator: 124 ÷ 350 = 0.354. <span class="ok">Match.</span></li>
+          <li><b>COUNTIF</b> is in the function list, and it returns <b>2</b>. By eye: 4.8 and 6.5. <span class="ok">Match.</span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="win xlwin">
+          <div class="bar"><i></i><i></i><i></i><span><img class="logo" src="assets/logos/google-sheets.svg" alt="">Service Desk requests · October 2026</span></div>
+          <div class="body">
+            <div class="fbar"><span class="nb">D2</span><span class="fx">fx</span><span class="f">=B2/$B$7</span></div>
+            <table class="xl sm">
+              <tr><th class="rh"></th><th>A</th><th>B</th><th>C</th><th>D</th></tr>
+              <tr><th class="rh">1</th><td class="h">Request type</td><td class="h">Requests</td><td class="h">Average days</td><td class="h">Share</td></tr>
+              <tr><th class="rh">2</th><td>Document requests</td><td class="n">124</td><td class="n">2.1</td><td class="n s g">35.4%</td></tr>
+              <tr><th class="rh">3</th><td>Permit follow-ups</td><td class="n">86</td><td class="n">4.8</td><td class="n">24.6%</td></tr>
+              <tr><th class="rh">4</th><td>Complaints</td><td class="n">37</td><td class="n">6.5</td><td class="n">10.6%</td></tr>
+              <tr><th class="rh">5</th><td>IT support</td><td class="n">58</td><td class="n">1.4</td><td class="n">16.6%</td></tr>
+              <tr><th class="rh">6</th><td>Venue booking</td><td class="n">45</td><td class="n">0.9</td><td class="n">12.9%</td></tr>
+              <tr class="tot"><th class="rh">7</th><td>Total</td><td class="n">350</td><td></td><td></td></tr>
+              <tr><th class="rh">8</th><td>Types above 3 days</td><td class="n g">2</td><td></td><td></td></tr>
+            </table>
+          </div>
+        </div>
+        <p class="tiny mt-s">Drawn example. <img class="logo" src="assets/logos/microsoft-excel.svg" alt="">Excel accepts the same two formulas.</p>
+      </div>
+    </div>
+    
+  </section>
+
+  
+  <section class="slide" data-title="Ask for a chart">
+    <div class="split">
+      <div>
+        <div class="card">
+          <h4>Average working days to resolve, October 2026</h4>
+          <div class="bars mt-m">
+            <i style="position:absolute;top:0;bottom:0;left:calc(var(--u)*12.3);right:0;pointer-events:none"><i class="std"></i></i>
+            <div class="r"><span class="lb">Complaints</span><div class="tr"><div class="br over" style="width:81.25%"></div><span class="v" style="left:81.25%">6.5</span></div></div>
+            <div class="r"><span class="lb">Permit follow-ups</span><div class="tr"><div class="br over" style="width:60%"></div><span class="v" style="left:60%">4.8</span></div></div>
+            <div class="r"><span class="lb">Document requests</span><div class="tr"><div class="br" style="width:26.25%"></div><span class="v" style="left:26.25%">2.1</span></div></div>
+            <div class="r"><span class="lb">IT support</span><div class="tr"><div class="br" style="width:17.5%"></div><span class="v" style="left:17.5%">1.4</span></div></div>
+            <div class="r"><span class="lb">Venue booking</span><div class="tr"><div class="br" style="width:11.25%"></div><span class="v" style="left:11.25%">0.9</span></div></div>
+          </div>
+          <div class="axis"><span></span><div class="ax"><span style="left:0">0</span><span style="left:37.5%">3 days · the standard</span><span style="left:100%">8</span></div></div>
+        </div>
+        <p class="tiny mt-s">Drawn from the table. Bars start at zero and are sorted from slowest to fastest.</p>
+      </div>
+      <div>
+        <p class="kicker">Chart suggestion</p>
+        <h2 class="h2">Ask which chart fits the question</h2>
+        <div class="chat mt-m" style="font-size:calc(var(--u)*1.18)">
+          <div class="bub me">Which chart best shows which request types miss our 3-day standard?</div>
+          <div class="bub ai">A <b>bar chart</b> of average days, sorted from slowest to fastest, with a line at 3 days. A pie chart would not fit: averages are not parts of one whole.</div>
+        </div>
+        <ul class="ticks mt-m" style="font-size:calc(var(--u)*1.3)">
+          <li><b>Check it against the table:</b> the longest bar must be Complaints, 6.5.</li>
+          <li><b>Two bars cross the line:</b> the same two rows we shaded.</li>
+        </ul>
+      </div>
+    </div>
+    
+  </section>
+
+  
+  <section class="slide" data-title="Averages hide things">
+    <div class="slide-head"><div><p class="kicker">Read the number twice</p><h2 class="h2">Averages hide things. Ask "compared to what?"</h2></div></div>
+    <div class="grid g2" style="align-items:stretch">
+      <div class="card top">
+        <p class="kicker">All 350 requests together</p>
+        <p class="bigstat mt-s">2.96 days</p>
+        <p class="mt-s">The overall average: each type's requests times its days, added up (1,035.4), divided by 350.</p>
+        <div class="callout tip mt-m"><b>Sounds fine:</b> it is under the 3-day standard.</div>
+      </div>
+      <div class="card top" style="border-top-color:var(--coral)">
+        <p class="kicker" style="color:var(--coral-ink)">Type by type</p>
+        <p class="bigstat mt-s" style="color:var(--coral-ink)">123 requests</p>
+        <p class="mt-s">86 Permit follow-ups and 37 Complaints are in types that miss the standard. That is about 1 in 3 of all requests.</p>
+        <div class="callout warn mt-m"><b>The real story:</b> the fast types pull the average down and cover the slow ones.</div>
+      </div>
+    </div>
+    <div class="grid g3 mt-m">
+      <span class="chip">Compared to the standard? 3 days</span>
+      <span class="chip">Compared to the other types? 0.9 to 6.5</span>
+      <span class="chip">Compared to last month? Not in this table</span>
+    </div>
+    
+  </section>
+
+  
+  <section class="slide" data-title="Try it now: three checks on the AI summary">
+    <div class="slide-head">
+      <div><p class="kicker">Hands-on · in the portal</p><h2 class="h2">Run the three checks on this AI summary</h2></div>
+      <button class="timer" data-min="5">5:00</button>
+    </div>
+    <div class="try">
+      <div class="try-head"><span class="try-label">Try it now</span><span class="tiny">Use your phone calculator. Mark each claim right or wrong, then type the correct numbers.</span></div>
+      <div class="grid g2" style="align-items:start">
+        <table class="tbl compact num">
+          <tr><th>Request type</th><th>Requests</th><th>Average days</th></tr>
+          <tr><td>Document requests</td><td>124</td><td>2.1</td></tr>
+          <tr><td>Permit follow-ups</td><td>86</td><td>4.8</td></tr>
+          <tr><td>Complaints</td><td>37</td><td>6.5</td></tr>
+          <tr><td>IT support</td><td>58</td><td>1.4</td></tr>
+          <tr><td>Venue booking</td><td>45</td><td>0.9</td></tr>
+        </table>
+        <div>
+          <div class="bub ai" style="max-width:100%"><span class="who">AI summary for Sir Ben's report</span>
+            <ul class="claims">
+              <li><b class="nn">1</b>The Service Desk handled 360 requests in October.</li>
+              <li><b class="nn">2</b>Document requests were 41% of all requests.</li>
+              <li><b class="nn">3</b>Two request types missed the 3-day standard: Permit follow-ups and Complaints.</li>
+            </ul>
+          </div>
+          <div class="row mt-s"><button class="reveal-btn" data-target="ans-try">Show the answers</button></div>
+        </div>
+      </div>
+      
+    </div>
+    
+  </section>
+
+  
+  <section class="slide act" data-act="Portal activity" data-title="Quick check">
+    <div class="slide-head"><div><p class="kicker">Quick check · click an answer</p><h2 class="h2">The AI summary says "Complaints are rising fast." Your table has October only. What do you do?</h2></div></div>
+    <div class="qc g2">
+      <div class="opt"><span class="l">A</span><div>Keep it. The AI analysed the data.</div></div>
+      <div class="opt"><span class="l">B</span><div>Ask the AI to draw a chart of the rise.</div></div>
+      <div class="opt"><span class="l">C</span><div>Remove the claim, or get September's numbers and compare first.</div></div>
+      <div class="opt"><span class="l">D</span><div>Change it to "rising slowly" to be safe.</div></div>
+    </div>
+    
+  </section>
+
+  
+  <section class="slide statement" data-title="Recap">
+    <p class="kicker">Recap · Topic 3.1</p>
+    <h2 class="h2">AI finds the pattern. You check the numbers.</h2>
+    <div class="recap mt-l">
+      <div class="card dark"><h4>Ask</h4><p>A summary, a formula, a chart suggestion or a trend, from totals only.</p></div>
+      <div class="card dark"><h4>Three checks</h4><p>Recompute one number. Check the function exists. Check the claim against the table.</p></div>
+      <div class="card dark"><h4>Compared to what?</h4><p>An average of 2.96 days hid 123 requests in types that miss the 3-day standard.</p></div>
+    </div>
+    <p class="lede mt-l">Next · <b style="color:var(--gold)">3.2 Answers Grounded in Your Documents</b>: getting AI to answer from your own manuals and reports, with citations you can check.</p>
+    
+  </section>
+
+</div>
+<script src="assets/runtime.js?v=31e08e36"></script>
+<script src="assets/dpe.js?v=77026d04"></script>
+</body>
+</html>

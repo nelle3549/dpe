@@ -1,0 +1,27 @@
+{
+  "topic": "1.1",
+  "title": "How Generative AI Works",
+  "activities": [
+    {
+      "id": "aai1.1-qc",
+      "slide": "Quick check",
+      "kind": "check",
+      "title": "Quick check: a confident wrong answer",
+      "minutes": 1,
+      "intro": "Pick one answer.",
+      "blocks": [
+        {
+          "type": "mcq",
+          "id": "q",
+          "prompt": "A chat AI with no search and no office files says your Service Desk standard is \"5 working days\". The real one is 3. What best explains this?",
+          "options": [
+            "It checked the City's records before answering.",
+            "It always gets numbers wrong, so ignore every number it gives.",
+            "It predicted a likely-sounding answer from patterns. It has never seen your manual.",
+            "The office changed the standard and the AI found out first."
+          ]
+        }
+      ]
+    }
+  ]
+}

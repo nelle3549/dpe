@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base href="../">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4.2 Accuracy, Bias and Accountability · Applied AI for Automation & Decision Support</title>
+<link rel="stylesheet" href="assets/base.css?v=7ec0fa28">
+<link rel="stylesheet" href="assets/animations/animations.css?v=cd8ec112">
+<link rel="stylesheet" href="assets/dpe.css?v=abcc599e">
+<style>
+/* 4.2 only: chat bubbles, flags, sign-off chain, checklist, two-item quiz layout */
+.chatw .body{display:flex;flex-direction:column;gap:calc(var(--u)*.8)}
+.bub{border-radius:calc(var(--u)*1);padding:calc(var(--u)*.9) calc(var(--u)*1.2);font-size:calc(var(--u)*1.3);line-height:1.5;max-width:96%}
+.bub.me{align-self:flex-end;background:var(--mod);color:#fff}
+.bub.ai{align-self:flex-start;background:var(--surface-2);color:var(--text-1)}
+.flag{background:var(--coral-soft);color:var(--coral-ink);font-weight:700;padding:0 .3em;border-radius:3px}
+.ok{background:var(--green-soft);color:var(--green-ink);font-weight:700;padding:0 .3em;border-radius:3px}
+.chain{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:calc(var(--u)*.8);align-items:stretch}
+.chain .st{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:calc(var(--u)*1.3) calc(var(--u)*1.4);box-shadow:var(--shadow)}
+.chain .st .n{font-size:calc(var(--u)*.9);font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mod)}
+.chain .st h4{font-size:calc(var(--u)*1.5);margin:calc(var(--u)*.4) 0 calc(var(--u)*.4)}
+.chain .st p{font-size:calc(var(--u)*1.25);color:var(--text-2);line-height:1.45}
+.chain .st.own{border-color:var(--mod);background:var(--mod-soft)}
+.chain .ar{align-self:center;font-size:calc(var(--u)*2);color:var(--mod);display:flex}
+.chk{list-style:none;margin:0;padding:0}
+.chk li{position:relative;padding:calc(var(--u)*.6) 0 calc(var(--u)*.6) calc(var(--u)*2.8);border-bottom:1px dashed var(--border-strong);font-size:calc(var(--u)*1.3);line-height:1.4}
+.chk li:last-child{border-bottom:0}
+.chk li::before{content:"";position:absolute;left:0;top:calc(var(--u)*.65);width:calc(var(--u)*1.5);height:calc(var(--u)*1.5);border:calc(var(--u)*.18) solid var(--mod);border-radius:calc(var(--u)*.35);background:#fff}
+.sheet{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow);padding:calc(var(--u)*1.2) calc(var(--u)*1.6)}
+.sheet h4{font-size:calc(var(--u)*1.2);letter-spacing:.1em;text-transform:uppercase;color:var(--mod);margin-bottom:calc(var(--u)*.3)}
+.quiz{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*2.6);align-items:start}
+.quiz .qn{font-size:calc(var(--u)*.9);font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mod)}
+.quiz h4{font-size:calc(var(--u)*1.55);margin:calc(var(--u)*.3) 0 calc(var(--u)*1)}
+.quiz .qc{gap:calc(var(--u)*.6)}
+.quiz .opt{font-size:calc(var(--u)*1.3);padding:calc(var(--u)*.7) calc(var(--u)*1.1)}
+.quiz .opt .l{width:calc(var(--u)*1.9);height:calc(var(--u)*1.9);font-size:calc(var(--u)*.95)}
+.quiz .opt .why{font-size:calc(var(--u)*1.05)}
+</style>
+</head>
+<body class="m4" data-brand="Applied AI for Automation &amp; Decision Support · <b>Module 4</b> · 4.2 Accuracy, Bias and Accountability">
+<div class="deck">
+
+  
+  <section class="slide cover" data-title="Cover">
+    <div class="cv-text">
+      <p class="kicker">Module 4 · Responsible and Ethical AI</p>
+      <h1 class="h1" data-anim="fade-up">Accuracy, Bias and <span style="color:var(--gold)">Accountability</span></h1>
+      <p class="lede" data-anim="fade-up">AI drafts. You check it, make it fair, and answer for it.</p>
+      <div class="cv-meta">
+        <span class="tag ghost">Topic 4.2</span><span class="tag ghost">Then: the 10-item Course Quiz</span>
+      </div>
+    </div>
+    <div class="cv-img"><img src="images/m3/3-8-cover.jpg" alt="A robot hand and a human hand reaching toward the letters AI"><div class="cv-num">4.2</div></div>
+    
+  </section>
+
+  
+  <section class="slide" data-title="Objectives">
+    <div class="slide-head">
+      <div><p class="kicker">By the end of this topic</p><h2 class="h2">You can do four things</h2></div>
+      <span class="tag">20 minutes + quiz</span>
+    </div>
+    <div class="grid g4 anim-stagger-list">
+      <div class="card top"><div class="num">1</div><h4>Verify</h4><p>Trace every fact in an AI draft to a source, and remove what you cannot trace.</p></div>
+      <div class="card top"><div class="num">2</div><h4>Check for fairness</h4><p>Spot bias in outputs that affect people.</p></div>
+      <div class="card top"><div class="num">3</div><h4>Own the result</h4><p>Explain why the person who signs is responsible, not the AI.</p></div>
+      <div class="card top"><div class="num">4</div><h4>Disclose and stay sharp</h4><p>Say when AI helped, and avoid leaning on it too much.</p></div>
+    </div>
+    <div class="callout mt-l"><b>To keep:</b> a one-page AI use checklist. <b>Have ready:</b> the LMS portal, for the Quick check and the Course Quiz.</div>
+    
+  </section>
+
+  
+  <section class="slide" data-title="The big idea">
+    <div class="split">
+      <div>
+        <p class="kicker">The big idea</p>
+        <h2 class="h2">The AI writes. The <em class="mod">signature</em> is still yours.</h2>
+        <ul class="ticks mt-l anim-stagger-list">
+          <li><b>Like a new trainee:</b> fast, willing and well read, but new to your office. You would check a trainee's draft before it goes to the chief.</li>
+          <li><b>AI sounds sure even when it is wrong.</b> A confident tone is not evidence.</li>
+          <li><b>AI cannot be held to account.</b> It has no position, no signature and no duty to the public.</li>
+          <li><b>So the rule stays:</b> review, fact-check, edit, and own the result.</li>
+        </ul>
+      </div>
+      <div class="media"><img src="images/m2/2-1-cover.jpg" alt="Woman typing a document on a laptop at an office desk"></div>
+    </div>
+    
+  </section>
+
+  
+  <section class="slide" data-title="Trace every fact">
+    <div class="slide-head">
+      <div><p class="kicker">Accuracy · hallucination and verification</p><h2 class="h2">Trace every fact to a source</h2></div>
+      <span class="tag coral">Sample AI draft</span>
+    </div>
+    <div class="grid g2" style="align-items:start">
+      <div class="win chatw">
+        <div class="bar"><i></i><i></i><i></i><span>AI assistant</span></div>
+        <div class="body">
+          <div class="bub me">Write a short summary of the Service Desk's October 2026 requests for Sir Ben. [October table pasted, no names]</div>
+          <div class="bub ai">In October the Service Desk received <span class="ok">350 requests</span>. Document requests were the largest group at <span class="ok">124, or 35%</span>. Complaints took <span class="ok">6.5 days</span> on average, <span class="flag">within the 7-day service standard</span>. Complaint volume <span class="flag">fell by 20% from September</span>, <span class="flag">in line with Memorandum Order No. 14</span>.</div>
+        </div>
+      </div>
+      <div>
+        <table class="tbl compact">
+          <tr><th>Claim</th><th>Source</th><th>Keep?</th></tr>
+          <tr><td>350 requests</td><td>October table, total</td><td><b>Yes</b></td></tr>
+          <tr><td>124, or 35%</td><td>Table: 124 of 350</td><td><b>Yes</b></td></tr>
+          <tr><td>6.5 days</td><td>Table, Complaints row</td><td><b>Yes</b></td></tr>
+          <tr><td>7-day standard</td><td>The standard is 3 working days</td><td><b>Fix</b></td></tr>
+          <tr><td>Fell 20% from September</td><td>None. Only October was given</td><td><b>Remove</b></td></tr>
+          <tr><td>Memorandum Order No. 14</td><td>None. Nobody supplied it</td><td><b>Remove</b></td></tr>
+        </table>
+        <div class="callout warn mt-m"><b>Hallucination:</b> text that sounds right but has no source. No source, no place in your document.</div>
+      </div>
+    </div>
+    
+  </section>
+
+  
+  <section class="slide" data-title="Bias and fairness">
+    <div class="slide-head">
+      <div><p class="kicker">Fairness</p><h2 class="h2">AI repeats the patterns in its data, including the unfair ones</h2></div>
+    </div>
+    <div class="grid g3 anim-stagger-list">
+      <div class="card top"><span class="tag">Where it comes from</span><h4 class="mt-s">Patterns, not judgment</h4><p>The model learned from huge amounts of human writing. If that writing leans one way about a group of people, the output can lean the same way.</p></div>
+      <div class="card top"><span class="tag coral">How it can show up</span><h4 class="mt-s">Small, quiet slants</h4><p>Assuming the engineer is "he" and the nurse is "she". Describing one barangay's complaints as less urgent. Ranking a name or a school higher for no stated reason.</p></div>
+      <div class="card top"><span class="tag green">What you do</span><h4 class="mt-s">Check outputs that affect people</h4><p>Hiring, ranking, assistance, complaints, performance. Ask for the reasons, compare against your written criteria, and let a person decide.</p></div>
+    </div>
+    <div class="callout gold mt-l"><b>The swap test:</b> change the name, gender, age or barangay in the prompt. If the answer changes and your criteria did not, that is bias. Do not use it.</div>
+    
+  </section>
+
+  
+  <section class="slide" data-title="Who is accountable">
+    <div class="slide-head">
+      <div><p class="kicker">Accountability</p><h2 class="h2">The person who signs is responsible, not the AI</h2></div>
+    </div>
+    <div class="chain anim-stagger-list">
+      <div class="st"><span class="n">Drafts</span><h4>The AI assistant</h4><p>Produces a first draft in seconds. Holds no position and answers to no one.</p></div>
+      <div class="ar"><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></div>
+      <div class="st own"><span class="n">Reviews</span><h4>Ana, admin assistant</h4><p>Traces the facts, fixes the errors, checks fairness and privacy. Answers for what she submits.</p></div>
+      <div class="ar"><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></div>
+      <div class="st own"><span class="n">Signs</span><h4>Sir Ben, section chief</h4><p>Reads, decides and signs. The document is now the office's word, and his.</p></div>
+    </div>
+    <div class="grid g2 mt-l">
+      <div class="callout warn"><b>Not an excuse:</b> "The AI wrote that part." The public and your chief hold the office to account, not the tool.</div>
+      <div class="callout tip"><b>A good habit:</b> when you pass a draft up, say which parts AI helped with and what you verified.</div>
+    </div>
+    
+  </section>
+
+  
+  <section class="slide" data-title="Disclosure and over-reliance">
+    <div class="slide-head">
+      <div><p class="kicker">Two more habits</p><h2 class="h2">Say when AI helped, and keep your own skills sharp</h2></div>
+    </div>
+    <div class="pair anim-stagger-list">
+      <div class="ex office"><div class="ex-label"><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></svg> Disclosure</div>
+        <ul>
+          <li><b>Follow your office policy</b> on when and how to say AI was used. If there is none, ask your chief.</li>
+          <li><b>Be honest when asked.</b> "AI drafted it, I reviewed and corrected it" is a fair answer.</li>
+          <li><b>A simple note works:</b> "Drafted with AI assistance. Reviewed and verified by the undersigned."</li>
+        </ul>
+      </div>
+      <div class="ex home"><div class="ex-label"><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 8v4" /><path d="M12 16h.01" /></svg> Over-reliance</div>
+        <ul>
+          <li><b>Warning signs:</b> you send drafts you have not read, or you cannot explain a number in your own report.</li>
+          <li><b>Think first, then ask.</b> Note your own answer before you read the AI's.</li>
+          <li><b>Keep the judgment calls human:</b> approvals, sensitive cases, final sign-off.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout mt-l"><b>Copilot, not pilot.</b> If the AI were switched off tomorrow, you should still be able to do the task and explain the result.</div>
+    
+  </section>
+
+  
+  <section class="slide" data-title="AI use checklist">
+    <div class="slide-head">
+      <div><p class="kicker">Keep this page</p><h2 class="h2">My AI use checklist</h2></div>
+      <span class="tag gold">Screenshot or print</span>
+    </div>
+    <div class="grid g3" style="align-items:start">
+      <div class="sheet">
+        <h4>Before I paste</h4>
+        <ul class="chk">
+          <li>No personal data, confidential records or passwords</li>
+          <li>Real details replaced with <b>placeholders</b></li>
+          <li>I am in the <b>office-approved</b> account</li>
+        </ul>
+      </div>
+      <div class="sheet">
+        <h4>When I ask</h4>
+        <ul class="chk">
+          <li>My prompt has <b>Role, Task, Context, Format</b></li>
+          <li>I gave the facts myself; I did not ask AI to supply them</li>
+          <li>For anything that affects a person, I gave written criteria</li>
+        </ul>
+      </div>
+      <div class="sheet">
+        <h4>Before I use it</h4>
+        <ul class="chk">
+          <li>Every fact, name, number and date <b>traced to a source</b></li>
+          <li>One number <b>recomputed</b> by hand</li>
+          <li>Checked for <b>fairness</b> and tone</li>
+          <li>AI help <b>disclosed</b> as my office requires</li>
+          <li>I read all of it, and I would <b>sign</b> it</li>
+        </ul>
+      </div>
+    </div>
+    
+  </section>
+
+  
+  <section class="slide act" data-act="Portal activity" data-title="Quick check">
+    <div class="slide-head">
+      <div><p class="kicker">Quick check · click an answer</p><h2 class="h2">An AI draft of the monthly report says "Complaints fell by 20% from September." Ana gave the AI only the October table. What should she do?</h2></div>
+    </div>
+    <div class="qc g2">
+      <div class="opt"><span class="l">A</span><div>Keep it; AI is usually right with numbers</div></div>
+      <div class="opt"><span class="l">B</span><div>Look for a source; if there is none, remove the claim</div></div>
+      <div class="opt"><span class="l">C</span><div>Change it to 10% to be on the safe side</div></div>
+      <div class="opt"><span class="l">D</span><div>Keep it and add "according to AI"</div></div>
+    </div>
+    
+  </section>
+
+  
+  <section class="slide statement act" data-act="Portal activity" data-title="Course Quiz">
+    <p class="kicker">Course assessment · all four modules</p>
+    <h2 class="h1">Course Quiz</h2>
+    <div class="grid g4 mt-l">
+      <div class="card dark"><h4>10 items</h4><p>One from each topic, 1.1 to 4.2.</p></div>
+      <div class="card dark"><h4>1 point each</h4><p>One best answer, A to D.</p></div>
+      <div class="card dark"><h4>Answer first</h4><p>Open the Course Quiz in the LMS portal. You have 10 minutes.</p></div>
+      <div class="card dark"><h4>Then we reveal</h4><p>Two items per slide; we discuss each answer together.</p></div>
+    </div>
+    <p class="lede mt-l">No pressure: everything on it was covered this morning.</p>
+    
+  </section>
+
+  
+  <section class="slide" data-title="Quiz 1 and 2">
+    <div class="slide-head">
+      <div><p class="kicker">Course Quiz · items 1 and 2</p><h2 class="h2">AI at work: the fundamentals</h2></div>
+      <span class="tag">Topics 1.1 and 1.2</span>
+    </div>
+    <div class="quiz">
+      <div>
+        <p class="qn">Item 1</p><h4>How does a large language model produce its answer?</h4>
+        <div class="qc">
+          <div class="opt"><span class="l">A</span><div>It looks up each fact in an official database</div></div>
+          <div class="opt"><span class="l">B</span><div>It predicts the next words from patterns in its training text</div></div>
+          <div class="opt"><span class="l">C</span><div>It copies the answer from one website</div></div>
+          <div class="opt"><span class="l">D</span><div>It follows fixed steps written for each question</div></div>
+        </div>
+      </div>
+      <div>
+        <p class="qn">Item 2</p><h4>In a prompt, "Give the answer as a table with three columns" is which part of the formula?</h4>
+        <div class="qc">
+          <div class="opt"><span class="l">A</span><div>Role</div></div>
+          <div class="opt"><span class="l">B</span><div>Task</div></div>
+          <div class="opt"><span class="l">C</span><div>Context</div></div>
+          <div class="opt"><span class="l">D</span><div>Format</div></div>
+        </div>
+      </div>
+    </div>
+    
+  </section>
+
+  
+  <section class="slide" data-title="Quiz 3 and 4">
+    <div class="slide-head">
+      <div><p class="kicker">Course Quiz · items 3 and 4</p><h2 class="h2">AI-powered automation</h2></div>
+      <span class="tag">Topics 2.1 and 2.2</span>
+    </div>
+    <div class="quiz">
+      <div>
+        <p class="qn">Item 3</p><h4>Which task is the best first candidate for automation?</h4>
+        <div class="qc">
+          <div class="opt"><span class="l">A</span><div>Approving a staff member's leave</div></div>
+          <div class="opt"><span class="l">B</span><div>Deciding a confidential complaint case</div></div>
+          <div class="opt"><span class="l">C</span><div>Drafting the same acknowledgement reply to routine document requests</div></div>
+          <div class="opt"><span class="l">D</span><div>Giving the final sign-off on a report</div></div>
+        </div>
+      </div>
+      <div>
+        <p class="qn">Item 4</p><h4>AI turned Ana's rough notes into minutes. The draft gives a deadline that nobody stated in the meeting. What should Ana do?</h4>
+        <div class="qc">
+          <div class="opt"><span class="l">A</span><div>Keep it; minutes look better with deadlines</div></div>
+          <div class="opt"><span class="l">B</span><div>Check it against her notes and remove or correct it</div></div>
+          <div class="opt"><span class="l">C</span><div>Ask the AI if it is sure, then keep it</div></div>
+          <div class="opt"><span class="l">D</span><div>Send it and let the attendees correct it</div></div>
+        </div>
+      </div>
+    </div>
+    
+  </section>
+
+  
+  <section class="slide" data-title="Quiz 5 and 6">
+    <div class="slide-head">
+      <div><p class="kicker">Course Quiz · items 5 and 6</p><h2 class="h2">Workflows and data</h2></div>
+      <span class="tag">Topics 2.3 and 3.1</span>
+    </div>
+    <div class="quiz">
+      <div>
+        <p class="qn">Item 5</p><h4>A workflow lets AI draft replies to requests that arrive through a form. What must happen before each email is sent?</h4>
+        <div class="qc">
+          <div class="opt"><span class="l">A</span><div>A person reviews and approves the draft</div></div>
+          <div class="opt"><span class="l">B</span><div>A second AI rewrites the draft</div></div>
+          <div class="opt"><span class="l">C</span><div>Nothing; sending at once saves the most time</div></div>
+          <div class="opt"><span class="l">D</span><div>The log is cleared to save space</div></div>
+        </div>
+      </div>
+      <div>
+        <p class="qn">Item 6</p><h4>The Service Desk received 350 requests in October. Document requests were 124. What share is that?</h4>
+        <div class="qc">
+          <div class="opt"><span class="l">A</span><div>12%</div></div>
+          <div class="opt"><span class="l">B</span><div>28%</div></div>
+          <div class="opt"><span class="l">C</span><div>35%</div></div>
+          <div class="opt"><span class="l">D</span><div>53%</div></div>
+        </div>
+      </div>
+    </div>
+    
+  </section>
+
+  
+  <section class="slide" data-title="Quiz 7 and 8">
+    <div class="slide-head">
+      <div><p class="kicker">Course Quiz · items 7 and 8</p><h2 class="h2">AI for decision support</h2></div>
+      <span class="tag">Topics 3.2 and 3.3</span>
+    </div>
+    <div class="quiz">
+      <div>
+        <p class="qn">Item 7</p><h4>A tool answers from the manual you uploaded and shows a citation. What do you do before using the answer?</h4>
+        <div class="qc">
+          <div class="opt"><span class="l">A</span><div>Trust it; a citation means it is correct</div></div>
+          <div class="opt"><span class="l">B</span><div>Ask the same question again and compare</div></div>
+          <div class="opt"><span class="l">C</span><div>Reword the answer so it sounds like you</div></div>
+          <div class="opt"><span class="l">D</span><div>Click the citation and verify the quote in the source</div></div>
+        </div>
+      </div>
+      <div>
+        <p class="qn">Item 8</p><h4>In a decision brief for Sir Ben, which statement is evidence, not opinion?</h4>
+        <div class="qc">
+          <div class="opt"><span class="l">A</span><div>Complaints took an average of 6.5 days in October; the standard is 3 working days</div></div>
+          <div class="opt"><span class="l">B</span><div>The complaints team is clearly too slow</div></div>
+          <div class="opt"><span class="l">C</span><div>A triage step is surely the best fix</div></div>
+          <div class="opt"><span class="l">D</span><div>People who complain are hard to please</div></div>
+        </div>
+      </div>
+    </div>
+    
+  </section>
+
+  
+  <section class="slide" data-title="Quiz 9 and 10">
+    <div class="slide-head">
+      <div><p class="kicker">Course Quiz · items 9 and 10</p><h2 class="h2">Responsible and ethical AI</h2></div>
+      <span class="tag">Topics 4.1 and 4.2</span>
+    </div>
+    <div class="quiz">
+      <div>
+        <p class="qn">Item 9</p><h4>Which of these is safe to paste into a public AI tool as it is?</h4>
+        <div class="qc">
+          <div class="opt"><span class="l">A</span><div>A citizen's complaint with name and address</div></div>
+          <div class="opt"><span class="l">B</span><div>A blank memo template with no names</div></div>
+          <div class="opt"><span class="l">C</span><div>The password to the office email account</div></div>
+          <div class="opt"><span class="l">D</span><div>An employee's medical certificate</div></div>
+        </div>
+      </div>
+      <div>
+        <p class="qn">Item 10</p><h4>A report drafted with AI goes out with a wrong figure. Sir Ben signed it. Who is responsible?</h4>
+        <div class="qc">
+          <div class="opt"><span class="l">A</span><div>The AI tool</div></div>
+          <div class="opt"><span class="l">B</span><div>The company that made the tool</div></div>
+          <div class="opt"><span class="l">C</span><div>The person who signed it</div></div>
+          <div class="opt"><span class="l">D</span><div>No one; it was an honest machine error</div></div>
+        </div>
+      </div>
+    </div>
+    
+  </section>
+
+  
+  <section class="slide statement" data-title="Recap">
+    <p class="kicker">Recap · Topic 4.2 and the whole course</p>
+    <h2 class="h2">AI is a copilot. You review, fact-check and own the result.</h2>
+    <div class="grid g4 mt-l">
+      <div class="card dark"><h4>1 · Fundamentals</h4><p>AI predicts words from patterns. Prompt with Role, Task, Context, Format, then Check.</p></div>
+      <div class="card dark"><h4>2 · Automation</h4><p>Start with repetitive, low-risk tasks. Climb the ladder slowly and keep a human approval step.</p></div>
+      <div class="card dark"><h4>3 · Decision support</h4><p>Recompute, verify the citation, separate evidence from opinion. The officer decides.</p></div>
+      <div class="card dark"><h4>4 · Responsible use</h4><p>Protect what goes in. Trace, check fairness, disclose, and sign only what you would defend.</p></div>
+    </div>
+    
+  </section>
+
+  
+  <section class="slide" data-title="Your next step">
+    <div class="slide-head">
+      <div><p class="kicker">Your next step</p><h2 class="h2">One task to try on Monday</h2></div>
+      <span class="tag gold">Start small</span>
+    </div>
+    <ol class="steps">
+      <li><b>Pick one task</b> you repeat every week that is text-heavy and low risk. A routine reply, a memo, minutes from your notes.</li>
+      <li><b>Write one prompt</b> with Role, Task, Context and Format. Use placeholders, no real names.</li>
+      <li><b>Run it in your office-approved account</b> and go through the AI use checklist before you use the result.</li>
+      <li><b>Save the prompt as a template</b> and show it to one co-worker.</li>
+    </ol>
+    <div class="callout mt-l"><b>Tell your chief what you tried.</b> Say what AI drafted, what you verified, and how much time it saved you, in your own honest estimate.</div>
+    
+  </section>
+
+  
+  <section class="slide statement" data-title="Thank you">
+    <p class="kicker">Applied AI for Automation &amp; Decision Support</p>
+    <h2 class="h1">Daghang salamat!</h2>
+    <p class="lede mt-m">Thank you for learning with us this morning.</p>
+    <div class="recap mt-l">
+      <div class="card dark"><h4>Keep</h4><p>The prompt formula and your one-page AI use checklist.</p></div>
+      <div class="card dark"><h4>Try</h4><p>Your one task on Monday, with placeholders and a full check.</p></div>
+      <div class="card dark"><h4>Share</h4><p>What worked, with one co-worker and with your chief.</p></div>
+    </div>
+    <p class="lede mt-l">AI is a copilot. <b style="color:var(--gold)">You are still the pilot.</b></p>
+    
+  </section>
+
+</div>
+<script src="assets/runtime.js?v=31e08e36"></script>
+<script src="assets/dpe.js?v=77026d04"></script>
+</body>
+</html>

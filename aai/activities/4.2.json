@@ -1,0 +1,137 @@
+{
+  "topic": "4.2",
+  "title": "Accuracy, Bias and Accountability",
+  "activities": [
+    {
+      "id": "aai4.2-qc",
+      "slide": "Quick check",
+      "kind": "check",
+      "title": "Quick check",
+      "minutes": 1,
+      "intro": "One question. Pick the best answer.",
+      "blocks": [
+        {
+          "type": "mcq",
+          "id": "q",
+          "prompt": "An AI draft of the monthly report says \"Complaints fell by 20% from September.\" Ana gave the AI only the October table. What should she do?",
+          "options": [
+            "Keep it; AI is usually right with numbers",
+            "Look for a source; if there is none, remove the claim",
+            "Change it to 10% to be on the safe side",
+            "Keep it and add \"according to AI\""
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aai4.2-quiz",
+      "slide": "Course Quiz",
+      "kind": "quiz",
+      "title": "Course Quiz",
+      "minutes": 10,
+      "intro": "10 items, 1 point each. Pick the one best answer for each item. There is one item from each topic, 1.1 to 4.2.",
+      "blocks": [
+        {
+          "type": "mcq",
+          "id": "q1",
+          "prompt": "1. How does a large language model produce its answer?",
+          "options": [
+            "It looks up each fact in an official database",
+            "It predicts the next words from patterns in its training text",
+            "It copies the answer from one website",
+            "It follows fixed steps written for each question"
+          ]
+        },
+        {
+          "type": "mcq",
+          "id": "q2",
+          "prompt": "2. In a prompt, \"Give the answer as a table with three columns\" is which part of the formula?",
+          "options": ["Role", "Task", "Context", "Format"]
+        },
+        {
+          "type": "mcq",
+          "id": "q3",
+          "prompt": "3. Which task is the best first candidate for automation?",
+          "options": [
+            "Approving a staff member's leave",
+            "Deciding a confidential complaint case",
+            "Drafting the same acknowledgement reply to routine document requests",
+            "Giving the final sign-off on a report"
+          ]
+        },
+        {
+          "type": "mcq",
+          "id": "q4",
+          "prompt": "4. AI turned Ana's rough notes into minutes. The draft gives a deadline that nobody stated in the meeting. What should Ana do?",
+          "options": [
+            "Keep it; minutes look better with deadlines",
+            "Check it against her notes and remove or correct it",
+            "Ask the AI if it is sure, then keep it",
+            "Send it and let the attendees correct it"
+          ]
+        },
+        {
+          "type": "mcq",
+          "id": "q5",
+          "prompt": "5. A workflow lets AI draft replies to requests that arrive through a form. What must happen before each email is sent?",
+          "options": [
+            "A person reviews and approves the draft",
+            "A second AI rewrites the draft",
+            "Nothing; sending at once saves the most time",
+            "The log is cleared to save space"
+          ]
+        },
+        {
+          "type": "mcq",
+          "id": "q6",
+          "prompt": "6. The Service Desk received 350 requests in October. Document requests were 124. What share is that?",
+          "options": ["12%", "28%", "35%", "53%"]
+        },
+        {
+          "type": "mcq",
+          "id": "q7",
+          "prompt": "7. A tool answers from the manual you uploaded and shows a citation. What do you do before using the answer?",
+          "options": [
+            "Trust it; a citation means it is correct",
+            "Ask the same question again and compare",
+            "Reword the answer so it sounds like you",
+            "Click the citation and verify the quote in the source"
+          ]
+        },
+        {
+          "type": "mcq",
+          "id": "q8",
+          "prompt": "8. In a decision brief for Sir Ben, which statement is evidence, not opinion?",
+          "options": [
+            "Complaints took an average of 6.5 days in October; the standard is 3 working days",
+            "The complaints team is clearly too slow",
+            "A triage step is surely the best fix",
+            "People who complain are hard to please"
+          ]
+        },
+        {
+          "type": "mcq",
+          "id": "q9",
+          "prompt": "9. Which of these is safe to paste into a public AI tool as it is?",
+          "options": [
+            "A citizen's complaint with name and address",
+            "A blank memo template with no names",
+            "The password to the office email account",
+            "An employee's medical certificate"
+          ]
+        },
+        {
+          "type": "mcq",
+          "id": "q10",
+          "prompt": "10. A report drafted with AI goes out with a wrong figure. Sir Ben signed it. Who is responsible?",
+          "options": [
+            "The AI tool",
+            "The company that made the tool",
+            "The person who signed it",
+            "No one; it was an honest machine error"
+          ]
+        }
+      ]
+    }
+  ]
+}

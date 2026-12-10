@@ -1,0 +1,69 @@
+{
+  "topic": "2.1",
+  "title": "Finding Tasks to Automate",
+  "activities": [
+    {
+      "id": "aai2.1-a",
+      "slide": "Try it now: sort the tasks",
+      "kind": "task",
+      "title": "Sort Ana's eight tasks",
+      "minutes": 4,
+      "intro": "Ana is an admin assistant at the Service Desk. Place each of her tasks in the bin that fits best. Think about two things: how much effort it saves, and what happens if the output is wrong.",
+      "blocks": [
+        {
+          "type": "sort",
+          "id": "tasks",
+          "prompt": "Where does each task belong?",
+          "bins": [
+            "Good first candidate",
+            "Automate with a human check",
+            "Keep human"
+          ],
+          "items": [
+            "Fix the grammar in her own draft email",
+            "Make a blank template for the weekly supply request",
+            "Summarise a long public advisory for her own reading",
+            "Draft replies to citizens' document request follow-ups",
+            "Turn meeting notes into minutes with action items",
+            "Sort incoming requests into the five request types",
+            "Approve or deny a travel order",
+            "Decide how to resolve a complaint about a staff member"
+          ]
+        },
+        {
+          "type": "text",
+          "id": "mine",
+          "prompt": "Name one task from your own week that would be a good first candidate. Do not include names or confidential details.",
+          "lines": 2,
+          "optional": true
+        }
+      ],
+      "help": [
+        "Good first candidate: routine, mostly text, and only you read the result.",
+        "Automate with a human check: it saves time, but the output reaches citizens or the office record.",
+        "Keep human: judgment calls, approvals, confidential cases and final sign-off."
+      ]
+    },
+    {
+      "id": "aai2.1-qc",
+      "slide": "Quick check",
+      "kind": "check",
+      "title": "Quick check: which rung of the ladder?",
+      "minutes": 1,
+      "intro": "Pick one answer.",
+      "blocks": [
+        {
+          "type": "mcq",
+          "id": "q",
+          "prompt": "A new request form comes in, AI drafts a reply, and Ana must click approve before it is sent. Which rung of the ladder is this?",
+          "options": [
+            "Rung 1: Template",
+            "Rung 2: Assistant",
+            "Rung 3: Workflow",
+            "Rung 4: Agent"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "topic": "1.2",
+  "title": "Prompting That Works",
+  "activities": [
+    {
+      "id": "aai1.2-a",
+      "slide": "Try it now: fix a weak prompt",
+      "kind": "task",
+      "title": "Label the parts, then fix a weak prompt",
+      "minutes": 5,
+      "intro": "Part 1: a sample prompt has four sentences. Say which part of the formula each one is: Role, Task, Context or Format. Part 2: rewrite a weak prompt. All details are fictional.",
+      "blocks": [
+        {
+          "type": "mcq",
+          "id": "p1",
+          "prompt": "\"The request was received 5 working days ago. Our standard is 3 working days. It is still with the reviewing office. We will send an update by Friday.\" Which part is this?",
+          "options": [
+            "Role",
+            "Task",
+            "Context",
+            "Format"
+          ]
+        },
+        {
+          "type": "mcq",
+          "id": "p2",
+          "prompt": "\"You are an administrative assistant at a city government service desk.\" Which part is this?",
+          "options": [
+            "Role",
+            "Task",
+            "Context",
+            "Format"
+          ]
+        },
+        {
+          "type": "mcq",
+          "id": "p3",
+          "prompt": "\"Keep it under 120 words, in two short paragraphs, polite and in plain English.\" Which part is this?",
+          "options": [
+            "Role",
+            "Task",
+            "Context",
+            "Format"
+          ]
+        },
+        {
+          "type": "mcq",
+          "id": "p4",
+          "prompt": "\"Write a reply to a citizen who is following up on a permit application.\" Which part is this?",
+          "options": [
+            "Role",
+            "Task",
+            "Context",
+            "Format"
+          ]
+        },
+        {
+          "type": "mcq",
+          "id": "last",
+          "prompt": "The AI's reply looks good. What is the last step before Ana sends it?",
+          "options": [
+            "Send it right away, since the prompt was complete.",
+            "Ask the AI, \"Is this correct?\"",
+            "Check: review it, fact-check it against her own records, and edit."
+          ]
+        },
+        {
+          "type": "text",
+          "id": "rewrite",
+          "prompt": "Rewrite this weak prompt using Role, Task, Context and Format: \"Make a reply to the complaint.\" The case: a citizen complained that the Service Desk phone line was not answered for two days. The line was down for repair and is working again. Ana must reply by email and apologise.",
+          "lines": 7
+        }
+      ],
+      "help": [
+        "Role: who should the AI act as?",
+        "Task: what should it write, and for whom?",
+        "Context: the facts of the case. Add \"Use only these facts.\"",
+        "Format: how long, what shape, what tone?"
+      ]
+    },
+    {
+      "id": "aai1.2-qc",
+      "slide": "Quick check",
+      "kind": "check",
+      "title": "Quick check: fixing a generic draft",
+      "minutes": 1,
+      "intro": "Pick one answer.",
+      "blocks": [
+        {
+          "type": "mcq",
+          "id": "q",
+          "prompt": "Ana types \"Write a memo about late requests.\" The draft is generic and has a made-up date. What is the best fix?",
+          "options": [
+            "Send the same prompt again until the draft comes out right.",
+            "Add the missing parts: a role, the real facts, and the format she wants.",
+            "Add \"please be accurate\" at the end of the prompt.",
+            "Keep the draft and fix only the date."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3.3 From Insight to Decision Brief · Applied AI for Automation & Decision Support</title>
+<link rel="stylesheet" href="assets/base.css?v=7ec0fa28">
+<link rel="stylesheet" href="assets/animations/animations.css?v=cd8ec112">
+<link rel="stylesheet" href="assets/dpe.css?v=abcc599e">
+<style>
+/* deck-local helpers: chat bubbles, flow diagram, brief parts, drawn one-page brief */
+.chat{display:flex;flex-direction:column;gap:calc(var(--u)*.8);font-size:calc(var(--u)*1.22)}
+.bub{border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*.8) calc(var(--u)*1.2);line-height:1.45;max-width:96%}
+.bub.me{align-self:flex-end;background:var(--mod);color:#fff;border-bottom-right-radius:.2em}
+.bub.ai{align-self:flex-start;background:var(--surface-2);border:1px solid var(--border);color:var(--text-1);border-bottom-left-radius:.2em}
+.bub .who{display:block;font-size:.72em;font-weight:800;letter-spacing:.1em;text-transform:uppercase;opacity:.75;margin-bottom:.25em}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(var(--u)*2.4)}
+.flow .card{position:relative;padding-top:calc(var(--u)*1.5)}
+.flow .card+.card::before{content:"";position:absolute;left:calc(var(--u)*-1.75);top:50%;transform:translateY(-50%);border-top:calc(var(--u)*.8) solid transparent;border-bottom:calc(var(--u)*.8) solid transparent;border-left:calc(var(--u)*1.1) solid var(--mod)}
+.flow .st{font-size:calc(var(--u)*.85);font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mod)}
+.flow .card.end{background:var(--mod-deep);color:#fff}
+.flow .card.end h4{color:#fff}.flow .card.end p{color:rgba(255,255,255,.88)}.flow .card.end .st{color:var(--gold)}
+.parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--u)*1.1)}
+.parts .card{padding:calc(var(--u)*1.1) calc(var(--u)*1.3);display:grid;grid-template-columns:auto 1fr;column-gap:calc(var(--u)*1);align-items:start}
+.parts .big{font-size:calc(var(--u)*2.8);font-weight:800;color:var(--mod);line-height:1;grid-row:span 2}
+.parts h4{margin:0}
+.parts p{font-size:calc(var(--u)*1.22);margin-top:calc(var(--u)*.3)}
+.page{background:#fff;border:1px solid var(--border-strong);box-shadow:var(--shadow);padding:calc(var(--u)*1.3) calc(var(--u)*1.7);font-family:Calibri,'Segoe UI',Arial,sans-serif;font-size:calc(var(--u)*1.22);line-height:1.42;color:#222}
+.page .hd{font-weight:800;letter-spacing:.08em;font-size:1.05em;border-bottom:2px solid #222;padding-bottom:.25em;margin-bottom:.4em}
+.page .meta{color:#555;font-size:.92em;margin-bottom:.5em}
+.page p{margin:0}
+.page p+p{margin-top:.42em}
+.page .lb{font-weight:800;color:var(--mod-deep)}
+.tbl.opt3{font-size:calc(var(--u)*1.15)}
+.tbl.opt3 td,.tbl.opt3 th{padding:calc(var(--u)*.55) calc(var(--u)*.9)}
+.tbl.opt3 td.p{color:var(--green-ink)}
+.tbl.opt3 td.c{color:var(--coral-ink)}
+.stm{list-style:none;padding:0;margin:0}
+.stm li{font-size:calc(var(--u)*1.25);line-height:1.4;margin:0 0 calc(var(--u)*.5);padding:calc(var(--u)*.45) calc(var(--u)*.9);background:var(--surface-2);border:1px solid var(--border);border-radius:calc(var(--u)*.6)}
+.stm li b{color:var(--mod);margin-right:.4em}
+</style>
+</head>
+<body class="m3" data-brand="Applied AI for Automation &amp; Decision Support · <b>Module 3</b> · 3.3 From Insight to Decision Brief">
+<div class="deck">
+
+  <!-- 1 · Cover -->
+  <section class="slide cover" data-title="Cover">
+    <div class="cv-text">
+      <p class="kicker">Module 3 · AI for Decision Support</p>
+      <h1 class="h1" data-anim="fade-up">From Insight to <span style="color:var(--gold)">Decision Brief</span></h1>
+      <p class="lede" data-anim="fade-up">Turn one finding into a one-page brief: the issue, the evidence, the options and the risks. AI helps you think. A person decides and signs.</p>
+      <div class="cv-meta">
+        <span class="tag ghost">Topic 3.3</span><span class="tag ghost">Hands-on</span><span class="tag ghost">Quick check</span>
+      </div>
+    </div>
+    <div class="cv-img"><img src="images/m3/3-4-meeting.jpg" alt="Colleagues at a table reviewing figures on a laptop"><div class="cv-num">3.3</div></div>
+    <div class="notes">
+      <p>Last topic of Module 3. So far we checked AI against a <b>table</b> in 3.1 and against <b>documents</b> in 3.2. Now the question every boss asks next: <b>"So what do we do about it?"</b></p>
+      <p>Remember what we found in the Service Desk table: Complaints take 6.5 days against a 3-day standard. That is an insight. Today we turn it into something Sir Ben can act on: a one-page decision brief.</p>
+      <p>Ask the room: "When you bring a problem to your chief, do you bring options too, or only the problem?" Let a few answer in the chat.</p>
+    </div>
+  </section>
+
+  <!-- 2 · Objectives -->
+  <section class="slide" data-title="Objectives">
+    <div class="slide-head"><div><p class="kicker">By the end of this topic</p><h2 class="h2">You will be able to…</h2></div></div>
+    <div class="obj anim-stagger-list">
+      <div class="card top"><span class="k">Structure</span><h4>Lay out a decision brief</h4><p>Issue, Evidence, Options, Risks, Recommendation, Decision needed. One page.</p></div>
+      <div class="card top"><span class="k">Separate</span><h4>Tell evidence from opinion</h4><p>Evidence can be checked against a source. Opinion is a judgment, so label it.</p></div>
+      <div class="card top"><span class="k">Use AI well</span><h4>Get options, not orders</h4><p>Ask AI for options, pros and cons, risks and a devil's advocate view. The human decides.</p></div>
+    </div>
+    <div class="callout tip mt-l"><b>Decision support, not decision making.</b> AI is a copilot. You review, fact-check and own the result.</div>
+    <div class="notes">
+      <p>Three objectives: <b>structure, separate, use AI well</b>. The structure is six parts and fits on one page.</p>
+      <p>The second one is a thinking skill more than an AI skill: knowing which sentences are facts you can check and which are someone's judgment. AI writes both in the same confident voice, so you have to tell them apart.</p>
+      <p>Ask: "Who signs the decisions in your section?" Whoever that is, this topic is about making their job easier, not about replacing them.</p>
+    </div>
+  </section>
+
+  <!-- 3 · The big idea -->
+  <section class="slide" data-title="The big idea">
+    <div class="slide-head"><div><p class="kicker">The big idea</p><h2 class="h2">AI supports the decision. <em class="mod">A person makes it.</em></h2></div></div>
+    <div class="grid g2">
+      <div class="card top">
+        <h4>AI can help you</h4>
+        <ul class="ticks mt-s anim-stagger-list">
+          <li>List options you had not thought of.</li>
+          <li>Write honest pros and cons for each one.</li>
+          <li>Name the risks, and argue against your favourite.</li>
+          <li>Draft the brief in a clear structure.</li>
+        </ul>
+      </div>
+      <div class="card top" style="border-top-color:var(--gold)">
+        <h4>Only people can</h4>
+        <ul class="ticks mt-s anim-stagger-list">
+          <li>Know the office: the staff, the workload, the history.</li>
+          <li>Weigh what matters most to the public you serve.</li>
+          <li>Choose, and accept the consequences.</li>
+          <li>Sign. The accountable officer answers for the decision.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout gold mt-m"><b>A simple test:</b> if someone asks "Why did you decide this?", the answer can never be "Because the AI said so."</div>
+    <div class="notes">
+      <p>This is the whole topic in one line: <b>decision support, not decision making</b>. AI widens your thinking. It does not carry the responsibility.</p>
+      <p>The left side is where AI is useful: it is tireless at listing options and risks, and it has no ego about your favourite idea. The right side is what it does not have: knowledge of your people, your public, and the accountability that comes with a signature.</p>
+      <p>Read the test in the gold box aloud. Ask: "Would your head of office accept 'the AI said so' as a reason?" Dili gyud. So the reasons must be yours, with evidence behind them.</p>
+    </div>
+  </section>
+
+  <!-- 4 · From insight to options -->
+  <section class="slide" data-title="From insight to options">
+    <div class="slide-head"><div><p class="kicker">The path</p><h2 class="h2">Data, insight, options, decision</h2></div><span class="tag">Service Desk · October 2026</span></div>
+    <div class="flow anim-stagger-list">
+      <div class="card top"><span class="st">Data</span><h4 class="mt-s">The table</h4><p>350 requests in five types, with average days to resolve.</p></div>
+      <div class="card top"><span class="st">Insight</span><h4 class="mt-s">What stands out</h4><p>Complaints take 6.5 days. The standard is 3 working days.</p></div>
+      <div class="card top"><span class="st">Options</span><h4 class="mt-s">What we could do</h4><p>Two or three real choices, each with pros, cons and risks.</p></div>
+      <div class="card end"><span class="st">Decision</span><h4 class="mt-s">What we will do</h4><p>Sir Ben weighs the brief, chooses and signs.</p></div>
+    </div>
+    <div class="grid g3 mt-l">
+      <div class="callout"><b>6.5 days:</b> 3.5 days over the standard, more than double it.</div>
+      <div class="callout"><b>37 complaints:</b> about 11% of the 350 requests.</div>
+      <div class="callout warn"><b>Not in the table:</b> why complaints take this long. Someone has to ask.</div>
+    </div>
+    <div class="notes">
+      <p>Four steps. In 3.1 we did the first two: from the table to the insight. Today we do the last two: from the insight to options, and then to a decision.</p>
+      <p>Look at the numbers under the diagram. 6.5 minus 3 is 3.5 days over the standard, more than double. Complaints are 37 out of 350, about 11 percent of the volume. Small in number, but these are the citizens who were already unhappy.</p>
+      <p>The last box is important. The table tells us <b>what</b> is slow. It does not tell us <b>why</b>. No AI can find that in these numbers. Ana has to ask the people who handle complaints. Ask: "What could be a reason complaints take longer than a document request?"</p>
+    </div>
+  </section>
+
+  <!-- 5 · The decision brief -->
+  <section class="slide" data-title="The decision brief">
+    <div class="slide-head"><div><p class="kicker">The structure</p><h2 class="h2">A decision brief has six parts, in this order</h2></div><span class="tag gold">One page</span></div>
+    <div class="parts anim-stagger-list">
+      <div class="card"><span class="big">1</span><h4>Issue</h4><p>What needs deciding, in one sentence.</p></div>
+      <div class="card"><span class="big">2</span><h4>Evidence</h4><p>The numbers and facts, with their source.</p></div>
+      <div class="card"><span class="big">3</span><h4>Options</h4><p>Two or three real choices, with pros and cons.</p></div>
+      <div class="card"><span class="big">4</span><h4>Risks</h4><p>What could go wrong with each option.</p></div>
+      <div class="card"><span class="big">5</span><h4>Recommendation</h4><p>Which option you suggest, and why.</p></div>
+      <div class="card"><span class="big">6</span><h4>Decision needed</h4><p>From whom, and by when.</p></div>
+    </div>
+    <div class="callout tip mt-m"><b>Why this order:</b> the reader sees the problem and the proof before your opinion. Your recommendation comes after the options and risks, so it can be judged fairly.</div>
+    <div class="notes">
+      <p>Six parts: <b>Issue, Evidence, Options, Risks, Recommendation, Decision needed</b>. The last one has two halves: from whom, and by when.</p>
+      <p>The order matters. Facts first, then choices, then what could go wrong, and only then your recommendation. If you lead with your recommendation, the reader feels pushed. If you lead with evidence, the reader arrives at the decision with you.</p>
+      <p>And the last part is the one people forget. A brief with no name and no date gets filed, not decided. Ask: "Which of the six parts is usually missing in the reports you receive?" You will use this order in the hands-on in a few minutes.</p>
+    </div>
+  </section>
+
+  <!-- 6 · Evidence or opinion -->
+  <section class="slide" data-title="Evidence or opinion?">
+    <div class="slide-head"><div><p class="kicker">A thinking habit</p><h2 class="h2">Evidence can be checked. Opinion is a judgment.</h2></div></div>
+    <div class="grid g2">
+      <div class="card top" style="border-top-color:var(--green)">
+        <h4 style="color:var(--green-ink)">Evidence</h4>
+        <p>You can point to the row, the page or the record.</p>
+        <ul class="ticks mt-s">
+          <li>"Permit follow-ups averaged 4.8 days in October."</li>
+          <li>"There were 86 permit follow-ups."</li>
+          <li>"The Service Desk Manual sets a 3-day standard."</li>
+        </ul>
+      </div>
+      <div class="card top" style="border-top-color:var(--gold)">
+        <h4 style="color:#8A6200">Opinion</h4>
+        <p>It may be right, but it is someone's view.</p>
+        <ul class="ticks mt-s">
+          <li>"Permit follow-ups are slow because of the other office."</li>
+          <li>"We need more staff."</li>
+          <li>"Citizens are fine with waiting a week."</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout warn mt-m"><b>Watch the AI draft:</b> it writes both kinds in the same confident voice. Evidence goes in the Evidence part. Opinion goes in the Recommendation, clearly labelled as yours.</div>
+    <div class="notes">
+      <p>A quick test for any sentence in a brief: <b>can I point to where this comes from?</b> If yes, it is evidence. If the honest answer is "that is what I think", it is opinion.</p>
+      <p>Opinions are not bad. A recommendation is an opinion, and Sir Ben wants yours. The problem is when an opinion is dressed up as a fact. "We need more staff" may be true, but the table does not say it.</p>
+      <p>This matters with AI because the assistant mixes the two freely. It will write "the delay is caused by" with no data about causes at all. Ask: "Look at the right column. What would you need in order to turn the first opinion into evidence?" Records showing where the days are spent.</p>
+    </div>
+  </section>
+
+  <!-- 7 · Worked example: three options -->
+  <section class="slide" data-title="Worked example: three options">
+    <div class="slide-head"><div><p class="kicker">Worked example</p><h2 class="h2">Ana asks for options, with honest pros and cons</h2></div><span class="tag">Sample answer, reviewed by Ana</span></div>
+    <div class="grid" style="grid-template-columns:.8fr 1.2fr;align-items:start">
+      <div class="chat">
+        <div class="bub me"><span class="who">Ana</span>You are an adviser to a city service desk. In October, complaints took an average of 6.5 working days to resolve. Our standard is 3. We had 37 complaints out of 350 requests. Give three practical options that need no new budget. For each, one pro and one con. Do not invent numbers. Use a table.</div>
+        <div class="callout tip" style="font-size:calc(var(--u)*1.15)"><b>Role, Task, Context, Format</b>, plus one limit: "Do not invent numbers."</div>
+      </div>
+      <div>
+        <table class="tbl opt3">
+          <tr><th>Option</th><th>Pro</th><th>Con</th></tr>
+          <tr><td><b>A. Same-day triage</b><br>Each complaint is sorted and given an owner on the day it arrives.</td><td class="p">No complaint sits unassigned. Uses current staff.</td><td class="c">Adds a daily task. Does not shorten the work that follows.</td></tr>
+          <tr><td><b>B. Complaints officer, two days a week</b><br>One staff member focuses on complaints on set days.</td><td class="p">Clear ownership and focused time.</td><td class="c">That person leaves other requests on those days. Complaints on other days still wait.</td></tr>
+          <tr><td><b>C. Standard reply template</b><br>AI drafts the first reply from a saved template. A person reviews and sends.</td><td class="p">A faster, consistent first response.</td><td class="c">Speeds the reply, not the resolution. Can feel cold to an upset citizen.</td></tr>
+        </table>
+        <p class="tiny mt-s">No cost figures appear because none were given. If the AI adds a peso amount or a percentage you did not supply, delete it or verify it.</p>
+      </div>
+    </div>
+    <div class="notes">
+      <p>Here is Ana's prompt. It follows the formula, and it adds one limit that is very useful for decision work: <b>"Do not invent numbers."</b></p>
+      <p>The AI offers three options. Walk through them: a same-day triage step, a complaints officer two days a week, and a standard reply template. Notice each one has a real con. If an AI answer gives you three options and all of them sound perfect, ask again: "What is the downside of each?"</p>
+      <p>Notice also what is not here: no peso amounts, no "this will cut time by 40 percent". The AI has no way of knowing those. Ask: "Which option would work best in your own office, and what does the AI not know about your office?"</p>
+    </div>
+  </section>
+
+  <!-- 8 · Devil's advocate -->
+  <section class="slide" data-title="Ask for the devil's advocate">
+    <div class="slide-head"><div><p class="kicker">Test your own idea</p><h2 class="h2">Ask AI to argue against you</h2></div></div>
+    <div class="grid g2" style="align-items:start">
+      <div class="chat">
+        <div class="bub me"><span class="who">Ana</span>I plan to recommend A and C together for a one-month trial. Act as a devil's advocate. Give the three strongest reasons this could fail.</div>
+        <div class="bub ai"><span class="who">AI assistant</span><b>1.</b> If the delay is in the investigation itself, sorting faster will not shorten it.<br><b>2.</b> A template reply to an upset citizen can make the complaint worse.<br><b>3.</b> With about 37 complaints a month, one month may be too short to see a clear change.</div>
+      </div>
+      <div>
+        <div class="card top">
+          <h4>What Ana does with it</h4>
+          <ul class="ticks mt-s">
+            <li>Puts all three in the <b>Risks</b> part of the brief.</li>
+            <li>Asks the staff who handle complaints where the days go.</li>
+            <li>Adds a review date, so the trial is judged on numbers.</li>
+          </ul>
+        </div>
+        <div class="callout warn mt-m"><b>AI lists risks. It cannot weigh them.</b> Which risk the office can live with is a human call.</div>
+      </div>
+    </div>
+    <div class="notes">
+      <p>This is one of the best uses of AI in decision work. People around us are often too polite to attack our idea, labi na kung senior ta. The AI is not shy. Ask it to be the devil's advocate.</p>
+      <p>Look at the three reasons. None of them is a fact about our office. They are <b>questions Ana should answer</b> before she recommends anything. The first one sends her back to the staff: where do the days actually go?</p>
+      <p>And the coral box: the AI can list ten risks, but it cannot tell you which one matters most here. That takes someone who knows the office. Ask: "Which of the three reasons worries you most?"</p>
+    </div>
+  </section>
+
+  <!-- 9 · The finished brief -->
+  <section class="slide" data-title="The finished brief">
+    <div class="split" style="align-items:start">
+      <div>
+        <div class="page">
+          <p class="hd">DECISION BRIEF</p>
+          <p class="meta">For: Sir Ben, Section Chief · From: Ana, Service Desk · 9 November 2026</p>
+          <p><span class="lb">Issue.</span> Complaints took an average of 6.5 working days to resolve in October, against our 3-day standard.</p>
+          <p><span class="lb">Evidence.</span> 37 complaints out of 350 requests, about 11%. Average 6.5 days, which is 3.5 days over the standard. Source: Service Desk log, October 2026. The cause is not yet confirmed.</p>
+          <p><span class="lb">Options.</span> A. Same-day triage. B. A complaints officer two days a week. C. A standard reply template, reviewed by a person.</p>
+          <p><span class="lb">Risks.</span> A adds a daily task. B takes one person off other requests two days a week. C speeds the reply, not the resolution.</p>
+          <p><span class="lb">Recommendation.</span> Try A and C together for one month, then review the November numbers. Keep B in reserve.</p>
+          <p><span class="lb">Decision needed.</span> From Sir Ben, by Friday, 20 November 2026.</p>
+        </div>
+        <p class="tiny mt-s">Sample brief for a fictional office. AI helped draft it. Ana checked every number against the table.</p>
+      </div>
+      <div>
+        <p class="kicker">One page</p>
+        <h2 class="h2">The brief Sir Ben receives</h2>
+        <ul class="ticks mt-m">
+          <li><b>Every number traces to the table.</b> Run the three checks from 3.1.</li>
+          <li><b>What is unknown is said plainly:</b> "The cause is not yet confirmed."</li>
+          <li><b>The opinion sits in one place:</b> the Recommendation.</li>
+          <li><b>A name and a date:</b> who decides, by when.</li>
+        </ul>
+        <div class="callout gold mt-m"><b>Ana drafts. Sir Ben decides and signs.</b> The accountable officer owns the decision.</div>
+      </div>
+    </div>
+    <div class="notes">
+      <p>Here is the finished page. Read the labels down the left: Issue, Evidence, Options, Risks, Recommendation, Decision needed. Six parts, in order.</p>
+      <p>Point out three things. The evidence gives its source and admits what is not known: the cause is not yet confirmed. The recommendation is modest: try two low-effort options for a month, then look at the numbers again. And the last line has a name and a date.</p>
+      <p>The AI helped Ana draft this in minutes. But she recomputed the numbers, she chose the recommendation, and Sir Ben makes the decision. Ask: "If Sir Ben chooses option B instead, did the brief fail?" No. It did its job: he decided with the evidence in front of him.</p>
+    </div>
+  </section>
+
+  <!-- 10 · Try it now -->
+  <section class="slide" data-title="Try it now: the one-page decision brief">
+    <div class="slide-head">
+      <div><p class="kicker">Hands-on · in the portal</p><h2 class="h2">Order the parts, then sort evidence from opinion</h2></div>
+      <button class="timer" data-min="5">5:00</button>
+    </div>
+    <div class="try">
+      <div class="try-head"><span class="try-label">Try it now</span><span class="tiny">Answer in the portal on your phone or PC.</span></div>
+      <div class="grid g2" style="align-items:start">
+        <div>
+          <h4>1 · The six parts are shuffled. What is the right order?</h4>
+          <div class="row mt-s" style="flex-wrap:wrap;gap:calc(var(--u)*.7)">
+            <span class="chip">Recommendation</span><span class="chip">Evidence</span><span class="chip">Decision needed</span><span class="chip">Issue</span><span class="chip">Risks</span><span class="chip">Options</span>
+          </div>
+          <div class="row mt-m"><button class="reveal-btn" data-target="ans-brief">Show the answers</button></div>
+          <div class="answer mt-s" id="ans-brief">
+            <div class="callout tip"><b>Order:</b> Issue, Evidence, Options, Risks, Recommendation, Decision needed.</div>
+            <div class="callout mt-s"><b>Evidence:</b> A, C and E. <b>Opinion:</b> B, D and F.</div>
+          </div>
+        </div>
+        <div>
+          <h4>2 · Evidence or opinion?</h4>
+          <ul class="stm mt-s">
+            <li><b>A</b>Complaints took 6.5 days on average in October.</li>
+            <li><b>B</b>The staff are too slow with complaints.</li>
+            <li><b>C</b>37 of the 350 requests were complaints.</li>
+            <li><b>D</b>A complaints officer is the best fix.</li>
+            <li><b>E</b>The service standard is 3 working days.</li>
+            <li><b>F</b>Citizens will not accept a template reply.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="notes">
+      <p>Your turn. Open the activity in the portal and start the <b>5-minute</b> timer. Two parts: first, three questions about the order of the brief. Second, sort six statements into Evidence or Opinion.</p>
+      <p>There is also one open question at the end: write the Issue line for the other slow type, Permit follow-ups at 4.8 days. One sentence only. I will read a few aloud.</p>
+      <p>When the timer ends, press the button. The order: Issue, Evidence, Options, Risks, Recommendation, Decision needed. Evidence is A, C and E, you can point to each one in the table or the standard. B, D and F are opinions. Ask: "What record would you need to turn B into evidence?" Maayo kaayo, that is exactly the right question.</p>
+    </div>
+  </section>
+
+  <!-- 11 · Quick check -->
+  <section class="slide act" data-act="Portal activity" data-title="Quick check">
+    <div class="slide-head"><div><p class="kicker">Quick check · click an answer</p><h2 class="h2">The AI lists three options and says "Option B is clearly the best." Who makes the decision?</h2></div></div>
+    <div class="qc g2">
+      <div class="opt"><span class="l">A</span><div>The AI, because it analysed the data.<div class="why">No. AI supports the decision. It cannot be accountable for it.</div></div></div>
+      <div class="opt"><span class="l">B</span><div>Ana, because she wrote the prompt.<div class="why">No. Ana drafts and recommends. The decision belongs to the accountable officer.</div></div></div>
+      <div class="opt"><span class="l">C</span><div>Whoever replies first in the office group chat.<div class="why">No. A decision needs a named person who answers for it.</div></div></div>
+      <div class="opt" data-correct><span class="l">D</span><div>Sir Ben, after weighing the evidence, options and risks.<div class="why">Yes. The accountable officer decides and signs. AI and the brief support him.</div></div></div>
+    </div>
+    <div class="notes">
+      <p>Let them answer in the portal first, then click. The answer is <b>D</b>.</p>
+      <p>The AI's "clearly the best" is an opinion, and not even a signed one. Ana may recommend something different. Sir Ben, the accountable officer, weighs the brief and decides.</p>
+      <p>Click A to show its explanation: the AI cannot be asked to explain itself to the City Administrator, and it cannot be held responsible. Ask: "In your office, whose signature would be on this?"</p>
+    </div>
+  </section>
+
+  <!-- 12 · Recap -->
+  <section class="slide statement" data-title="Recap">
+    <p class="kicker">Recap · Topic 3.3 · Module 3 complete</p>
+    <h2 class="h2">AI widens the options. You weigh them. The officer signs.</h2>
+    <div class="recap mt-l">
+      <div class="card dark"><h4>Six parts, one page</h4><p>Issue, Evidence, Options, Risks, Recommendation, Decision needed.</p></div>
+      <div class="card dark"><h4>Evidence or opinion</h4><p>Evidence can be checked against a source. Label opinion as opinion.</p></div>
+      <div class="card dark"><h4>Support, not decide</h4><p>Ask AI for options, risks and the devil's advocate view. A person decides.</p></div>
+    </div>
+    <p class="lede mt-l">Next · <b style="color:var(--gold)">Module 4 · 4.1 Privacy and Confidentiality</b>: what must never be pasted into a public AI tool.</p>
+    <div class="notes">
+      <p>That closes Module 3. Say the line together: <b>AI widens the options, you weigh them, the officer signs.</b></p>
+      <p>In three topics we went from a table, to answers grounded in documents, to a one-page brief with a name and a date on it. That is decision support.</p>
+      <p>Bridge to Module 4: "All morning we have been careful about what we show the AI: totals, not names. Next we make that rule explicit. Module 4 is about using AI responsibly, starting with privacy and confidentiality." Daghang salamat, padayon ta!</p>
+    </div>
+  </section>
+
+</div>
+<script src="assets/runtime.js?v=31e08e36"></script>
+<script src="assets/dpe.js?v=77026d04"></script>
+</body>
+</html>

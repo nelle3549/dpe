@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base href="../">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3.2 Answers Grounded in Your Documents · Applied AI for Automation & Decision Support</title>
+<link rel="stylesheet" href="assets/base.css?v=7ec0fa28">
+<link rel="stylesheet" href="assets/animations/animations.css?v=cd8ec112">
+<link rel="stylesheet" href="assets/dpe.css?v=abcc599e">
+<style>
+/* 3.2 chat bubbles, sources panel + chat window, cited page */
+.chat{display:flex;flex-direction:column;gap:calc(var(--u)*.8)}
+.bub{border-radius:calc(var(--u)*1.1);padding:calc(var(--u)*.8) calc(var(--u)*1.2);font-size:calc(var(--u)*1.3);line-height:1.45;max-width:94%}
+.bub.me{align-self:flex-end;background:var(--mod);color:#fff;border-bottom-right-radius:.2em}
+.bub.ai{align-self:flex-start;background:var(--surface-2);border:1px solid var(--border);color:var(--text-1);border-bottom-left-radius:.2em}
+.who{font-size:calc(var(--u)*.85);font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3)}
+.flag{background:var(--coral-soft);color:var(--coral-ink);font-weight:700;padding:0 .3em;border-radius:3px}
+.ok{background:var(--green-soft);color:var(--green-ink);font-weight:700;padding:0 .4em;border-radius:3px}
+.cite{display:inline-flex;align-items:center;justify-content:center;min-width:1.6em;height:1.6em;border-radius:50%;background:var(--mod);color:#fff;font-size:.7em;font-weight:800;vertical-align:.18em;margin:0 .15em;font-family:var(--font-sans)}
+.cmp .card h4{font-size:calc(var(--u)*1.4)}
+.cmp .card .chat{margin-top:calc(var(--u)*.8)}
+.cmp .card .verdict{font-size:calc(var(--u)*1.15);color:var(--text-2);margin-top:calc(var(--u)*.8);line-height:1.4}
+.nb{display:grid;grid-template-columns:.75fr 1.7fr}
+.nb .srcs{background:#FAFBFD;border-right:1px solid var(--border);padding:calc(var(--u)*1.1)}
+.nb .hd{font-size:calc(var(--u)*1.1);font-weight:800;color:var(--text-1);margin-bottom:calc(var(--u)*.7)}
+.nb .s{display:grid;grid-template-columns:auto 1fr;gap:calc(var(--u)*.7);align-items:center;background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:calc(var(--u)*.6) calc(var(--u)*.8);margin-bottom:calc(var(--u)*.6);font-size:calc(var(--u)*1.05);line-height:1.3;color:var(--text-1)}
+.nb .s small{display:block;color:var(--text-3);font-size:.85em}
+.nb .s.on{border-color:var(--mod);background:var(--mod-soft)}
+.nb .add{border:calc(var(--u)*.12) dashed var(--border-strong);border-radius:var(--radius);padding:calc(var(--u)*.5);text-align:center;font-size:calc(var(--u)*1);color:var(--text-3);font-weight:700}
+.nb .chatp{padding:calc(var(--u)*1.1) calc(var(--u)*1.3);display:flex;flex-direction:column;gap:calc(var(--u)*.8)}
+.nb .pop{align-self:flex-start;max-width:94%;border:1px solid var(--mod);border-left:calc(var(--u)*.4) solid var(--mod);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow);padding:calc(var(--u)*.7) calc(var(--u)*1);font-size:calc(var(--u)*1.1);line-height:1.45;color:var(--text-1)}
+.nb .pop .lb{display:block;font-size:calc(var(--u)*.8);font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mod);margin-bottom:.25em}
+.nb .ask{border:1px solid var(--border-strong);border-radius:999px;padding:calc(var(--u)*.5) calc(var(--u)*1.1);font-size:calc(var(--u)*1.05);color:var(--text-3);margin-top:auto}
+.page{background:#fff;border:1px solid var(--border-strong);box-shadow:var(--shadow);padding:calc(var(--u)*1.5) calc(var(--u)*1.9);font-family:Calibri,'Segoe UI',Arial,sans-serif;font-size:calc(var(--u)*1.15);line-height:1.5;color:#222}
+.page .ph{display:flex;justify-content:space-between;font-size:.82em;color:#777;border-bottom:1px solid #ddd;padding-bottom:.4em;margin-bottom:.8em}
+.page h5{font-size:1.1em;margin:0 0 .5em;font-weight:700;color:#222}
+.page p+p{margin-top:.55em}
+.page mark{background:var(--gold-soft);padding:.05em .15em;border-radius:3px;box-shadow:0 0 0 calc(var(--u)*.15) var(--gold)}
+.five .card{padding-top:calc(var(--u)*1.4)}
+.five .card h4{font-size:calc(var(--u)*1.35)}
+.five .card p{font-size:calc(var(--u)*1.1)}
+.five .card.key{background:var(--gold-soft);border-top-color:var(--gold)}
+.uses .card h4{font-size:calc(var(--u)*1.4)}
+.uses .card p{font-size:calc(var(--u)*1.15)}
+.uses .card .q{font-style:italic;color:var(--text-2);margin-top:.5em}
+.tools .card h4{font-size:calc(var(--u)*1.4)}
+.tools .card p{font-size:calc(var(--u)*1.15)}
+.tools .card .k{display:block;font-size:calc(var(--u)*.8);font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mod);margin-bottom:.4em}
+.tbl.compact td,.tbl.compact th{padding:calc(var(--u)*.5) calc(var(--u)*.9)}
+</style>
+</head>
+<body class="m3" data-brand="Applied AI for Automation &amp; Decision Support · <b>Module 3</b> · 3.2 Answers Grounded in Your Documents">
+<div class="deck">
+
+  
+  <section class="slide cover" data-title="Cover">
+    <div class="cv-text">
+      <p class="kicker">Module 3 · AI for Decision Support</p>
+      <h1 class="h1" data-anim="fade-up">Answers Grounded in <span style="color:var(--gold)">Your Documents</span></h1>
+      <p class="lede" data-anim="fade-up">Give the AI your files. Make it show where every answer comes from.</p>
+      <div class="cv-meta">
+        <span class="tag ghost">Topic 3.2</span><span class="tag ghost">Next: 3.3 From Insight to Decision Brief</span>
+      </div>
+    </div>
+    <div class="cv-img"><img src="images/m3/3-6-cover.jpg" alt="Office shelves full of labelled ring binders"><div class="cv-num">3.2</div></div>
+    
+  </section>
+
+  
+  <section class="slide" data-title="Objectives">
+    <div class="slide-head"><div><p class="kicker">By the end of this topic</p><h2 class="h2">You will be able to…</h2></div></div>
+    <div class="obj anim-stagger-list">
+      <div class="card top"><span class="k">Explain</span><h4>Say what "grounded" means</h4><p>The AI answers only from the documents you give it, and shows a citation for each claim.</p></div>
+      <div class="card top"><span class="k">Verify</span><h4>Follow the five steps</h4><p>Add sources, ask, click the citation, verify the quote, then use it.</p></div>
+      <div class="card top"><span class="k">Protect</span><h4>Know the limits</h4><p>It can still misread or miss a page. Confidential files never go into a personal account.</p></div>
+    </div>
+    <div class="callout mt-l"><b>Have ready:</b> the LMS portal, signed in. This topic has one Quick check near the end.</div>
+    
+  </section>
+
+  
+  <section class="slide" data-title="The big idea">
+    <div class="split">
+      <div>
+        <p class="kicker">The big idea</p>
+        <h2 class="h2">Closed notes, the AI guesses. <em class="mod">Open notes</em>, it can point to the page.</h2>
+        <ul class="ticks mt-l anim-stagger-list">
+          <li><b>From 1.1:</b> a chat AI predicts likely words. It does not look facts up unless it is connected to search or to your files.</li>
+          <li><b>Grounded:</b> you hand it the documents and it answers from those.</li>
+          <li><b>Citations:</b> each claim carries a small number that links to the exact passage.</li>
+          <li><b>Your job:</b> open the passage and read it. AI is a copilot. You review, fact-check and own the result.</li>
+        </ul>
+      </div>
+      <div class="media"><img src="images/m3/3-6-tabs.jpg" alt="Book with coloured sticky tabs marking sections"></div>
+    </div>
+    
+  </section>
+
+  
+  <section class="slide" data-title="Memory or documents">
+    <div class="slide-head">
+      <div><p class="kicker">Same question, two kinds of answer</p><h2 class="h2">"What is our Service Desk's service standard?"</h2></div>
+      <span class="tag coral">Sample AI answers</span>
+    </div>
+    <div class="grid g2 cmp">
+      <div class="card top">
+        <h4><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#C62828"><circle cx="12" cy="12" r="10" /><path d="m15 9-6 6" /><path d="m9 9 6 6" /></svg> From memory, no document</h4>
+        <div class="chat">
+          <div class="bub ai">Service desks in government offices <span class="flag">usually resolve requests within 5 to 7 working days</span>.</div>
+        </div>
+        <p class="verdict">Sounds reasonable. But it is a guess about offices in general, not the City's rule. There is nothing to click and nothing to check.</p>
+      </div>
+      <div class="card top">
+        <h4><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#147A50"><circle cx="12" cy="12" r="10" /><path d="m9 12 2 2 4-4" /></svg> Grounded in the Service Desk Manual</h4>
+        <div class="chat">
+          <div class="bub ai">The service standard is to resolve every request within <span class="ok">3 working days</span><span class="cite">1</span>.</div>
+        </div>
+        <p class="verdict">Comes from the office's own manual. The number <span class="cite">1</span> opens the passage, so Ana can confirm it in seconds.</p>
+      </div>
+    </div>
+    <div class="callout gold mt-m"><b>The difference is not that one AI is smarter.</b> One was given the document. The other was left to guess.</div>
+    
+  </section>
+
+  
+  <section class="slide" data-title="Tools of this kind">
+    <div class="slide-head">
+      <div><p class="kicker">Where you can do this</p><h2 class="h2">Two ways to ground an answer</h2></div>
+      <span class="tag gold">Availability depends on your plan and account</span>
+    </div>
+    <div class="grid g2 tools anim-stagger-list">
+      <div class="card top"><span class="k">A notebook built on your sources</span><h4>NotebookLM</h4><p>A Google tool made for this. You add sources to a notebook, ask questions, and the answers cite passages from those sources.</p><p class="mt-s">One notebook per project keeps the sources from mixing.</p></div>
+      <div class="card top"><span class="k">File upload in a chat assistant</span><h4><img class="logo" src="assets/logos/google-gemini.svg" alt="">Gemini · <img class="logo mono" src="assets/logos/chatgpt.svg" alt="">ChatGPT · <img class="logo" src="assets/logos/microsoft-copilot.png" alt="">Copilot · Claude</h4><p>Attach a file to the chat and ask about it. Add this line to your prompt: <b>"Answer only from the attached file. Give the page or section for each point. If it is not in the file, say so."</b></p></div>
+    </div>
+    <div class="callout mt-l"><b>They are similar in kind.</b> How citations look, and how many files you can add, differs by tool and plan. The five steps stay the same.</div>
+    
+  </section>
+
+  
+  <section class="slide" data-title="Five steps">
+    <div class="slide-head">
+      <div><p class="kicker">The workflow</p><h2 class="h2">Add, ask, click, verify, use</h2></div>
+    </div>
+    <div class="grid g5 five anim-stagger-list">
+      <div class="card top"><span class="num">1</span><h4>Add sources</h4><p>Only files you are allowed to share. The latest approved version.</p></div>
+      <div class="card top"><span class="num">2</span><h4>Ask</h4><p>A plain, specific question. Use RTCF if the answer needs a format.</p></div>
+      <div class="card top key"><span class="num">3</span><h4>Click the citation</h4><p>Open the passage behind each claim that matters.</p></div>
+      <div class="card top key"><span class="num">4</span><h4>Verify the quote</h4><p>Does the page really say that? Same number, same condition, same date?</p></div>
+      <div class="card top"><span class="num">5</span><h4>Then use it</h4><p>Put it in your memo, with the document and page as your reference.</p></div>
+    </div>
+    <div class="callout warn mt-l"><b>Steps 3 and 4 are the ones people skip.</b> A citation tells you where to look. It does not prove the answer is right.</div>
+    
+  </section>
+
+  
+  <section class="slide" data-title="Ask the manual">
+    <div class="slide-head">
+      <div><p class="kicker">Worked example · steps 1 to 3</p><h2 class="h2">Ana asks the Service Desk Manual</h2></div>
+      <span class="tag gold">Drawn example, fictional documents</span>
+    </div>
+    <div class="win">
+      <div class="bar"><i></i><i></i><i></i><span>Notebook · Service Desk references</span></div>
+      <div class="nb">
+        <div class="srcs">
+          <div class="hd">Sources</div>
+          <div class="s on"><span class="cite">1</span><div>Service Desk Manual<small>PDF · 12 pages</small></div></div>
+          <div class="s"><span class="cite">2</span><div>Request log, October 2026<small>Sheet · 350 requests</small></div></div>
+          <div class="add">+ Add source</div>
+        </div>
+        <div class="chatp">
+          <div class="bub me">What is the service standard for resolving requests? Which request types missed it in October 2026?</div>
+          <div class="bub ai">The service standard is to resolve every request within <b>3 working days</b><span class="cite">1</span>. In October 2026, two request types took longer on average: <b>Permit follow-ups at 4.8 days</b> and <b>Complaints at 6.5 days</b><span class="cite">2</span>.</div>
+          <div class="pop"><span class="lb">Citation 1 · Service Desk Manual, page 4</span>"All requests received by the Service Desk shall be resolved within three (3) working days from the date of receipt."</div>
+          <div class="ask">Ask about your sources…</div>
+        </div>
+      </div>
+    </div>
+    
+  </section>
+
+  
+  <section class="slide" data-title="Check the cited page">
+    <div class="split">
+      <div class="page">
+        <div class="ph"><span>Service Desk Manual (fictional)</span><span>Page 4</span></div>
+        <h5>Section 2. Service Standard</h5>
+        <p>2.1 <mark>All requests received by the Service Desk shall be resolved within three (3) working days from the date of receipt.</mark></p>
+        <p>2.2 A request received after office hours is counted as received on the next working day.</p>
+        <p>2.3 A request that cannot be resolved within the standard shall be reported to the Section Chief, with the reason for the delay.</p>
+      </div>
+      <div>
+        <p class="kicker">Worked example · step 4</p>
+        <h2 class="h2">Read the page, not only the pop-up.</h2>
+        <table class="tbl compact mt-m">
+          <tr><th>The AI said</th><th>The source says</th><th></th></tr>
+          <tr><td>Within 3 working days</td><td>Manual, page 4, item 2.1: three (3) working days</td><td><span class="ok">Match</span></td></tr>
+          <tr><td>Permit follow-ups 4.8 days, Complaints 6.5 days</td><td>October log: 4.8 and 6.5</td><td><span class="ok">Match</span></td></tr>
+        </table>
+        <div class="callout tip mt-m"><b>Bonus from reading the page:</b> item 2.3 says delays must be reported to the section chief. Ana did not ask about that, and Sir Ben will want to know.</div>
+      </div>
+    </div>
+    
+  </section>
+
+  
+  <section class="slide" data-title="Good uses">
+    <div class="slide-head">
+      <div><p class="kicker">Where this helps in the office</p><h2 class="h2">Long documents you need to ask, not reread</h2></div>
+    </div>
+    <div class="grid g4 uses anim-stagger-list">
+      <div class="card top"><h4>Policy manuals</h4><p>Find the rule and the page.</p><p class="q">"What does the manual say about requests received after office hours?"</p></div>
+      <div class="card top"><h4>Long reports</h4><p>Pull out findings and figures, each with its page.</p><p class="q">"List the recommendations in this report, with page numbers."</p></div>
+      <div class="card top"><h4>Minutes archives</h4><p>Trace what was agreed, and when.</p><p class="q">"In which meetings was the venue booking form discussed, and what was decided?"</p></div>
+      <div class="card top"><h4>Procurement guidelines</h4><p>Locate the section that applies, then read it in full.</p><p class="q">"Which section covers supply requests? Quote it."</p></div>
+    </div>
+    <div class="callout mt-l"><b>Good questions ask for the location:</b> "which page", "which section", "quote it", "if it is not in the sources, say so".</div>
+    
+  </section>
+
+  
+  <section class="slide" data-title="Limits and privacy">
+    <div class="slide-head">
+      <div><p class="kicker">Grounded is safer, not perfect</p><h2 class="h2">Two limits, one hard rule</h2></div>
+      <span class="tag coral">Data Privacy Act · RA 10173</span>
+    </div>
+    <div class="grid g3 anim-stagger-list">
+      <div class="card top">
+        <h4>It can misread</h4>
+        <div class="chat mt-s">
+          <div class="bub me">Do Saturdays count?</div>
+          <div class="bub ai"><span class="flag">Yes, the 3 days include weekends</span><span class="cite">1</span>.</div>
+        </div>
+        <p class="mt-s">The cited page says <b>working</b> days. The citation is real. The reading is wrong.</p>
+      </div>
+      <div class="card top">
+        <h4>It can miss a page</h4>
+        <ul class="ticks mt-s">
+          <li>Scanned pages, tables and annexes are easier to miss.</li>
+          <li>It only knows the files you added. An amendment you did not add does not exist for it.</li>
+          <li>"Not found" means not found in these sources, not "no such rule".</li>
+        </ul>
+      </div>
+      <div class="card top">
+        <h4><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg> The hard rule</h4>
+        <ul class="ticks x mt-s">
+          <li><b>Never upload confidential files to a personal account.</b></li>
+          <li>No files with personal data: names with IDs, addresses, health or case details.</li>
+        </ul>
+        <p class="mt-s">Use the office-approved account. When unsure, ask your data protection officer.</p>
+      </div>
+    </div>
+    
+  </section>
+
+  
+  <section class="slide act" data-act="Portal activity" data-title="Quick check">
+    <div class="slide-head">
+      <div><p class="kicker">Quick check · click an answer</p><h2 class="h2">The AI answers from the manual: "Requests must be resolved within 3 working days [1]." What do you do before you put this in a memo?</h2></div>
+    </div>
+    <div class="qc g2">
+      <div class="opt"><span class="l">A</span><div>Use it right away, because a citation means it is correct</div></div>
+      <div class="opt"><span class="l">B</span><div>Ask the AI "Are you sure?" and trust the reply</div></div>
+      <div class="opt"><span class="l">C</span><div>Click citation 1 and read the quoted page yourself</div></div>
+      <div class="opt"><span class="l">D</span><div>Upload more files until the answer sounds more certain</div></div>
+    </div>
+    
+  </section>
+
+  
+  <section class="slide statement" data-title="Recap">
+    <p class="kicker">Recap · Topic 3.2</p>
+    <h2 class="h2">No citation, no trust. Citation, then check.</h2>
+    <div class="recap mt-l">
+      <div class="card dark"><h4>Grounded</h4><p>The AI answers from the documents you give it and shows a citation for each claim.</p></div>
+      <div class="card dark"><h4>Five steps</h4><p>Add sources, ask, click the citation, verify the quote, then use it.</p></div>
+      <div class="card dark"><h4>Limits</h4><p>It can misread or miss a page. Confidential files never go into a personal account.</p></div>
+    </div>
+    
+  </section>
+
+</div>
+<script src="assets/runtime.js?v=31e08e36"></script>
+<script src="assets/dpe.js?v=77026d04"></script>
+</body>
+</html>

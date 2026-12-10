@@ -1,0 +1,91 @@
+{
+  "topic": "3.1",
+  "title": "From Data to Insight",
+  "activities": [
+    {
+      "id": "aai3.1-a",
+      "slide": "Try it now: three checks on the AI summary",
+      "kind": "task",
+      "title": "Three checks on the AI summary",
+      "minutes": 5,
+      "intro": "An AI assistant wrote a summary of the Service Desk table for October 2026. Check its three claims against the table. Use your phone calculator.",
+      "blocks": [
+        {
+          "type": "steps",
+          "id": "steps",
+          "items": [
+            "Read the table: Document requests 124 (2.1 days), Permit follow-ups 86 (4.8 days), Complaints 37 (6.5 days), IT support 58 (1.4 days), Venue booking 45 (0.9 days).",
+            "Remember the service standard: resolve within 3 working days.",
+            "Add up the five request counts on your calculator.",
+            "Mark each AI claim below as right or wrong, then type the correct numbers."
+          ]
+        },
+        {
+          "type": "mcq",
+          "id": "c1",
+          "prompt": "Claim 1: \"The Service Desk handled 360 requests in October.\"",
+          "options": [
+            "Right",
+            "Wrong"
+          ]
+        },
+        {
+          "type": "mcq",
+          "id": "c2",
+          "prompt": "Claim 2: \"Document requests were 41% of all requests.\"",
+          "options": [
+            "Right",
+            "Wrong"
+          ]
+        },
+        {
+          "type": "mcq",
+          "id": "c3",
+          "prompt": "Claim 3: \"Two request types missed the 3-day standard: Permit follow-ups and Complaints.\"",
+          "options": [
+            "Right",
+            "Wrong"
+          ]
+        },
+        {
+          "type": "number",
+          "id": "total",
+          "prompt": "What is the correct total number of requests in October?",
+          "unit": "requests"
+        },
+        {
+          "type": "number",
+          "id": "share",
+          "prompt": "What share of all requests were Document requests? Divide 124 by the total and round to a whole number.",
+          "unit": "%"
+        }
+      ],
+      "help": [
+        "Total: add 124 + 86 + 37 + 58 + 45.",
+        "Share: divide 124 by the total, then multiply by 100.",
+        "A type misses the standard when its average days is above 3."
+      ]
+    },
+    {
+      "id": "aai3.1-qc",
+      "slide": "Quick check",
+      "kind": "check",
+      "title": "Quick check: a trend from one month",
+      "minutes": 1,
+      "intro": "Pick one answer.",
+      "blocks": [
+        {
+          "type": "mcq",
+          "id": "q",
+          "prompt": "The AI summary says \"Complaints are rising fast.\" Your table has October only. What do you do?",
+          "options": [
+            "Keep it. The AI analysed the data.",
+            "Ask the AI to draw a chart of the rise.",
+            "Remove the claim, or get September's numbers and compare first.",
+            "Change it to \"rising slowly\" to be safe."
+          ]
+        }
+      ]
+    }
+  ]
+}

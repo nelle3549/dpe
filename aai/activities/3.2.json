@@ -1,0 +1,27 @@
+{
+  "topic": "3.2",
+  "title": "Answers Grounded in Your Documents",
+  "activities": [
+    {
+      "id": "aai3.2-qc",
+      "slide": "Quick check",
+      "kind": "check",
+      "title": "Quick check: before you use a cited answer",
+      "minutes": 1,
+      "intro": "Pick one answer.",
+      "blocks": [
+        {
+          "type": "mcq",
+          "id": "q",
+          "prompt": "The AI answers from the manual: \"Requests must be resolved within 3 working days [1].\" What do you do before you put this in a memo?",
+          "options": [
+            "Use it right away, because a citation means it is correct",
+            "Ask the AI \"Are you sure?\" and trust the reply",
+            "Click citation 1 and read the quoted page yourself",
+            "Upload more files until the answer sounds more certain"
+          ]
+        }
+      ]
+    }
+  ]
+}

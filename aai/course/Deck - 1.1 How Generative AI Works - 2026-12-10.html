@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1.1 How Generative AI Works · Applied AI for Automation &amp; Decision Support</title>
+<link rel="stylesheet" href="assets/base.css?v=7ec0fa28">
+<link rel="stylesheet" href="assets/animations/animations.css?v=cd8ec112">
+<link rel="stylesheet" href="assets/dpe.css?v=abcc599e">
+<style>
+/* 1.1 only: next-word prediction bars, flow, chat bubbles, small cards */
+.pred{background:#fff;border:1px solid var(--border-strong);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);padding:calc(var(--u)*1.8) calc(var(--u)*2)}
+.pred .sent{font-size:calc(var(--u)*1.9);font-weight:700;color:var(--text-1);line-height:1.35}
+.pred .gap{display:inline-block;min-width:calc(var(--u)*7);border-bottom:calc(var(--u)*.3) solid var(--mod);color:var(--mod);text-align:center}
+.pred .r{display:grid;grid-template-columns:38% 1fr;gap:calc(var(--u)*1);align-items:center;margin-top:calc(var(--u)*1);font-size:calc(var(--u)*1.3);color:var(--text-1);font-weight:600}
+.pred .tr{height:calc(var(--u)*1.8);background:var(--surface-2);border-radius:calc(var(--u)*.4);overflow:hidden}
+.pred .b{height:100%;background:var(--mod);border-radius:calc(var(--u)*.4)}
+.pred .r.lo .b{background:var(--border-strong)}
+.pred .r.lo{color:var(--text-3)}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:calc(var(--u)*.8);align-items:stretch}
+.flow .st{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:calc(var(--u)*1.3);box-shadow:var(--shadow);text-align:center}
+.flow .st .e{font-size:calc(var(--u)*2.4);display:block;line-height:1.1;color:var(--mod)}
+.flow .st h4{font-size:calc(var(--u)*1.4);margin:calc(var(--u)*.5) 0 calc(var(--u)*.3)}
+.flow .st p{font-size:calc(var(--u)*1.2);color:var(--text-2);line-height:1.4}
+.flow .ar{align-self:center;font-size:calc(var(--u)*1.8);color:var(--mod);font-weight:800}
+.sm5 .card{padding:calc(var(--u)*1.3) calc(var(--u)*1.2)}
+.sm5 .card h4{font-size:calc(var(--u)*1.4);margin-top:calc(var(--u)*.5)}
+.sm5 .card p{font-size:calc(var(--u)*1.15)}
+.sm5 .card .e{font-size:calc(var(--u)*2.2);color:var(--mod);line-height:1;display:block}
+.sm5.bad .card .e{color:var(--coral-ink)}
+.sm5 .eg{font-size:calc(var(--u)*1.05);color:var(--text-3);font-style:italic;margin-top:calc(var(--u)*.5)}
+.chatw .body{display:flex;flex-direction:column;gap:calc(var(--u)*.8)}
+.bub{border-radius:calc(var(--u)*1);padding:calc(var(--u)*.9) calc(var(--u)*1.2);font-size:calc(var(--u)*1.35);line-height:1.45;max-width:92%}
+.bub.me{align-self:flex-end;background:var(--mod);color:#fff}
+.bub.ai{align-self:flex-start;background:var(--surface-2);border:1px solid var(--border);color:var(--text-1)}
+.flag{background:var(--coral-soft);color:var(--coral-ink);font-weight:700;padding:0 .3em;border-radius:3px}
+.vs h4{display:flex;align-items:center;gap:.4em}
+.vs .rule{font-family:var(--font-mono);font-size:calc(var(--u)*1.1);background:var(--surface-2);border-radius:var(--radius);padding:calc(var(--u)*.7) calc(var(--u)*.9);margin-top:calc(var(--u)*.8);color:var(--text-1);line-height:1.5}
+</style>
+</head>
+<body class="m1" data-brand="Applied AI for Automation &amp; Decision Support · <b>Module 1</b> · 1.1 How Generative AI Works">
+<div class="deck">
+
+  <!-- 1 · Cover -->
+  <section class="slide cover" data-title="Cover">
+    <div class="cv-text">
+      <p class="kicker">Module 1 · AI at Work: the Fundamentals</p>
+      <h1 class="h1" data-anim="fade-up">How Generative <span style="color:var(--gold)">AI Works</span></h1>
+      <p class="lede" data-anim="fade-up">What a chat AI really does when it answers you, what it is good at, where it fails, and why you stay in charge.</p>
+      <div class="cv-meta">
+        <span class="tag ghost">Topic 1.1</span><span class="tag ghost">~20 minutes</span><span class="tag ghost">Live webinar · 11 December 2026</span>
+      </div>
+    </div>
+    <div class="cv-img"><img src="images/m1/1-5-cover.jpg" alt="A woman typing a question into an AI chat on her laptop"><div class="cv-num">1.1</div></div>
+    <div class="notes">
+      <p><b>Maayong buntag, and welcome</b> to Applied AI for Automation and Decision Support. We have four hours together, and you do not need any coding for any of it.</p>
+      <p>The map for this morning, four modules: <b>1</b> AI at Work: the Fundamentals, <b>2</b> AI-Powered Automation, <b>3</b> AI for Decision Support, and <b>4</b> Responsible and Ethical AI.</p>
+      <p>Before we start: please <b>open the LMS portal and sign in</b> now, on your phone or your PC. The link is in the chat. The short activities and the course quiz happen there, so keep that tab open the whole morning.</p>
+      <p>Ask the room: "Type in the chat: have you used a chat AI for work, yes or not yet?" Both answers are welcome here.</p>
+    </div>
+  </section>
+
+  <!-- 2 · Objectives -->
+  <section class="slide" data-title="Objectives">
+    <div class="slide-head">
+      <div><p class="kicker">By the end of this topic</p><h2 class="h2">You will be able to…</h2></div>
+      <span class="tag gold">No coding needed</span>
+    </div>
+    <div class="obj anim-stagger-list">
+      <div class="card top"><span class="k">Explain</span><h4>Say what it is</h4><p>Describe AI, generative AI and a large language model in plain words.</p></div>
+      <div class="card top"><span class="k">Judge</span><h4>Know its limits</h4><p>Name what a chat AI does well and the five ways it commonly fails.</p></div>
+      <div class="card top"><span class="k">Place</span><h4>Put it in its role</h4><p>Tell rules-based automation from AI, and keep AI as a copilot.</p></div>
+    </div>
+    <div class="callout mt-l"><b>The standing message of this course:</b> AI is a copilot. You review, fact-check and own the result.</div>
+    <div class="notes">
+      <p>Three things for the next twenty minutes: <b>explain</b> what generative AI is, <b>judge</b> where it helps and where it fails, and <b>place</b> it in the right role in your office.</p>
+      <p>Read the line at the bottom aloud. You will hear it again in every module: AI is a copilot. You review, you fact-check, and you own the result.</p>
+      <p>Ask: "In one word, how do you feel about AI at work right now? Excited, curious, worried?" Read a few answers from the chat.</p>
+    </div>
+  </section>
+
+  <!-- 3 · The big idea -->
+  <section class="slide" data-title="The big idea">
+    <div class="split">
+      <div>
+        <p class="kicker">The big idea</p>
+        <h2 class="h2">A chat AI <em class="mod">predicts the next words</em>. It does not look facts up.</h2>
+        <ul class="ticks mt-l anim-stagger-list">
+          <li>It learned <b>patterns</b> from a very large amount of text.</li>
+          <li>It writes one piece of a word at a time, picking what is <b>likely</b> to come next.</li>
+          <li>Likely is <b>not the same as true</b>.</li>
+        </ul>
+        <div class="callout gold mt-m"><b>So:</b> it sounds fluent every time, right or wrong. Checking is your job.</div>
+      </div>
+      <div class="pred">
+        <p class="sent">The meeting will be held at the <span class="gap">?</span></p>
+        <div class="r"><span>conference room</span><div class="tr"><div class="b" style="width:88%"></div></div></div>
+        <div class="r"><span>city hall</span><div class="tr"><div class="b" style="width:62%"></div></div></div>
+        <div class="r"><span>covered court</span><div class="tr"><div class="b" style="width:38%"></div></div></div>
+        <div class="r lo"><span>refrigerator</span><div class="tr"><div class="b" style="width:3%"></div></div></div>
+        <p class="tiny mt-m">Longer bar = more likely next words. Bar lengths are an illustration only.</p>
+      </div>
+    </div>
+    <div class="notes">
+      <p>Think of the word suggestions on your phone keyboard when you text. A chat AI is a far bigger, far better-read version of that idea. It has seen so much text that it can guess the next words very well.</p>
+      <p>Look at the picture. "The meeting will be held at the..." Conference room is a likely ending. Refrigerator is not. But notice: the AI does not know where <b>your</b> meeting is. It only knows what usually follows those words.</p>
+      <p>That is the whole secret, and it explains everything else today: why it writes so smoothly, and why it can be smoothly wrong.</p>
+      <p>Ask: "If I never told it the venue, where does its answer come from?" From patterns. A guess.</p>
+    </div>
+  </section>
+
+  <!-- 4 · Three terms -->
+  <section class="slide" data-title="Three terms in plain words">
+    <div class="slide-head">
+      <div><p class="kicker">Vocabulary</p><h2 class="h2">Three terms, from widest to narrowest</h2></div>
+      <span class="tag">Each one sits inside the one before</span>
+    </div>
+    <div class="grid g3 anim-stagger-list">
+      <div class="card top"><span class="num">1</span><h4>AI</h4><p><b>Artificial intelligence:</b> software that does tasks we usually link with human thinking, such as recognising, sorting and predicting.</p><p class="small mt-s">Example: your email sorting spam from real mail.</p></div>
+      <div class="card top"><span class="num">2</span><h4>Generative AI</h4><p>AI that <b>creates new content</b>: text, images, audio or video, based on what you ask.</p><p class="small mt-s">Example: you ask for a draft memo and it writes one.</p></div>
+      <div class="card top"><span class="num">3</span><h4>Large language model</h4><p>The engine inside a chat AI. Trained on a very large amount of text to <b>predict the next words</b>. Often shortened to LLM.</p><p class="small mt-s">Example: the model behind the chat box you type into.</p></div>
+    </div>
+    <div class="callout mt-l"><b>In this course,</b> when we say "AI" we usually mean a chat assistant built on a large language model.</div>
+    <div class="notes">
+      <p>Three terms you will hear all morning. <b>AI</b> is the wide family: any software doing tasks that seem to need thinking. Your spam filter is AI.</p>
+      <p><b>Generative AI</b> is the part of the family that makes new content. And a <b>large language model</b> is the kind of generative AI that works with words. It is the engine inside the chat assistants.</p>
+      <p>You do not need to memorise the labels. Just keep the picture: wide, narrower, narrowest.</p>
+      <p>Ask: "Which of these three have you used this week without noticing?" Most people: the first one, every day.</p>
+    </div>
+  </section>
+
+  <!-- 5 · How it writes an answer -->
+  <section class="slide" data-title="How it writes an answer">
+    <div class="slide-head">
+      <div><p class="kicker">Inside one answer</p><h2 class="h2">From your prompt to its draft</h2></div>
+    </div>
+    <div class="flow anim-stagger-list">
+      <div class="st"><span class="e"><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg></span><h4>1 · You type a prompt</h4><p>Your question or instruction, plus any text you paste in.</p></div>
+      <span class="ar">→</span>
+      <div class="st"><span class="e"><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" /><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /><path d="M8 16H3v5" /></svg></span><h4>2 · It predicts, word by word</h4><p>Using patterns from its training text and what is in your chat.</p></div>
+      <span class="ar">→</span>
+      <div class="st"><span class="e"><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></svg></span><h4>3 · You get a draft</h4><p>Fluent and fast. A draft to check, not a verified answer.</p></div>
+    </div>
+    <div class="grid g2 mt-l">
+      <div class="callout warn"><b>On its own,</b> it answers from memory of patterns. It does not open a website or your office files.</div>
+      <div class="callout tip"><b>Connected to search or your files,</b> it can read those first and then answer. Better, but you still check the source.</div>
+    </div>
+    <div class="notes">
+      <p>Three steps. You type. It predicts word by word. You receive a draft. Use that word on purpose: a <b>draft</b>.</p>
+      <p>The two boxes below matter a lot. On its own, a chat AI does not look anything up. It is answering from the patterns it learned. Some assistants can be connected to web search, or you can give them a file. Then they can read first and answer second. We will use that in Module 3.</p>
+      <p>Whether a tool has search or file upload depends on the tool, your plan and your account. So never assume it checked.</p>
+      <p>Ask: "When you ask it about your own office, which box are you usually in?" The left one, unless you gave it the document.</p>
+    </div>
+  </section>
+
+  <!-- 6 · What it is good at -->
+  <section class="slide" data-title="What it is good at">
+    <div class="slide-head">
+      <div><p class="kicker">Strengths</p><h2 class="h2">Five things a chat AI does well</h2></div>
+      <span class="tag green">Words and patterns</span>
+    </div>
+    <div class="grid g5 sm5 anim-stagger-list">
+      <div class="card top"><span class="e"><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></svg></span><h4>Drafting</h4><p>A first version from your notes.</p><p class="eg">A memo to Service Desk staff.</p></div>
+      <div class="card top"><span class="e"><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h.01" /><path d="M3 18h.01" /><path d="M3 6h.01" /><path d="M8 12h13" /><path d="M8 18h13" /><path d="M8 6h13" /></svg></span><h4>Summarising</h4><p>Long text into key points.</p><p class="eg">A 10-page report in 5 bullets.</p></div>
+      <div class="card top"><span class="e"><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" /><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /><path d="M8 16H3v5" /></svg></span><h4>Rewording</h4><p>Same message, new tone or language.</p><p class="eg">Formal, simpler, or in Filipino.</p></div>
+      <div class="card top"><span class="e"><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 2 2 4-4" /><path d="m3 7 2 2 4-4" /><path d="M13 6h8" /><path d="M13 12h8" /><path d="M13 18h8" /></svg></span><h4>Sorting</h4><p>Messy text into groups.</p><p class="eg">Requests into complaint, permit, IT.</p></div>
+      <div class="card top"><span class="e"><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg></span><h4>Explaining</h4><p>Hard ideas in plain words.</p><p class="eg">"Explain this formula simply."</p></div>
+    </div>
+    <div class="callout tip mt-l"><b>What these share:</b> you bring the facts, the AI works on the words. That is where it saves the most time.</div>
+    <div class="notes">
+      <p>Five strengths, all about language: <b>drafting, summarising, rewording, sorting and explaining</b>.</p>
+      <p>Our running example today is a fictional office: the City Administrator's Office, Service Desk, in a city we will just call the City. Ana is the admin assistant. Sir Ben is the section chief. You will meet them in every module.</p>
+      <p>Look at what the five have in common. In each one, <b>you supply the facts</b> and the AI shapes the words. Paperwork is full of tasks like that.</p>
+      <p>Ask: "Which of the five would save you the most time this week? Type the word in the chat."</p>
+    </div>
+  </section>
+
+  <!-- 7 · Where it fails -->
+  <section class="slide" data-title="Where it fails">
+    <div class="slide-head">
+      <div><p class="kicker">Limits</p><h2 class="h2">Five ways it commonly goes wrong</h2></div>
+      <span class="tag coral">Expect these</span>
+    </div>
+    <div class="grid g5 sm5 bad anim-stagger-list">
+      <div class="card top" style="border-top-color:var(--coral)"><span class="e"><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /><path d="M12 9v4" /><path d="M12 17h.01" /></svg></span><h4>Hallucinations</h4><p>Invents facts, names, numbers or references that look real.</p></div>
+      <div class="card top" style="border-top-color:var(--coral)"><span class="e"><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg></span><h4>Outdated knowledge</h4><p>Its training stopped at some date. It may not know what changed after.</p></div>
+      <div class="card top" style="border-top-color:var(--coral)"><span class="e"><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2" /><line x1="8" x2="16" y1="6" y2="6" /><line x1="16" x2="16" y1="14" y2="18" /><path d="M16 10h.01" /><path d="M12 10h.01" /><path d="M8 10h.01" /><path d="M12 14h.01" /><path d="M8 14h.01" /><path d="M12 18h.01" /><path d="M8 18h.01" /></svg></span><h4>Arithmetic slips</h4><p>Totals, percentages and dates can come out wrong.</p></div>
+      <div class="card top" style="border-top-color:var(--coral)"><span class="e"><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" /><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" /><path d="M7 21h10" /><path d="M12 3v18" /><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2" /></svg></span><h4>Bias</h4><p>Repeats unfair patterns found in the text it learned from.</p></div>
+      <div class="card top" style="border-top-color:var(--coral)"><span class="e"><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="m9 12 2 2 4-4" /></svg></span><h4>Overconfidence</h4><p>Sounds just as sure when it is wrong as when it is right.</p></div>
+    </div>
+    <div class="callout warn mt-l"><b>The habit:</b> treat every name, date, number and reference in an AI answer as unchecked until you have checked it yourself.</div>
+    <div class="notes">
+      <p>Now the other side. Five ways it goes wrong, and all five follow from the big idea: it predicts likely words.</p>
+      <p>A <b>hallucination</b> is a made-up detail that looks real. <b>Outdated knowledge</b>: its training text ends at some point, so recent changes may be missing. <b>Arithmetic slips</b>: it can add or compute a percentage wrongly. <b>Bias</b>: it repeats patterns in its data, fair or not. And <b>overconfidence</b>: it never sounds unsure on its own.</p>
+      <p>Module 4 goes deeper on these. For now, just the habit on the slide: every name, date, number and reference is unchecked until you check it.</p>
+      <p>Ask: "Which of these five worries you most for your own office work?"</p>
+    </div>
+  </section>
+
+  <!-- 8 · A confident wrong answer -->
+  <section class="slide" data-title="A confident wrong answer">
+    <div class="split" style="grid-template-columns:1.1fr .9fr">
+      <div class="win chatw">
+        <div class="bar"><i></i><i></i><i></i><span>AI assistant · not connected to search or files</span></div>
+        <div class="body">
+          <div class="bub me">How many working days does our Service Desk have to resolve a request?</div>
+          <div class="bub ai">Your Service Desk must resolve requests within <span class="flag">5 working days</span>, <span class="flag">as stated in your office manual</span>.</div>
+          <div class="bub me">Our standard is 3 working days. Here it is, use only this.</div>
+          <div class="bub ai">Thank you. Using what you gave me: the standard is <b>3 working days</b>.</div>
+        </div>
+      </div>
+      <div>
+        <p class="kicker">Illustration</p>
+        <h2 class="h2">It never read the manual. It answered anyway.</h2>
+        <ul class="ticks x mt-m">
+          <li><b>"5 working days"</b> is a likely-sounding guess. The real standard is 3.</li>
+          <li><b>"As stated in your office manual"</b> is invented. It has no access to that file.</li>
+        </ul>
+        <div class="callout tip mt-m"><b>The fix:</b> give it the fact or the document, and check its answer against your own source.</div>
+      </div>
+    </div>
+    <div class="notes">
+      <p>Here is what a hallucination looks like. This is an illustration with our fictional Service Desk, not a capture from a real tool.</p>
+      <p>Ana asks about her own office's standard. The assistant has never seen the manual. But it does not say "I don't know." It gives a neat, confident answer: five working days, "as stated in your office manual." Both parts are made up. The real standard is three working days.</p>
+      <p>Then Ana does the right thing. She supplies the fact herself, and now the answer is right. Remember this pattern, kay it comes back all morning: <b>you bring the facts</b>.</p>
+      <p>Ask: "What made the first answer feel believable?" The confident tone, and the mention of a manual.</p>
+    </div>
+  </section>
+
+  <!-- 9 · The main assistants -->
+  <section class="slide" data-title="The main assistants">
+    <div class="slide-head">
+      <div><p class="kicker">The tools</p><h2 class="h2">Four well-known assistants, similar in kind</h2></div>
+      <span class="tag gold">Use the one your office allows</span>
+    </div>
+    <div class="grid g4 anim-stagger-list">
+      <div class="card top"><h4><img class="logo mono" src="assets/logos/chatgpt.svg" alt="">ChatGPT</h4><p>A chat assistant from OpenAI. Used in a browser or a phone app.</p></div>
+      <div class="card top"><h4><img class="logo" src="assets/logos/google-gemini.svg" alt="">Gemini</h4><p>A chat assistant from Google. Can also appear inside Google Workspace apps.</p></div>
+      <div class="card top"><h4><img class="logo" src="assets/logos/microsoft-copilot.png" alt="">Copilot</h4><p>A chat assistant from Microsoft. Can also appear inside Microsoft 365 apps.</p></div>
+      <div class="card top"><h4>Claude</h4><p>A chat assistant from Anthropic. Used in a browser or a phone app.</p></div>
+    </div>
+    <div class="grid g2 mt-l">
+      <div class="callout"><b>Same kind of tool:</b> each is built on a large language model. Each can draft, summarise and explain. Each can be wrong.</div>
+      <div class="callout gold"><b>What differs:</b> features such as search, file upload and in-app help. Availability depends on your plan and account.</div>
+    </div>
+    <div class="notes">
+      <p>Four names you will meet most often: <b>ChatGPT, Gemini, Copilot and Claude</b>. There are others. We are not selling any of them today.</p>
+      <p>The key point: they are <b>similar in kind</b>. All four are chat assistants built on large language models. What you learn this morning works on any of them. If your office uses Google, you will likely meet Gemini. If it uses Microsoft, Copilot.</p>
+      <p>Features differ by tool, and by free or paid plan, and they change often. So we say it honestly: availability depends on your plan and account. And for office work, use the tool your office allows.</p>
+      <p>Ask: "Which one have you tried, if any? Type the name in the chat."</p>
+    </div>
+  </section>
+
+  <!-- 10 · Automation vs AI -->
+  <section class="slide" data-title="Automation vs AI">
+    <div class="slide-head">
+      <div><p class="kicker">Two different helpers</p><h2 class="h2">Automation follows fixed steps. AI handles messy language.</h2></div>
+    </div>
+    <div class="grid g2 vs">
+      <div class="card top"><h4><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 2 2 4-4" /><path d="m3 7 2 2 4-4" /><path d="M13 6h8" /><path d="M13 12h8" /><path d="M13 18h8" /></svg> Rules-based automation</h4>
+        <ul class="ticks">
+          <li>Does <b>exactly</b> what the rule says, every time</li>
+          <li>Needs clean, <b>structured</b> input: a form, a row, a date</li>
+          <li>Cannot cope with a case the rule did not expect</li>
+        </ul>
+        <div class="rule">IF a request form is submitted<br>THEN send the acknowledgement email</div>
+      </div>
+      <div class="card top" style="border-top-color:var(--gold)"><h4><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg> Generative AI</h4>
+        <ul class="ticks">
+          <li>Reads and writes <b>free text</b>, even when it is messy</li>
+          <li>Flexible: handles wording nobody planned for</li>
+          <li>Can be <b>wrong</b>, and may answer differently each time</li>
+        </ul>
+        <div class="rule">"Read this citizen's message and suggest a category and a polite reply."</div>
+      </div>
+    </div>
+    <div class="callout tip mt-m"><b>Best together:</b> automation moves the work along fixed steps, AI handles the wording, and a person approves. That is Module 2.</div>
+    <div class="notes">
+      <p>The course title has two words: automation and AI. They are not the same thing.</p>
+      <p><b>Rules-based automation</b> is like a vending machine. Same input, same result, every time. If a form is submitted, send the acknowledgement. Reliable, but it only knows the rule.</p>
+      <p><b>Generative AI</b> is good with what rules cannot handle: a long message from a citizen, written in mixed English and Bisaya, with the real request buried in the third sentence. AI can read that and suggest a category. But it can be wrong, so someone checks.</p>
+      <p>Ask: "Think of one task in your office that always follows the same steps. Is that a job for a rule, or for AI?" A rule. Keep that task in mind for Module 2.</p>
+    </div>
+  </section>
+
+  <!-- 11 · Copilot, not pilot -->
+  <section class="slide" data-title="Copilot, not pilot">
+    <div class="split rev">
+      <div class="media"><img src="images/m2/2-6-review.jpg" alt="Two colleagues reviewing printed documents together"></div>
+      <div>
+        <p class="kicker">Your role</p>
+        <h2 class="h2">AI is the <em class="mod">copilot</em>. You are the pilot.</h2>
+        <ol class="steps mt-m">
+          <li><b>Review:</b> read every line of the draft before you use it.</li>
+          <li><b>Fact-check:</b> confirm names, dates, numbers and references against your own source.</li>
+          <li><b>Own it:</b> your name goes on the result, so the result is yours.</li>
+        </ol>
+        <div class="callout gold mt-m"><b>Test:</b> if you would not sign it, it is not ready.</div>
+      </div>
+    </div>
+    <div class="notes">
+      <p>This is the slide to remember from Topic 1.1. A copilot helps fly the plane. The pilot decides and is responsible for the flight.</p>
+      <p>Three duties stay with you: <b>review</b>, <b>fact-check</b>, and <b>own</b> the result. When a memo goes out with a wrong date, nobody blames the software. They look at the name at the bottom.</p>
+      <p>This is not meant to scare anyone. It is what makes AI safe to use. A draft that took ten seconds and a check that took five minutes is still much faster than starting from a blank page.</p>
+      <p>Ask: "Who checks your work before it goes out today? After this course, who checks the AI's work?" You do.</p>
+    </div>
+  </section>
+
+  <!-- 12 · Quick check -->
+  <section class="slide act" data-act="Portal activity" data-title="Quick check">
+    <div class="slide-head">
+      <div><p class="kicker">Quick check · click an answer</p><h2 class="h2">A chat AI with no search and no office files says your Service Desk standard is "5 working days". The real one is 3. What best explains this?</h2></div>
+    </div>
+    <div class="qc g2">
+      <div class="opt"><span class="l">A</span><div>It checked the City's records before answering.<div class="why">No. On its own it cannot open your records or any file.</div></div></div>
+      <div class="opt"><span class="l">B</span><div>It always gets numbers wrong, so ignore every number it gives.<div class="why">No. It is often right. The point is that you cannot tell without checking.</div></div></div>
+      <div class="opt" data-correct><span class="l">C</span><div>It predicted a likely-sounding answer from patterns. It has never seen your manual.<div class="why">Yes. It predicts likely words. Give it the fact or the document, then check.</div></div></div>
+      <div class="opt"><span class="l">D</span><div>The office changed the standard and the AI found out first.<div class="why">No. It has no way to learn about changes inside your office.</div></div></div>
+    </div>
+    <div class="notes">
+      <p>Open the quick check in the portal. Give them about a minute to answer there, then click to reveal. The answer is <b>C</b>.</p>
+      <p>Spend a moment on B. The lesson is not "AI is always wrong." It is often right, and that is exactly why people stop checking. The lesson is that a right answer and a wrong answer <b>sound the same</b>.</p>
+      <p>Ask: "So what should Ana have done first?" Given it the standard, or the manual, and then checked the answer.</p>
+    </div>
+  </section>
+
+  <!-- 13 · Recap -->
+  <section class="slide statement" data-title="Recap">
+    <p class="kicker">Recap · Topic 1.1</p>
+    <h2 class="h2">It predicts words. You bring the facts and own the result.</h2>
+    <div class="recap mt-l">
+      <div class="card dark"><h4>How it works</h4><p>A large language model predicts the next words from patterns. It does not look facts up unless connected to search or your files.</p></div>
+      <div class="card dark"><h4>Strengths and limits</h4><p>Good at drafting, summarising, rewording, sorting, explaining. Watch for hallucinations, old knowledge, arithmetic slips, bias, overconfidence.</p></div>
+      <div class="card dark"><h4>Copilot, not pilot</h4><p>Automation follows fixed steps, AI handles messy language, and you review, fact-check and own it.</p></div>
+    </div>
+    <p class="lede mt-l">Next · <b style="color:var(--gold)">1.2 Prompting That Works</b>: how to ask so the first draft is useful.</p>
+    <div class="notes">
+      <p>To sum up: a chat AI <b>predicts likely words</b>. That makes it very good with language, and it also explains its mistakes.</p>
+      <p>Four assistants, similar in kind. Automation for fixed steps, AI for messy language. And one role for you: the pilot.</p>
+      <p>Next, the most practical skill of the morning: how to write a prompt that gets a useful first draft. Ask before moving on: "Any question on how it works before we start prompting?"</p>
+    </div>
+  </section>
+
+</div>
+<script src="assets/runtime.js?v=31e08e36"></script>
+<script src="assets/dpe.js?v=77026d04"></script>
+</body>
+</html>

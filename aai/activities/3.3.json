@@ -1,0 +1,98 @@
+{
+  "topic": "3.3",
+  "title": "From Insight to Decision Brief",
+  "activities": [
+    {
+      "id": "aai3.3-a",
+      "slide": "Try it now: the one-page decision brief",
+      "kind": "task",
+      "title": "The one-page decision brief",
+      "minutes": 5,
+      "intro": "A decision brief has six parts: Issue, Evidence, Options, Risks, Recommendation, Decision needed. Put the parts in order, then sort six statements about the Service Desk into evidence or opinion.",
+      "blocks": [
+        {
+          "type": "mcq",
+          "id": "first",
+          "prompt": "Which part comes first in a decision brief?",
+          "options": [
+            "Recommendation",
+            "Issue",
+            "Options",
+            "Evidence"
+          ]
+        },
+        {
+          "type": "mcq",
+          "id": "after",
+          "prompt": "Which part comes right after Evidence?",
+          "options": [
+            "Risks",
+            "Recommendation",
+            "Options",
+            "Decision needed"
+          ]
+        },
+        {
+          "type": "mcq",
+          "id": "last",
+          "prompt": "Which part comes last?",
+          "options": [
+            "Decision needed: from whom, by when",
+            "Risks",
+            "Evidence",
+            "Issue"
+          ]
+        },
+        {
+          "type": "sort",
+          "id": "eo",
+          "prompt": "Evidence or opinion? Evidence can be checked against the table or the standard. Opinion is a judgment.",
+          "bins": [
+            "Evidence",
+            "Opinion"
+          ],
+          "items": [
+            "Complaints took 6.5 days on average in October.",
+            "The staff are too slow with complaints.",
+            "37 of the 350 requests were complaints.",
+            "A complaints officer is the best fix.",
+            "The service standard is 3 working days.",
+            "Citizens will not accept a template reply."
+          ]
+        },
+        {
+          "type": "text",
+          "id": "issue",
+          "prompt": "Write the Issue line for the other slow type: Permit follow-ups took 4.8 days on average against a 3-day standard. One sentence.",
+          "lines": 2
+        }
+      ],
+      "help": [
+        "The order: Issue, Evidence, Options, Risks, Recommendation, Decision needed.",
+        "Ask of each statement: can I point to the row or the record it comes from? If yes, it is evidence.",
+        "An Issue line says what needs deciding. It does not give the solution yet."
+      ]
+    },
+    {
+      "id": "aai3.3-qc",
+      "slide": "Quick check",
+      "kind": "check",
+      "title": "Quick check: who decides?",
+      "minutes": 1,
+      "intro": "Pick one answer.",
+      "blocks": [
+        {
+          "type": "mcq",
+          "id": "q",
+          "prompt": "The AI lists three options and says \"Option B is clearly the best.\" Who makes the decision?",
+          "options": [
+            "The AI, because it analysed the data.",
+            "Ana, because she wrote the prompt.",
+            "Whoever replies first in the office group chat.",
+            "Sir Ben, after weighing the evidence, options and risks."
+          ]
+        }
+      ]
+    }
+  ]
+}

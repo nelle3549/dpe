@@ -1,0 +1,101 @@
+{
+  "topic": "2.2",
+  "title": "Automating Documents and Messages",
+  "activities": [
+    {
+      "id": "aai2.2-a",
+      "slide": "Try it now: minutes from messy notes",
+      "kind": "task",
+      "title": "What must the minutes say?",
+      "minutes": 6,
+      "intro": "Read Ana's rough notes from the Service Desk meeting. Then answer four questions about what the correct minutes must say. Use only what is in the notes.",
+      "blocks": [
+        {
+          "type": "email",
+          "id": "notes",
+          "label": "Ana's rough notes",
+          "from": "Ana, Service Desk",
+          "subject": "svc desk mtg, mon nov 16, 2pm",
+          "body": [
+            "present: sir ben, ana, jun, liza",
+            "- ana showed acknowledgment reply. sir ben ok w/ 1 change: add svc desk phone no.",
+            "- ana to send final version to sir ben by wed nov 18",
+            "- jun: IT said ok. \"date received\" column goes in tracker by fri nov 20",
+            "- liza: call applicants on the pending permit list. no deadline set, report next mtg",
+            "- complaints: sir ben wants options. discuss next mtg, no decision yet",
+            "- next mtg mon nov 23, 2pm"
+          ]
+        },
+        {
+          "type": "mcq",
+          "id": "owner",
+          "prompt": "Who owns the action to add the \"date received\" column to the tracker?",
+          "options": [
+            "Ana",
+            "Jun",
+            "Liza",
+            "Sir Ben"
+          ]
+        },
+        {
+          "type": "mcq",
+          "id": "due",
+          "prompt": "By when must Ana send the final acknowledgment reply to Sir Ben?",
+          "options": [
+            "Monday, 16 November 2026",
+            "Wednesday, 18 November 2026",
+            "Friday, 20 November 2026",
+            "No date was stated"
+          ]
+        },
+        {
+          "type": "mcq",
+          "id": "liza",
+          "prompt": "What should the minutes show as the deadline for Liza's calls to applicants?",
+          "options": [
+            "Wednesday, 18 November 2026",
+            "Friday, 20 November 2026",
+            "No deadline set. She reports at the next meeting.",
+            "As soon as possible"
+          ]
+        },
+        {
+          "type": "mcq",
+          "id": "invented",
+          "prompt": "An AI draft of these minutes says: \"The team decided to assign a dedicated complaints officer.\" What do you do with that line?",
+          "options": [
+            "Keep it. It sounds reasonable.",
+            "Delete it. The notes say no decision yet, and options will be discussed at the next meeting.",
+            "Ask the AI if it is true.",
+            "Soften it to \"The team may assign a dedicated complaints officer.\""
+          ]
+        }
+      ],
+      "help": [
+        "Check each answer against the notes, line by line.",
+        "If the notes do not state a date, the minutes must not show one."
+      ]
+    },
+    {
+      "id": "aai2.2-qc",
+      "slide": "Quick check",
+      "kind": "check",
+      "title": "Quick check: before you send the minutes",
+      "minutes": 1,
+      "intro": "Pick one answer.",
+      "blocks": [
+        {
+          "type": "mcq",
+          "id": "q",
+          "prompt": "AI has turned your rough notes into neat minutes. Which check matters most before you send them?",
+          "options": [
+            "The table and headings look professional.",
+            "Every name, date and action matches your own notes.",
+            "The minutes are longer and more detailed than your notes.",
+            "You asked the AI, and it said the minutes are accurate."
+          ]
+        }
+      ]
+    }
+  ]
+}

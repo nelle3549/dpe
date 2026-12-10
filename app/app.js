@@ -166,7 +166,7 @@
     var p = S.profile;
     return '<header class="top"><div class="wrap"><a class="brand" href="#/"><span>DPE</span><span class="full"> · Digital Productivity Essentials</span></a>' +
       (p ? '<span class="who">' + esc(p.first_name) + (isAdmin() ? '<span class="fac"> · facilitator</span>' : isViewer() ? ' · preview' : '') + '</span>' +
-        (isAdmin() ? '<a class="btn-top fac" href="#/people">People</a>' + toolsBtn() : isViewer() ? '<a class="btn-top" href="#/people">People</a>' : '') +
+        (isAdmin() ? '<a class="btn-top fac" href="aai/" title="Open the Applied AI course site">Applied AI course</a><a class="btn-top fac" href="#/people">People</a>' + toolsBtn() : isViewer() ? '<a class="btn-top" href="#/people">People</a>' : '') +
         '<button id="signout">Sign out</button>' : '<a class="btn-top" href="#/login">Sign in</a>') +
       '</div></header>';
   }
@@ -185,6 +185,14 @@
     if (S.profile) {
       var c = await sb.from('cohorts').select('*').eq('id', S.profile.cohort_id).maybeSingle();
       S.cohort = c.data;
+      // the facilitator's account is shared with the Applied AI course (aai/): opening this site puts it back in this course's class
+      if (C.cohortCode && isAdmin() && (!S.cohort || S.cohort.join_code !== C.cohortCode)) {
+        var mine = await sb.from('cohorts').select('*').eq('join_code', C.cohortCode).maybeSingle();
+        if (mine.data) {
+          var up = await sb.from('profiles').update({ cohort_id: mine.data.id }).eq('id', S.profile.id).select().maybeSingle();
+          if (up.data) { S.profile = up.data; S.cohort = mine.data; }
+        }
+      }
     }
   }
   async function loadState() {

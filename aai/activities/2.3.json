@@ -1,0 +1,27 @@
+{
+  "topic": "2.3",
+  "title": "No-Code Workflows",
+  "activities": [
+    {
+      "id": "aai2.3-qc",
+      "slide": "Quick check",
+      "kind": "check",
+      "title": "Quick check: the safest workflow design",
+      "minutes": 1,
+      "intro": "Pick one answer.",
+      "blocks": [
+        {
+          "type": "mcq",
+          "id": "q",
+          "prompt": "Ana's new workflow drafts replies to Service Desk requests. Which design is the safest?",
+          "options": [
+            "The AI sends every reply right away, to save time",
+            "The AI drafts, Ana approves each reply, and every step is logged",
+            "Test it first on real citizen requests, with real names",
+            "Connect the office accounts first, then tell the ICT office later"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base href="../">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2.3 No-Code Workflows · Applied AI for Automation & Decision Support</title>
+<link rel="stylesheet" href="assets/base.css?v=7ec0fa28">
+<link rel="stylesheet" href="assets/animations/animations.css?v=cd8ec112">
+<link rel="stylesheet" href="assets/dpe.css?v=abcc599e">
+<style>
+/* 2.3 ladder, workflow diagram, approval card */
+.ladder{display:flex;flex-direction:column-reverse;gap:calc(var(--u)*.7)}
+.ladder .rung{display:grid;grid-template-columns:auto 1fr;gap:calc(var(--u)*1);align-items:center;background:#fff;border:1px solid var(--border-strong);border-radius:var(--radius);padding:calc(var(--u)*.8) calc(var(--u)*1.2);box-shadow:var(--shadow)}
+.ladder .rung:nth-child(2){margin-left:8%}.ladder .rung:nth-child(3){margin-left:16%}.ladder .rung:nth-child(4){margin-left:24%}
+.ladder .n{width:calc(var(--u)*2.6);height:calc(var(--u)*2.6);border-radius:50%;background:var(--surface-2);color:var(--text-2);font-weight:800;font-size:calc(var(--u)*1.3);display:flex;align-items:center;justify-content:center}
+.ladder h4{font-size:calc(var(--u)*1.4);margin:0}
+.ladder p{font-size:calc(var(--u)*1.1);color:var(--text-2);margin:0;line-height:1.35}
+.ladder .rung.on{border-color:var(--mod);background:var(--mod-soft)}
+.ladder .rung.on .n{background:var(--mod);color:#fff}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr auto 1fr;align-items:stretch;gap:calc(var(--u)*.5)}
+.node{background:#fff;border:1px solid var(--border-strong);border-top:calc(var(--u)*.45) solid var(--mod);border-radius:var(--radius);padding:calc(var(--u)*1) calc(var(--u)*1);box-shadow:var(--shadow)}
+.node .k{display:block;font-size:calc(var(--u)*.8);font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mod)}
+.node .ic2{display:block;font-size:calc(var(--u)*2.2);color:var(--mod);margin:calc(var(--u)*.5) 0 calc(var(--u)*.3)}
+.node h4{font-size:calc(var(--u)*1.3);line-height:1.25;margin:0 0 .3em}
+.node p{font-size:calc(var(--u)*1.05);line-height:1.4;color:var(--text-2);margin:0}
+.node.hum{border-top-color:var(--gold);background:var(--gold-soft)}
+.node.hum .k,.node.hum .ic2{color:#8A6200}
+.arr{display:flex;align-items:center;color:var(--text-3);font-size:calc(var(--u)*1.8)}
+.flow .back{grid-column:5 / span 3;border:calc(var(--u)*.15) dashed var(--coral);border-radius:var(--radius);padding:calc(var(--u)*.6) calc(var(--u)*1);font-size:calc(var(--u)*1.05);color:var(--coral-ink);background:var(--coral-soft);text-align:center}
+.flow .logline{grid-column:1 / span 3;font-size:calc(var(--u)*1.05);color:var(--text-2);align-self:center}
+.fld{border:1px solid var(--border);border-radius:var(--radius);padding:calc(var(--u)*.7) calc(var(--u)*1);font-size:calc(var(--u)*1.12);line-height:1.45;color:var(--text-1);background:#fff}
+.fld+.fld{margin-top:calc(var(--u)*.7)}
+.fld .lb{display:block;font-size:calc(var(--u)*.78);font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);margin-bottom:.25em}
+.fld.ai{background:var(--surface-2)}
+.btns{display:flex;gap:calc(var(--u)*.6);margin-top:calc(var(--u)*.9)}
+.btn{padding:.4em 1.2em;border-radius:999px;font-weight:700;font-size:calc(var(--u)*1.05);border:1px solid var(--border-strong);color:var(--text-1);background:#fff}
+.btn.go{background:var(--mod);border-color:var(--mod);color:#fff}
+.flag{background:var(--coral-soft);color:var(--coral-ink);font-weight:700;padding:0 .3em;border-radius:3px}
+.ok{background:var(--green-soft);color:var(--green-ink);font-weight:700;padding:0 .4em;border-radius:3px}
+.tools .card h4{font-size:calc(var(--u)*1.4)}
+.tools .card p{font-size:calc(var(--u)*1.15)}
+.tools .card .k{display:block;font-size:calc(var(--u)*.8);font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mod);margin-bottom:.4em}
+.rules .card{padding-top:calc(var(--u)*1.3)}
+.rules .card h4{font-size:calc(var(--u)*1.4)}
+.rules .card p{font-size:calc(var(--u)*1.15)}
+.tbl.compact td,.tbl.compact th{padding:calc(var(--u)*.5) calc(var(--u)*.9)}
+</style>
+</head>
+<body class="m2" data-brand="Applied AI for Automation &amp; Decision Support · <b>Module 2</b> · 2.3 No-Code Workflows">
+<div class="deck">
+
+  
+  <section class="slide cover" data-title="Cover">
+    <div class="cv-text">
+      <p class="kicker">Module 2 · AI-Powered Automation</p>
+      <h1 class="h1" data-anim="fade-up">No-Code <span style="color:var(--gold)">Workflows</span></h1>
+      <p class="lede" data-anim="fade-up">Let the steps run on their own. Keep a person at the approval step.</p>
+      <div class="cv-meta">
+        <span class="tag ghost">Topic 2.3</span><span class="tag ghost">Next: 10-minute break</span>
+      </div>
+    </div>
+    <div class="cv-img"><img src="images/m4/4-1-sticky.jpg" alt="Hands arranging sticky notes on a planning sheet"><div class="cv-num">2.3</div></div>
+    
+  </section>
+
+  
+  <section class="slide" data-title="Objectives">
+    <div class="slide-head"><div><p class="kicker">By the end of this topic</p><h2 class="h2">You will be able to…</h2></div></div>
+    <div class="obj anim-stagger-list">
+      <div class="card top"><span class="k">Read</span><h4>Name the four parts</h4><p>Point to the trigger, the steps, the human approval and the action in any workflow.</p></div>
+      <div class="card top"><span class="k">Choose</span><h4>Know the kinds of tools</h4><p>Tell an AI assistant inside your office apps from a workflow builder and a scripting tool.</p></div>
+      <div class="card top"><span class="k">Design</span><h4>Apply six safety rules</h4><p>Start small, keep an approval step, log everything, test with fake data, have an off switch, ask ICT first.</p></div>
+    </div>
+    <div class="callout mt-l"><b>Have ready:</b> the LMS portal, signed in. This topic has one Quick check near the end.</div>
+    
+  </section>
+
+  
+  <section class="slide" data-title="The big idea">
+    <div class="split">
+      <div>
+        <p class="kicker">The big idea · level 3 of the ladder</p>
+        <h2 class="h2">A workflow is a <em class="mod">routing slip</em> that moves by itself.</h2>
+        <ul class="ticks mt-l anim-stagger-list">
+          <li><b>Levels 1 and 2:</b> you start every task yourself, one at a time.</li>
+          <li><b>Level 3:</b> something happens, and the steps run in order without you starting them.</li>
+          <li><b>One step still waits for a person:</b> the approval.</li>
+          <li><b>Same standing rule:</b> AI is a copilot. You review, fact-check and own the result.</li>
+        </ul>
+      </div>
+      <div class="ladder">
+        <div class="rung"><span class="n">1</span><div><h4>Template</h4><p>A saved prompt or document template.</p></div></div>
+        <div class="rung"><span class="n">2</span><div><h4>Assistant</h4><p>A chat AI helps with one task at a time.</p></div></div>
+        <div class="rung on"><span class="n">3</span><div><h4>Workflow</h4><p>Steps run on a trigger, with a human approval step.</p></div></div>
+        <div class="rung"><span class="n">4</span><div><h4>Agent</h4><p>AI plans and takes several steps. Needs the tightest limits.</p></div></div>
+      </div>
+    </div>
+    
+  </section>
+
+  
+  <section class="slide" data-title="Four parts of a workflow">
+    <div class="slide-head">
+      <div><p class="kicker">How to read any workflow</p><h2 class="h2">Trigger, steps, human approval, action</h2></div>
+    </div>
+    <div class="grid g4 anim-stagger-list">
+      <div class="card top"><span class="num">1</span><h4><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" /></svg> Trigger</h4><p>The event that starts it. <b>"When a form is submitted."</b> "When an email arrives." "Every Monday at 8:00 AM."</p></div>
+      <div class="card top"><span class="num">2</span><h4><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18" /><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M3 9h18" /><path d="M3 15h18" /></svg> Steps</h4><p>What runs next, in order. Save a row. Ask AI to draft a reply. Rules-based steps and AI steps can mix.</p></div>
+      <div class="card top"><span class="num">3</span><h4><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 11 2 2 4-4" /><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /></svg> Human approval</h4><p>The flow <b>stops and waits</b>. A named person reads the draft, edits it, then approves or rejects.</p></div>
+      <div class="card top"><span class="num">4</span><h4><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg> Action</h4><p>What happens only <b>after</b> approval. Send the email. Update the log. Notify the section chief.</p></div>
+    </div>
+    <div class="callout gold mt-l"><b>Say it as one sentence:</b> "When <i>this happens</i>, do <i>these steps</i>, wait for <i>this person</i>, then <i>do that</i>."</div>
+    
+  </section>
+
+  
+  <section class="slide" data-title="The Service Desk flow">
+    <div class="slide-head">
+      <div><p class="kicker">Example · City Administrator's Office, Service Desk</p><h2 class="h2">From a form to an approved reply</h2></div>
+      <span class="tag gold">Fictional example</span>
+    </div>
+    <div class="flow">
+      <div class="node"><span class="k">Trigger</span><span class="ic2"><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></svg></span><h4>Google Form request</h4><p>Someone submits a request to the Service Desk.</p></div>
+      <div class="arr"><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></div>
+      <div class="node"><span class="k">Step</span><span class="ic2"><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18" /><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M3 9h18" /><path d="M3 15h18" /></svg></span><h4><img class="logo" src="assets/logos/google-sheets.svg" alt="">Row in Google Sheets</h4><p>The answers land as a new row, with the date received.</p></div>
+      <div class="arr"><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></div>
+      <div class="node"><span class="k">AI step</span><span class="ic2"><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" /><path d="M20 3v4" /><path d="M22 5h-4" /><path d="M4 17v2" /><path d="M5 18H3" /></svg></span><h4>AI drafts a reply and a category</h4><p>One of the five request types, plus a short draft reply.</p></div>
+      <div class="arr"><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></div>
+      <div class="node hum"><span class="k">Human approval</span><span class="ic2"><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 11 2 2 4-4" /><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /></svg></span><h4>Ana approves</h4><p>She reads, edits if needed, then approves. The flow waits for her.</p></div>
+      <div class="arr"><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></div>
+      <div class="node"><span class="k">Action</span><span class="ic2"><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg></span><h4><img class="logo" src="assets/logos/gmail.svg" alt="">Email sent, log updated</h4><p>The reply goes out. The row shows who approved and when.</p></div>
+      <div class="logline"><b>Every step writes to the log:</b> what came in, what the AI suggested, what Ana changed.</div>
+      <div></div>
+      <div class="back"><b>Not right?</b> Ana edits or rejects. Nothing is sent until she approves.</div>
+    </div>
+    <div class="callout mt-m"><b>October 2026:</b> the Service Desk handled <b>350 requests</b>. A flow like this saves the retyping, not the thinking.</div>
+    
+  </section>
+
+  
+  <section class="slide" data-title="The approval step">
+    <div class="split">
+      <div class="win">
+        <div class="bar"><i></i><i></i><i></i><span>Service Desk · waiting for approval</span></div>
+        <div class="body">
+          <div class="fld"><span class="lb">Request received (sample data)</span>"My business permit renewal has been pending for three weeks and nobody returns my calls. I want this recorded as a complaint."</div>
+          <div class="fld ai"><span class="lb">AI suggested category</span><span class="flag">Permit follow-ups</span></div>
+          <div class="fld ai"><span class="lb">AI draft reply</span>Thank you for your message. We have received your follow-up. <span class="flag">Your permit will be released within 3 working days.</span></div>
+          <div class="btns"><span class="btn go">Approve and send</span><span class="btn">Edit</span><span class="btn">Reject</span></div>
+        </div>
+      </div>
+      <div>
+        <p class="kicker">Why the flow waits for Ana</p>
+        <h2 class="h2">The draft sounds fine. Two things are wrong.</h2>
+        <ul class="ticks x mt-m">
+          <li><b>Wrong category:</b> the person asked to file a complaint. It belongs under Complaints.</li>
+          <li><b>Invented promise:</b> nobody told the AI when the permit will be released. It filled the gap.</li>
+        </ul>
+        <div class="callout tip mt-m"><b>Ana's edit:</b> category Complaints. Reply: "We have recorded your complaint and referred it to the section chief. We will update you once the permit office replies."</div>
+      </div>
+    </div>
+    
+  </section>
+
+  
+  <section class="slide" data-title="Tools of this kind">
+    <div class="slide-head">
+      <div><p class="kicker">What kind of tool is it?</p><h2 class="h2">Three families of tools</h2></div>
+      <span class="tag gold">Availability depends on your plan and account</span>
+    </div>
+    <div class="grid g3 tools anim-stagger-list">
+      <div class="card top"><span class="k">AI assistant inside your office apps</span><h4><img class="logo" src="assets/logos/google-gemini.svg" alt="">Gemini in Google Workspace</h4><p>An AI assistant that works inside Google's office apps.</p><h4 class="mt-s"><img class="logo" src="assets/logos/microsoft-copilot.png" alt="">Copilot in <img class="logo" src="assets/logos/microsoft-365.png" alt="">Microsoft 365</h4><p>An AI assistant that works inside Microsoft's office apps.</p></div>
+      <div class="card top"><span class="k">No-code workflow builders</span><h4>Power Automate</h4><p>Microsoft's workflow builder. You pick a trigger and add steps from a list.</p><h4 class="mt-s">Zapier · Make</h4><p>Web services that connect different apps with triggers and steps. No coding.</p></div>
+      <div class="card top"><span class="k">Scripting tool</span><h4>Google Apps Script</h4><p>A scripting tool for Google Workspace. It needs some code, so it is usually written by ICT staff or a trained colleague.</p></div>
+    </div>
+    <div class="callout warn mt-l"><b>Before any of these touches office accounts:</b> it needs the right plan and your administrator's approval. Ask your ICT office first.</div>
+    
+  </section>
+
+  
+  <section class="slide" data-title="Six design rules">
+    <div class="slide-head">
+      <div><p class="kicker">Before you build anything</p><h2 class="h2">Six rules for a safe workflow</h2></div>
+    </div>
+    <div class="grid g3 rules anim-stagger-list">
+      <div class="card top"><span class="num">1</span><h4>Start small</h4><p>One form, one request type, one team. Grow only after it works for a few weeks.</p></div>
+      <div class="card top"><span class="num">2</span><h4>Keep a human approval step</h4><p>Anything that leaves the office, or affects a person, waits for a named approver.</p></div>
+      <div class="card top"><span class="num">3</span><h4>Log everything</h4><p>What came in, what the AI wrote, who approved, when it was sent.</p></div>
+      <div class="card top"><span class="num">4</span><h4>Test with fake data</h4><p>Made-up names and requests first. Never test on real citizens' records.</p></div>
+      <div class="card top"><span class="num">5</span><h4>Have an off switch</h4><p>Know how to pause the flow, and who is allowed to do it. Keep the manual process ready.</p></div>
+      <div class="card top"><span class="num">6</span><h4>Ask your ICT office first</h4><p>Before connecting office email, drives or sheets to any tool. Personal data falls under the Data Privacy Act (RA 10173).</p></div>
+    </div>
+    
+  </section>
+
+  
+  <section class="slide" data-title="Test with fake data">
+    <div class="slide-head">
+      <div><p class="kicker">Rule 4 in practice</p><h2 class="h2">Ana tests the AI step with five made-up requests</h2></div>
+      <span class="tag coral">Result: 4 of 5 correct</span>
+    </div>
+    <table class="tbl compact">
+      <tr><th style="width:44%">Fake request</th><th>Ana expected</th><th>AI suggested</th><th style="width:12%">Result</th></tr>
+      <tr><td>"Requesting a certified copy of my clearance."</td><td>Document requests</td><td>Document requests</td><td><span class="ok">Match</span></td></tr>
+      <tr><td>"Any update on the permit I filed last month?"</td><td>Permit follow-ups</td><td>Permit follow-ups</td><td><span class="ok">Match</span></td></tr>
+      <tr><td>"The printer on the 2nd floor will not print."</td><td>IT support</td><td>IT support</td><td><span class="ok">Match</span></td></tr>
+      <tr><td>"Please reserve the conference hall on Friday afternoon."</td><td>Venue booking</td><td>Venue booking</td><td><span class="ok">Match</span></td></tr>
+      <tr><td>"The staff at the window was rude. I want this on record."</td><td><b>Complaints</b></td><td>Document requests</td><td><span class="flag">Miss</span></td></tr>
+    </table>
+    <div class="grid g2 mt-m">
+      <div class="callout warn"><b>What the miss tells her:</b> the AI saw "on record" and thought of documents. Complaints are the slowest type, 6.5 days on average, so a wrong label here costs the most.</div>
+      <div class="callout tip"><b>What she does:</b> adds two sample complaints to the AI step's instructions, tests again, and keeps the approval step either way.</div>
+    </div>
+    
+  </section>
+
+  
+  <section class="slide" data-title="A note on agents">
+    <div class="split">
+      <div>
+        <p class="kicker">Level 4 · a short note</p>
+        <h2 class="h2">An agent decides its own steps. So it needs the <em class="mod">tightest limits</em>.</h2>
+        <table class="tbl compact mt-m">
+          <tr><th></th><th>Workflow (level 3)</th><th>Agent (level 4)</th></tr>
+          <tr><td><b>Who sets the steps?</b></td><td>You, in advance</td><td>The AI, as it goes</td></tr>
+          <tr><td><b>Can you predict it?</b></td><td>Yes, same path each time</td><td>Less. The path can change</td></tr>
+          <tr><td><b>If it goes wrong</b></td><td>One step fails</td><td>Several actions may already be done</td></tr>
+        </table>
+      </div>
+      <div>
+        <div class="card top">
+          <h4><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg> Limits to ask about</h4>
+          <ul class="ticks mt-s">
+            <li><b>Access:</b> only the files and accounts the task needs.</li>
+            <li><b>Actions:</b> it may draft and suggest. Sending, deleting and paying need a person.</li>
+            <li><b>Log:</b> every action is recorded and can be reviewed.</li>
+            <li><b>Stop:</b> a person can halt it at any time.</li>
+          </ul>
+        </div>
+        <div class="callout gold mt-m"><b>For most offices today:</b> a level 3 workflow with an approval step is the sensible place to stop.</div>
+      </div>
+    </div>
+    
+  </section>
+
+  
+  <section class="slide act" data-act="Portal activity" data-title="Quick check">
+    <div class="slide-head">
+      <div><p class="kicker">Quick check · click an answer</p><h2 class="h2">Ana's new workflow drafts replies to Service Desk requests. Which design is the safest?</h2></div>
+    </div>
+    <div class="qc g2">
+      <div class="opt"><span class="l">A</span><div>The AI sends every reply right away, to save time</div></div>
+      <div class="opt"><span class="l">B</span><div>The AI drafts, Ana approves each reply, and every step is logged</div></div>
+      <div class="opt"><span class="l">C</span><div>Test it first on real citizen requests, with real names</div></div>
+      <div class="opt"><span class="l">D</span><div>Connect the office accounts first, then tell the ICT office later</div></div>
+    </div>
+    
+  </section>
+
+  
+  <section class="slide statement" data-title="Recap">
+    <p class="kicker">Recap · Topic 2.3</p>
+    <h2 class="h2">Let the steps run. Keep a person at the approval.</h2>
+    <div class="recap mt-l">
+      <div class="card dark"><h4>Four parts</h4><p>Trigger, steps, human approval, action. "When this happens, do these steps, wait for this person, then do that."</p></div>
+      <div class="card dark"><h4>Three families of tools</h4><p>AI assistants inside office apps, no-code workflow builders, scripting tools. Plan and admin approval needed.</p></div>
+      <div class="card dark"><h4>Six design rules</h4><p>Start small, keep the approval, log everything, test with fake data, have an off switch, ask ICT first.</p></div>
+    </div>
+    
+  </section>
+
+</div>
+<script src="assets/runtime.js?v=31e08e36"></script>
+<script src="assets/dpe.js?v=77026d04"></script>
+</body>
+</html>

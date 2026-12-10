@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base href="../">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2.1 Finding Tasks to Automate · Applied AI for Automation & Decision Support</title>
+<link rel="stylesheet" href="assets/base.css?v=7ec0fa28">
+<link rel="stylesheet" href="assets/animations/animations.css?v=cd8ec112">
+<link rel="stylesheet" href="assets/dpe.css?v=abcc599e">
+<style>
+/* deck-local helpers, built on the shared tokens */
+.tbl.audit{font-size:calc(var(--u)*1.3)}
+.tbl.audit th,.tbl.audit td{padding:calc(var(--u)*.6) calc(var(--u)*1)}
+.tbl.audit th:not(:first-child),.tbl.audit td:not(:first-child){text-align:center}
+.yn{display:inline-block;min-width:calc(var(--u)*4.2);padding:.12em .6em;border-radius:999px;font-size:.86em;font-weight:700}
+.yn.y{background:var(--green-soft);color:var(--green-ink)}
+.yn.n{background:var(--coral-soft);color:var(--coral-ink)}
+.yn.p{background:var(--gold-soft);color:#8A6200}
+.sc{font-family:var(--font-mono);font-weight:700;color:var(--mod)}
+.sign .card{padding-top:calc(var(--u)*1.4)}
+.sign .big{font-size:calc(var(--u)*3);font-weight:800;color:var(--mod);line-height:1}
+.sign .eg{font-size:calc(var(--u)*1.15);color:var(--text-2);margin-top:calc(var(--u)*.6);font-style:italic}
+/* the automation ladder: four rungs that step up */
+.lad{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*1);align-items:end}
+.lad .rung{background:var(--surface);border:1px solid var(--border);border-top:calc(var(--u)*.4) solid var(--mod);border-radius:var(--radius-lg);box-shadow:var(--shadow);padding:calc(var(--u)*1.2) calc(var(--u)*1.3)}
+.lad .rung:nth-child(1){min-height:calc(var(--u)*13)}
+.lad .rung:nth-child(2){min-height:calc(var(--u)*16)}
+.lad .rung:nth-child(3){min-height:calc(var(--u)*19)}
+.lad .rung:nth-child(4){min-height:calc(var(--u)*22);border-top-color:var(--coral)}
+.lad .n{font-size:calc(var(--u)*2.6);font-weight:800;color:var(--mod);line-height:1}
+.lad .rung:nth-child(4) .n{color:var(--coral-ink)}
+.lad h4{margin-top:calc(var(--u)*.4)}
+.lad p{font-size:calc(var(--u)*1.25);color:var(--text-2);line-height:1.45;margin-top:calc(var(--u)*.4)}
+.lad .who{display:block;margin-top:calc(var(--u)*.7);font-size:calc(var(--u)*.95);font-weight:700;color:var(--text-3)}
+.lad.sm .rung{min-height:0}
+.axis{display:flex;justify-content:space-between;font-size:calc(var(--u)*.95);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);margin-top:calc(var(--u)*.7)}
+/* effort vs risk picture */
+.mxwrap{display:grid;grid-template-columns:calc(var(--u)*2.4) 1fr;gap:calc(var(--u)*.6)}
+.mxwrap .yl{writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font-size:calc(var(--u)*.95);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3)}
+.mx{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*.7)}
+.mx .q{border-radius:var(--radius-lg);padding:calc(var(--u)*1.1) calc(var(--u)*1.3);min-height:calc(var(--u)*10.5);border:1px solid var(--border)}
+.mx .q h4{font-size:calc(var(--u)*1.45)}
+.mx .q p{font-size:calc(var(--u)*1.2);color:var(--text-2);line-height:1.45;margin-top:calc(var(--u)*.3)}
+.mx .q.hum{background:var(--coral-soft)}
+.mx .q.chk{background:var(--gold-soft)}
+.mx .q.lat{background:var(--surface-2)}
+.mx .q.go{background:var(--green-soft)}
+.xl2{text-align:center;font-size:calc(var(--u)*.95);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);margin-top:calc(var(--u)*.6)}
+/* task cards and bins for the sort */
+.tks{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*.7)}
+.tk{background:var(--surface);border:1px solid var(--border-strong);border-left:calc(var(--u)*.4) solid var(--mod);border-radius:var(--radius);padding:calc(var(--u)*.7) calc(var(--u)*.9);font-size:calc(var(--u)*1.2);line-height:1.4;color:var(--text-1)}
+.tk b{display:block;font-family:var(--font-mono);font-size:.8em;color:var(--mod)}
+.bins{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*.7)}
+.bin{border-radius:var(--radius);padding:calc(var(--u)*.6) calc(var(--u)*1);font-size:calc(var(--u)*1.2);font-weight:700;text-align:center}
+.bin.go{background:var(--green-soft);color:var(--green-ink)}
+.bin.chk{background:var(--gold-soft);color:#8A6200}
+.bin.hum{background:var(--coral-soft);color:var(--coral-ink)}
+</style>
+</head>
+<body class="m2" data-brand="Applied AI for Automation &amp; Decision Support · <b>Module 2</b> · 2.1 Finding Tasks to Automate">
+<div class="deck">
+
+  
+  <section class="slide cover" data-title="Cover">
+    <div class="cv-text">
+      <p class="kicker">Module 2 · AI-Powered Automation</p>
+      <h1 class="h1" data-anim="fade-up">Finding Tasks <span style="color:var(--gold)">to Automate</span></h1>
+      <p class="lede" data-anim="fade-up">Before any tool, look at your own week. Pick the routine, low-risk work first, and keep the judgment calls with people.</p>
+      <div class="cv-meta">
+        <span class="tag ghost">Topic 2.1</span><span class="tag ghost">~20 minutes</span><span class="tag ghost">DICT Region X · ICT Academy</span>
+      </div>
+    </div>
+    <div class="cv-img"><img src="images/m1/1-2-messy-desk.jpg" alt="A cluttered office desk piled with papers"><div class="cv-num">2.1</div></div>
+    
+  </section>
+
+  
+  <section class="slide" data-title="Objectives">
+    <div class="slide-head">
+      <div><p class="kicker">By the end of this topic</p><h2 class="h2">You will be able to…</h2></div>
+      <span class="tag gold">Opens Module 2</span>
+    </div>
+    <div class="obj anim-stagger-list">
+      <div class="card top"><span class="k">Audit</span><h4>List and mark your tasks</h4><p>Run a simple task audit and spot the four signs of a good candidate.</p></div>
+      <div class="card top"><span class="k">Ladder</span><h4>Pick the right rung</h4><p>Name the four levels of the automation ladder: Template, Assistant, Workflow, Agent.</p></div>
+      <div class="card top"><span class="k">Limits</span><h4>Keep the right work human</h4><p>Weigh effort saved against risk, and say what must stay with a person.</p></div>
+    </div>
+    <div class="callout mt-l"><b>Still true in this module:</b> AI is a copilot. You review, fact-check and own the result.</div>
+    
+  </section>
+
+  
+  <section class="slide" data-title="The big idea">
+    <div class="split rev">
+      <div class="media"><img src="images/m1/1-2-cover.jpg" alt="Shelves of neatly labelled office binders"></div>
+      <div>
+        <p class="kicker">The big idea</p>
+        <h2 class="h2">Don't automate your job. Automate the <em class="mod">routine parts</em> of it.</h2>
+        <ul class="ticks mt-l anim-stagger-list">
+          <li>Every job is a <b>mix of tasks</b>: some routine, some that need judgment.</li>
+          <li>AI helps most with tasks that are <b>repeated</b> and <b>full of text</b>.</li>
+          <li>The time you save goes back to the work that <b>needs a person</b>.</li>
+        </ul>
+        <div class="callout gold mt-m"><b>So:</b> choose the task first, then the tool. Not the other way around.</div>
+      </div>
+    </div>
+    
+  </section>
+
+  
+  <section class="slide" data-title="The task audit">
+    <div class="slide-head">
+      <div><p class="kicker">Step 1 · look at your own week</p><h2 class="h2">A task audit: list, then mark</h2></div>
+      <span class="tag">Ana · Service Desk, City Administrator's Office</span>
+    </div>
+    <table class="tbl audit">
+      <thead><tr><th style="width:36%">Ana's weekly task</th><th>Repetitive</th><th>Rule-based</th><th>Text-heavy</th><th>Low risk</th><th>Signs</th></tr></thead>
+      <tbody>
+        <tr><td><b>Acknowledge document requests</b></td><td><span class="yn y">Yes</span></td><td><span class="yn y">Yes</span></td><td><span class="yn y">Yes</span></td><td><span class="yn y">Yes</span></td><td class="sc">4 of 4</td></tr>
+        <tr><td><b>Draft the weekly supply request memo</b></td><td><span class="yn y">Yes</span></td><td><span class="yn y">Yes</span></td><td><span class="yn y">Yes</span></td><td><span class="yn y">Yes</span></td><td class="sc">4 of 4</td></tr>
+        <tr><td><b>Write minutes of the weekly meeting</b></td><td><span class="yn y">Yes</span></td><td><span class="yn p">Partly</span></td><td><span class="yn y">Yes</span></td><td><span class="yn p">Partly</span></td><td class="sc">3 of 4</td></tr>
+        <tr><td><b>Prepare travel orders for approval</b></td><td><span class="yn y">Yes</span></td><td><span class="yn y">Yes</span></td><td><span class="yn p">Partly</span></td><td><span class="yn n">No</span></td><td class="sc">2 of 4</td></tr>
+        <tr><td><b>Route complaints to the right officer</b></td><td><span class="yn y">Yes</span></td><td><span class="yn n">No</span></td><td><span class="yn n">No</span></td><td><span class="yn n">No</span></td><td class="sc">1 of 4</td></tr>
+      </tbody>
+    </table>
+    <div class="callout tip mt-m"><b>Do this for your own week:</b> write down 5 to 10 tasks, then mark each one. The tasks with the most "Yes" marks are where you start.</div>
+    
+  </section>
+
+  
+  <section class="slide" data-title="Four signs of a good candidate">
+    <div class="slide-head">
+      <div><p class="kicker">What to look for</p><h2 class="h2">Four signs of a good first candidate</h2></div>
+      <span class="tag gold">The more signs, the better</span>
+    </div>
+    <div class="grid g4 sign anim-stagger-list">
+      <div class="card top"><span class="big">1</span><h4 class="mt-s">Repetitive</h4><p>You do it every day or every week, almost the same way.</p><p class="eg">The weekly supply request memo.</p></div>
+      <div class="card top"><span class="big">2</span><h4 class="mt-s">Rule-based</h4><p>There is a clear pattern. You could teach it to a new hire in ten minutes.</p><p class="eg">"If the request is complete, send the acknowledgment."</p></div>
+      <div class="card top"><span class="big">3</span><h4 class="mt-s">Text-heavy</h4><p>Mostly reading, writing, rewording or summarising.</p><p class="eg">Replies, notices, minutes, summaries.</p></div>
+      <div class="card top"><span class="big">4</span><h4 class="mt-s">Low risk</h4><p>A mistake is easy to catch and easy to fix. Nobody is harmed.</p><p class="eg">An internal reminder you read before sending.</p></div>
+    </div>
+    <div class="callout warn mt-l"><b>Low risk is the one that decides.</b> A task can be repetitive, rule-based and text-heavy, and still be a poor choice if a mistake would hurt a person or the office.</div>
+    
+  </section>
+
+  
+  <section class="slide" data-title="The automation ladder">
+    <div class="slide-head">
+      <div><p class="kicker">Step 2 · how much to hand over</p><h2 class="h2">The automation ladder: four rungs</h2></div>
+      <span class="tag gold">Start low, climb slowly</span>
+    </div>
+    <div class="lad anim-stagger-list">
+      <div class="rung"><span class="n">1</span><h4>Template</h4><p>A saved prompt or a document template you reuse.</p><span class="who">You do every step.</span></div>
+      <div class="rung"><span class="n">2</span><h4>Assistant</h4><p>A chat AI helps with one task at a time. You ask, it drafts, you edit.</p><span class="who">You start and finish each task.</span></div>
+      <div class="rung"><span class="n">3</span><h4>Workflow</h4><p>Steps run on a trigger, with a human approval step before anything goes out.</p><span class="who">You approve.</span></div>
+      <div class="rung"><span class="n">4</span><h4>Agent</h4><p>AI plans and takes several steps by itself. It needs the tightest limits.</p><span class="who">You set limits and review.</span></div>
+    </div>
+    <div class="axis"><span>Less handed over</span><span>More handed over, more care needed</span></div>
+    
+  </section>
+
+  
+  <section class="slide" data-title="One task on four rungs">
+    <div class="slide-head">
+      <div><p class="kicker">The ladder in practice · Service Desk</p><h2 class="h2">One task, four rungs: replying to document requests</h2></div>
+      <span class="tag">124 of 350 requests in October · 35%</span>
+    </div>
+    <div class="lad sm">
+      <div class="rung"><span class="n">1</span><h4>Template</h4><p>Ana keeps one approved acknowledgment reply with blanks for the name, the document and the date.</p></div>
+      <div class="rung"><span class="n">2</span><h4>Assistant</h4><p>Ana asks a chat AI to adjust the reply for an unusual request. She edits, then sends.</p></div>
+      <div class="rung"><span class="n">3</span><h4>Workflow</h4><p>A new request form triggers a drafted reply. Ana reads it and clicks approve before it is sent.</p></div>
+      <div class="rung"><span class="n">4</span><h4>Agent</h4><p>AI reads the request, decides what to do, replies and updates the log by itself.</p></div>
+    </div>
+    <div class="grid g2 mt-m">
+      <div class="callout tip"><b>Why this task:</b> document requests are the biggest share of the Service Desk's work, and each reply follows the same pattern.</div>
+      <div class="callout warn"><b>Rung 4 is not where an office starts.</b> Nobody reads the reply before the citizen does, so the limits must be strict.</div>
+    </div>
+    
+  </section>
+
+  
+  <section class="slide" data-title="What stays human">
+    <div class="slide-head">
+      <div><p class="kicker">Step 3 · know the limits</p><h2 class="h2">Four things that stay with a person</h2></div>
+      <span class="tag coral">AI may assist. It does not decide.</span>
+    </div>
+    <div class="grid g4 anim-stagger-list">
+      <div class="card top" style="border-top-color:var(--coral)"><h4><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" /><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" /><path d="M7 21h10" /><path d="M12 3v18" /><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2" /></svg> Judgment</h4><p>Weighing a case that does not fit the usual pattern, such as how to resolve a complaint.</p></div>
+      <div class="card top" style="border-top-color:var(--coral)"><h4><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="m9 12 2 2 4-4" /></svg> Approvals</h4><p>Saying yes or no to a travel order, a purchase or a request. The approver is accountable.</p></div>
+      <div class="card top" style="border-top-color:var(--coral)"><h4><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" /></svg> Confidential cases</h4><p>Personnel matters, complaints about a person, anything with personal data.</p></div>
+      <div class="card top" style="border-top-color:var(--coral)"><h4><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></svg> Final sign-off</h4><p>The last read before a document leaves the office. Whoever signs it owns every word.</p></div>
+    </div>
+    <div class="callout mt-l"><b>AI can still help around these.</b> It can draft the travel order form or summarise a long file for the approver. The decision and the signature stay human.</div>
+    
+  </section>
+
+  
+  <section class="slide" data-title="Effort saved vs risk">
+    <div class="split" style="grid-template-columns:1.2fr .8fr;align-items:start">
+      <div>
+        <p class="kicker">A simple picture</p>
+        <h2 class="h2">Effort saved against risk</h2>
+        <div class="mxwrap mt-m">
+          <div class="yl">Risk if it goes wrong</div>
+          <div>
+            <div class="mx">
+              <div class="q hum"><h4>Keep human</h4><p>High risk, little time saved. Not worth it.</p></div>
+              <div class="q chk"><h4>Automate with a human check</h4><p>High risk, much time saved. AI drafts, a person approves.</p></div>
+              <div class="q lat"><h4>Later, if ever</h4><p>Low risk, little time saved. No hurry.</p></div>
+              <div class="q go"><h4>Good first candidate</h4><p>Low risk, much time saved. Start here.</p></div>
+            </div>
+            <p class="xl2">Effort saved: little on the left, much on the right</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h4>Two questions for any task</h4>
+        <ol class="steps sm mt-s">
+          <li><b>How much effort would this save</b> me in a normal week?</li>
+          <li><b>What happens if the output is wrong</b> and nobody notices?</li>
+        </ol>
+        <div class="callout warn mt-m"><b>Always human,</b> wherever it falls: judgment calls, approvals, confidential cases and final sign-off.</div>
+      </div>
+    </div>
+    
+  </section>
+
+  
+  <section class="slide" data-title="Try it now: sort the tasks">
+    <div class="slide-head">
+      <div><p class="kicker">Hands-on · in the portal</p><h2 class="h2">Sort Ana's eight tasks into three bins</h2></div>
+      <button class="timer" data-min="4">4:00</button>
+    </div>
+    <div class="try">
+      <div class="try-head"><span class="try-label">Try it now</span><span class="tiny">Open the activity in the portal and place each card</span></div>
+      <div class="tks">
+        <div class="tk"><b>1</b>Fix the grammar in her own draft email</div>
+        <div class="tk"><b>2</b>Make a blank template for the weekly supply request</div>
+        <div class="tk"><b>3</b>Summarise a long public advisory for her own reading</div>
+        <div class="tk"><b>4</b>Draft replies to citizens' document request follow-ups</div>
+        <div class="tk"><b>5</b>Turn meeting notes into minutes with action items</div>
+        <div class="tk"><b>6</b>Sort incoming requests into the five request types</div>
+        <div class="tk"><b>7</b>Approve or deny a travel order</div>
+        <div class="tk"><b>8</b>Decide how to resolve a complaint about a staff member</div>
+      </div>
+      <div class="bins mt-m">
+        <div class="bin go">Good first candidate</div>
+        <div class="bin chk">Automate with a human check</div>
+        <div class="bin hum">Keep human</div>
+      </div>
+      <div class="row mt-m"><button class="reveal-btn" data-target="ans-sort">Show the answers</button></div>
+      
+    </div>
+    
+  </section>
+
+  
+  <section class="slide act" data-act="Portal activity" data-title="Quick check">
+    <div class="slide-head">
+      <div><p class="kicker">Quick check · click an answer</p><h2 class="h2">A new request form comes in, AI drafts a reply, and Ana must click approve before it is sent. Which rung of the ladder is this?</h2></div>
+    </div>
+    <div class="qc g2">
+      <div class="opt"><span class="l">A</span><div>Rung 1: Template</div></div>
+      <div class="opt"><span class="l">B</span><div>Rung 2: Assistant</div></div>
+      <div class="opt"><span class="l">C</span><div>Rung 3: Workflow</div></div>
+      <div class="opt"><span class="l">D</span><div>Rung 4: Agent</div></div>
+    </div>
+    
+  </section>
+
+  
+  <section class="slide statement" data-title="Recap">
+    <p class="kicker">Recap · Topic 2.1</p>
+    <h2 class="h2">Choose the task first, then the tool.</h2>
+    <div class="recap mt-l">
+      <div class="card dark"><h4>Audit your week</h4><p>List your tasks and mark them: repetitive, rule-based, text-heavy, low risk.</p></div>
+      <div class="card dark"><h4>Climb the ladder slowly</h4><p>Template, Assistant, Workflow, Agent. Start on the lower rungs.</p></div>
+      <div class="card dark"><h4>Keep the right work human</h4><p>Judgment, approvals, confidential cases and final sign-off stay with a person.</p></div>
+    </div>
+    <p class="lede mt-l">Next · <b style="color:var(--gold)">2.2 Automating Documents and Messages</b>: rungs 1 and 2 in your daily paperwork.</p>
+    
+  </section>
+
+</div>
+<script src="assets/runtime.js?v=31e08e36"></script>
+<script src="assets/dpe.js?v=77026d04"></script>
+</body>
+</html>

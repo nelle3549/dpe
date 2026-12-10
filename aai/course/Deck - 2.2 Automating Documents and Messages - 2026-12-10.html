@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2.2 Automating Documents and Messages · Applied AI for Automation & Decision Support</title>
+<link rel="stylesheet" href="assets/base.css?v=7ec0fa28">
+<link rel="stylesheet" href="assets/animations/animations.css?v=cd8ec112">
+<link rel="stylesheet" href="assets/dpe.css?v=abcc599e">
+<style>
+/* deck-local helpers, built on the shared tokens */
+.bub{border-radius:var(--radius-lg);padding:calc(var(--u)*.9) calc(var(--u)*1.2);font-size:calc(var(--u)*1.25);line-height:1.5}
+.bub+.bub{margin-top:calc(var(--u)*.8)}
+.bub.me{background:var(--mod);color:#fff;margin-left:calc(var(--u)*3)}
+.bub.ai{background:#fff;border:1px solid var(--border-strong);margin-right:calc(var(--u)*1.5);color:#222}
+.bub .who{display:block;font-size:.78em;font-weight:800;letter-spacing:.1em;text-transform:uppercase;opacity:.75;margin-bottom:.3em}
+.bub.ai p+p{margin-top:.5em}
+/* prompt box with labelled parts */
+.pbox{background:var(--mod-deep);color:#fff;border-radius:var(--radius-lg);padding:calc(var(--u)*1.2) calc(var(--u)*1.5);font-size:calc(var(--u)*1.2);line-height:1.5;box-shadow:var(--shadow)}
+.pbox p+p{margin-top:.5em}
+.pbox .lb{display:inline-block;min-width:calc(var(--u)*5.6);font-size:.78em;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.pbox .bl{font-family:var(--font-mono);font-size:.9em;background:rgba(255,255,255,.16);padding:0 .3em;border-radius:.25em;white-space:nowrap}
+.pbox.lt{background:#fff;color:#222;border:1px solid var(--border-strong)}
+.pbox.lt .lb{color:var(--mod)}
+.pbox.lt .bl{background:var(--mod-soft);color:var(--mod);font-weight:600}
+/* drawn document page and rough notes */
+.page{background:#fff;border:1px solid var(--border-strong);box-shadow:var(--shadow);padding:calc(var(--u)*1.3) calc(var(--u)*1.7);font-family:Calibri,'Segoe UI',Arial,sans-serif;font-size:calc(var(--u)*1.12);line-height:1.45;color:#222}
+.page p+p{margin-top:.5em}
+.page h5{font-size:1.05em;font-weight:800;letter-spacing:.04em;margin:0}
+.page table{border-collapse:collapse;width:100%;margin-top:.5em;font-size:.95em}
+.page th,.page td{border:1px solid #C9CFD8;padding:.25em .55em;text-align:left;vertical-align:top}
+.page th{background:#EEF1F5;font-weight:700}
+.del{background:var(--coral-soft);color:var(--coral-ink);text-decoration:line-through}
+.ins{background:var(--green-soft);color:var(--green-ink);font-weight:700}
+.rough{background:#FFFBEA;border:1px solid #E6D9A8;border-left:calc(var(--u)*.45) solid var(--gold);border-radius:var(--radius);box-shadow:var(--shadow);padding:calc(var(--u)*1.1) calc(var(--u)*1.4);font-family:var(--font-mono);font-size:calc(var(--u)*1.08);line-height:1.55;color:#2B2B2B}
+.rough p{margin:0}
+.rough p+p{margin-top:.3em}
+.rough .hd{font-weight:700}
+/* five jobs */
+.jobs .card{padding:calc(var(--u)*1.3) calc(var(--u)*1.2)}
+.jobs .k{font-size:calc(var(--u)*.85);font-weight:800;color:var(--mod);letter-spacing:.12em;text-transform:uppercase}
+.jobs h4{font-size:calc(var(--u)*1.4);margin-top:calc(var(--u)*.4)}
+.jobs p{font-size:calc(var(--u)*1.15)}
+.jobs .eg{font-style:italic;margin-top:calc(var(--u)*.5)}
+/* ladder strip: rungs 1 and 2 lit */
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*.6)}
+.strip div{border-radius:var(--radius);padding:calc(var(--u)*.7) calc(var(--u)*1);font-size:calc(var(--u)*1.2);font-weight:700;background:var(--surface-2);color:var(--text-3);border:1px solid var(--border)}
+.strip div.on{background:var(--mod);color:#fff;border-color:var(--mod)}
+.strip div span{display:block;font-size:.8em;font-weight:500;opacity:.9}
+.tri{display:grid;grid-template-columns:auto 1fr;gap:calc(var(--u)*.4) calc(var(--u)*1);font-size:calc(var(--u)*1.2);align-items:baseline}
+.tri b{font-size:.8em;letter-spacing:.1em;text-transform:uppercase;color:var(--mod)}
+.asks{margin:0;padding-left:1.2em}
+.asks li{font-size:calc(var(--u)*1.3);line-height:1.45;margin:.35em 0}
+</style>
+</head>
+<body class="m2" data-brand="Applied AI for Automation &amp; Decision Support · <b>Module 2</b> · 2.2 Automating Documents and Messages">
+<div class="deck">
+
+  <!-- 1 · Cover -->
+  <section class="slide cover" data-title="Cover">
+    <div class="cv-text">
+      <p class="kicker">Module 2 · AI-Powered Automation</p>
+      <h1 class="h1" data-anim="fade-up">Automating Documents <span style="color:var(--gold)">and Messages</span></h1>
+      <p class="lede" data-anim="fade-up">Memos, replies, summaries, minutes and translations. AI writes the first draft in seconds. You check it and own it.</p>
+      <div class="cv-meta">
+        <span class="tag ghost">Topic 2.2</span><span class="tag ghost">~25 minutes</span><span class="tag ghost">DICT Region X · ICT Academy</span>
+      </div>
+    </div>
+    <div class="cv-img"><img src="images/m2/2-4-cover.jpg" alt="A pile of addressed letters and envelopes"><div class="cv-num">2.2</div></div>
+    <div class="notes">
+      <p>In Topic 2.1 we chose the tasks: routine, rule-based, text-heavy and low risk. We also met the automation ladder. Now we stand on the first two rungs, <b>Template</b> and <b>Assistant</b>, and use them on daily paperwork.</p>
+      <p>This is the topic most of you can use on Monday morning. No new software, no coding. A chat AI, a good prompt, and your own careful reading.</p>
+      <p>Ask the room: "Which piece of paperwork eats most of your week? Memos, emails, minutes or reports?" Let them type one word in the chat.</p>
+    </div>
+  </section>
+
+  <!-- 2 · Objectives -->
+  <section class="slide" data-title="Objectives">
+    <div class="slide-head">
+      <div><p class="kicker">By the end of this topic</p><h2 class="h2">You will be able to…</h2></div>
+      <span class="tag gold">Rungs 1 and 2 of the ladder</span>
+    </div>
+    <div class="obj anim-stagger-list">
+      <div class="card top"><span class="k">Draft</span><h4>Get a useful first draft</h4><p>Use Role, Task, Context, Format for memos, replies, summaries, minutes and translations.</p></div>
+      <div class="card top"><span class="k">Check</span><h4>Catch what AI invented</h4><p>Compare every name, date and action against your own notes before anything goes out.</p></div>
+      <div class="card top"><span class="k">Reuse</span><h4>Save what works</h4><p>Turn a good prompt into a template you and your team can use again.</p></div>
+    </div>
+    <div class="callout mt-l"><b>Hands-on today:</b> you will read short, messy meeting notes and decide what the correct minutes must say.</div>
+    <div class="notes">
+      <p>Three skills: <b>draft</b>, <b>check</b>, <b>reuse</b>. Drafting is the fast part. Checking is the part that protects you. Reusing is what turns a one-time trick into a habit for the whole section.</p>
+      <p>There is a hands-on near the end. You will read messy meeting notes, the kind we all write, and answer questions about what the minutes must say. So watch the worked example closely.</p>
+    </div>
+  </section>
+
+  <!-- 3 · The big idea -->
+  <section class="slide" data-title="The big idea">
+    <div class="slide-head">
+      <div><p class="kicker">The big idea</p><h2 class="h2">AI writes the first draft. <em class="mod">You</em> write the final one.</h2></div>
+    </div>
+    <div class="strip">
+      <div class="on">1 · Template<span>A saved prompt or document template</span></div>
+      <div class="on">2 · Assistant<span>A chat AI helps with one task at a time</span></div>
+      <div>3 · Workflow<span>Topic 2.3</span></div>
+      <div>4 · Agent<span>Topic 2.3</span></div>
+    </div>
+    <div class="grid g3 mt-l anim-stagger-list">
+      <div class="card top"><h4>The blank page is the slow part</h4><p>Starting a memo from nothing takes time. Editing a draft is faster.</p></div>
+      <div class="card top"><h4>AI is good with words</h4><p>Drafting, rewording, summarising and translating are its strongest skills.</p></div>
+      <div class="card top" style="border-top-color:var(--coral)"><h4>It fills gaps with guesses</h4><p>A missing date or name may come back invented, and it will look just as neat.</p></div>
+    </div>
+    <div class="callout gold mt-m"><b>The routine for every document:</b> prompt with Role, Task, Context, Format. Then Check: review, fact-check, edit.</div>
+    <div class="notes">
+      <p>Here is the ladder from Topic 2.1. Today we light up the first two rungs only. On both, <b>you</b> start the task and <b>you</b> finish it.</p>
+      <p>Why does AI help so much with paperwork? Because the slow part is the blank page. AI gives you something to edit in a few seconds. But remember Module 1: it predicts likely words. If you leave a gap, a date or a name, it may fill the gap with a guess, and the guess will look as neat as everything else.</p>
+      <p>So the routine never changes: Role, Task, Context, Format, then Check. Ask: "Which part do you think people skip when they are busy?" The Check. That is the one we practise today.</p>
+    </div>
+  </section>
+
+  <!-- 4 · Five paperwork jobs -->
+  <section class="slide" data-title="Five paperwork jobs">
+    <div class="slide-head">
+      <div><p class="kicker">Where it helps</p><h2 class="h2">Five paperwork jobs for a chat AI</h2></div>
+      <div class="chips" style="flex:none"><span class="chip"><img class="logo" src="assets/logos/microsoft-copilot.png" alt="">Copilot</span><span class="chip"><img class="logo" src="assets/logos/google-gemini.svg" alt="">Gemini</span><span class="chip"><img class="logo mono" src="assets/logos/chatgpt.svg" alt="">ChatGPT</span><span class="chip">Claude</span></div>
+    </div>
+    <div class="grid g5 jobs anim-stagger-list">
+      <div class="card top"><span class="k">Draft</span><h4>Memos and letters</h4><p>A first draft from your own facts.</p><p class="eg">A reminder memo on the service standard.</p></div>
+      <div class="card top"><span class="k">Reply</span><h4>Routine emails</h4><p>The same polite answer, adjusted for each request.</p><p class="eg">"Your request was received."</p></div>
+      <div class="card top"><span class="k">Summarise</span><h4>Long documents</h4><p>The main points, the deadlines, what you must do.</p><p class="eg">A long public advisory.</p></div>
+      <div class="card top"><span class="k">Minutes</span><h4>Notes to minutes</h4><p>Rough notes or a transcript become minutes with action items.</p><p class="eg">The weekly section meeting.</p></div>
+      <div class="card top"><span class="k">Translate</span><h4>English, Filipino, Bisaya</h4><p>One notice in the languages your public reads.</p><p class="eg">A closure notice for the lobby.</p></div>
+    </div>
+    <div class="callout warn mt-l"><b>Before you paste anything:</b> no personal data or confidential records in a public AI tool. Use the tool and the account your office allows.</div>
+    <div class="notes">
+      <p>Five jobs, and all five are text-heavy and repeated, so they pass the task audit. Drafting memos and letters. Replying to routine emails. Summarising long documents. Turning rough notes into minutes. And translating between English, Filipino and Bisaya.</p>
+      <p>Any of the main assistants can do these: Copilot, Gemini, ChatGPT, Claude. They are similar in kind. Use the one your office allows.</p>
+      <p>Read the warning aloud. We cover privacy fully in Module 4, but the habit starts now: no personal data and no confidential records in a public tool. Ask: "Which of the five would save you the most time?"</p>
+    </div>
+  </section>
+
+  <!-- 5 · Draft a memo -->
+  <section class="slide" data-title="Draft a memo">
+    <div class="slide-head">
+      <div><p class="kicker">Job 1 · memos and letters</p><h2 class="h2">Give the facts. Let AI shape the words.</h2></div>
+      <span class="tag">Service Desk · October 2026</span>
+    </div>
+    <div class="grid g2" style="align-items:start">
+      <div>
+        <div class="pbox">
+          <p><span class="lb">Role</span>You are an administrative assistant at a city government Service Desk.</p>
+          <p><span class="lb">Task</span>Draft a short internal memo reminding staff of our service standard.</p>
+          <p><span class="lb">Context</span>The standard is to resolve requests within 3 working days. In October 2026, Permit follow-ups averaged 4.8 days and Complaints averaged 6.5 days. From the Section Chief, to all Service Desk staff.</p>
+          <p><span class="lb">Format</span>Under 150 words, three short paragraphs, formal but friendly. Leave <span class="bl">[DATE]</span> and <span class="bl">[MEMO NO.]</span> as blanks.</p>
+        </div>
+        <p class="tiny mt-s">Ana's prompt. Every number comes from the Service Desk's own October table.</p>
+      </div>
+      <div>
+        <div class="page">
+          <p><b>MEMORANDUM</b> No. [MEMO NO.] · [DATE]</p>
+          <p><b>TO:</b> All Service Desk staff · <b>FROM:</b> The Section Chief</p>
+          <p>This is a reminder that our service standard is to resolve every request within 3 working days.</p>
+          <p>In October 2026, Permit follow-ups took an average of 4.8 days and Complaints took an average of 6.5 days. Both are above our standard…</p>
+        </div>
+        <ul class="ticks mt-s">
+          <li style="font-size:calc(var(--u)*1.3);margin:calc(var(--u)*.5) 0"><b>Check:</b> 3 days, 4.8 and 6.5 match the table.</li>
+          <li style="font-size:calc(var(--u)*1.3);margin:calc(var(--u)*.5) 0"><b>Blanks stayed blank.</b> Ana fills the date and memo number herself.</li>
+          <li style="font-size:calc(var(--u)*1.3);margin:calc(var(--u)*.5) 0"><b>Sir Ben reads and signs.</b> It is his memo.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="notes">
+      <p>Job one, a memo. On the left is Ana's prompt with the four parts from Module 1. Look at <b>Context</b>: she gives the real facts herself. The 3-day standard, 4.8 days for permit follow-ups, 6.5 days for complaints. The AI does not know these. If she left them out, it would guess.</p>
+      <p>Look at <b>Format</b> as well. She asks the AI to leave the date and memo number as blanks. That is a useful trick: you tell it which facts <b>not</b> to make up.</p>
+      <p>On the right, the draft that came back, and the three checks. The numbers match the table. The blanks stayed blank. And Sir Ben, whose name is on it, reads and signs. Ask: "What would the AI have written if Ana did not say 'leave the memo number blank'?" Most likely an invented number.</p>
+    </div>
+  </section>
+
+  <!-- 6 · Reply to routine emails -->
+  <section class="slide" data-title="Reply to routine emails">
+    <div class="slide-head">
+      <div><p class="kicker">Job 2 · routine replies</p><h2 class="h2">One good reply, used many times</h2></div>
+      <span class="tag gold">Rung 1: Template</span>
+    </div>
+    <div class="grid g2" style="align-items:start">
+      <div class="win">
+        <div class="bar"><i></i><i></i><i></i><span>Inbox · Service Desk</span></div>
+        <div class="body">
+          <div class="bub ai" style="margin-right:calc(var(--u)*3)"><span class="who">From a citizen</span>Good day. I requested a certified copy of a document last week. May I know the status? Thank you.</div>
+          <div class="bub me"><span class="who">Ana's saved reply</span>Dear [NAME], thank you for your message. We received your request for [DOCUMENT] on [DATE RECEIVED]. Our standard is to resolve requests within 3 working days. Status: [STATUS]. For questions, please reply to this email.</div>
+        </div>
+      </div>
+      <div>
+        <ul class="ticks">
+          <li><b>AI helps write the template once:</b> polite, short, clear. Sir Ben approves the wording.</li>
+          <li><b>Facts go in the blanks,</b> and they come from the request tracker, never from the AI.</li>
+          <li><b>Ask the assistant for versions:</b> shorter, warmer, or in Filipino, for the unusual cases.</li>
+          <li><b>Read before you send.</b> Every time.</li>
+        </ul>
+        <div class="callout tip mt-m"><b>Why start here:</b> document requests were 124 of the 350 requests in October. One good reply serves the biggest share of the work.</div>
+      </div>
+    </div>
+    <div class="notes">
+      <p>Job two, routine replies. A citizen asks, "What is the status of my request?" Ana answers this question many times a week. In October, document requests were <b>124 of the 350</b> requests, the biggest share.</p>
+      <p>So she builds a <b>template</b>, rung 1. AI helps her write it once: polite, short, clear. Sir Ben approves the wording. After that, she only fills the blanks: name, document, date received, status. Those facts come from the request tracker, never from the AI.</p>
+      <p>For an unusual case she moves to rung 2 and asks the assistant for a version: shorter, warmer, or in Filipino. Notice she does not paste the citizen's personal details into a public tool. Ask: "Which reply do you type again and again in your office?" That is your first template.</p>
+    </div>
+  </section>
+
+  <!-- 7 · Summarise and translate -->
+  <section class="slide" data-title="Summarise and translate">
+    <div class="slide-head">
+      <div><p class="kicker">Jobs 3 and 5 · long documents and languages</p><h2 class="h2">Summarise and translate, then compare with the original</h2></div>
+    </div>
+    <div class="grid g2">
+      <div class="card top"><h4>Summarise a long document</h4>
+        <div class="pbox lt mt-s">Summarise this advisory in 5 bullets for Service Desk staff. List every deadline and what our office must do. For each deadline, quote the exact sentence it comes from.</div>
+        <ul class="ticks mt-s">
+          <li style="font-size:calc(var(--u)*1.3)">Asking for the <b>exact sentence</b> makes checking fast.</li>
+          <li style="font-size:calc(var(--u)*1.3)">A summary can <b>miss a page</b>. For anything you must act on, read that part yourself.</li>
+        </ul>
+      </div>
+      <div class="card top"><h4>Translate a notice</h4>
+        <div class="pbox lt mt-s">Translate this notice into Filipino and into Bisaya. Keep it polite and simple. Do not change names, dates, times or amounts.</div>
+        <div class="tri mt-s">
+          <b>English</b><span>The office is closed on Monday.</span>
+          <b>Filipino</b><span>Sarado ang opisina sa Lunes.</span>
+          <b>Bisaya</b><span>Sirado ang opisina sa Lunes.</span>
+        </div>
+        <ul class="ticks mt-s">
+          <li style="font-size:calc(var(--u)*1.3)">Quality <b>varies by language</b>. A fluent speaker reads it before it is posted.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout mt-m"><b>The same check for both:</b> put the AI's version beside the original. Names, dates, times and amounts must be identical.</div>
+    <div class="notes">
+      <p>Two jobs on one slide, because the check is the same. <b>Summarising</b>: ask for a fixed number of bullets, ask for the deadlines, and ask it to quote the exact sentence for each deadline. That last request is the smart part. It lets you find the sentence in the original and confirm it in seconds.</p>
+      <p><b>Translating</b>: AI can move a notice between English, Filipino and Bisaya quickly. Tell it not to change names, dates, times or amounts. And be honest about the limits: quality varies by language, and Bisaya differs from place to place. A fluent speaker should read it before it goes on the lobby wall. Many of you are that fluent speaker.</p>
+      <p>Ask: "Naa bay notice sa inyong opisina nga English ra?" Is there a notice in your office that is in English only? That is an easy first try.</p>
+    </div>
+  </section>
+
+  <!-- 8 · Worked example: rough notes -->
+  <section class="slide" data-title="Worked example: Ana's rough notes">
+    <div class="slide-head">
+      <div><p class="kicker">Worked example · step 1 · notes to minutes</p><h2 class="h2">Ana's rough notes, and her prompt</h2></div>
+      <span class="tag">Job 4 · minutes</span>
+    </div>
+    <div class="grid g2" style="align-items:start">
+      <div>
+        <div class="rough">
+          <p class="hd">svc desk mtg, mon nov 9, 2pm</p>
+          <p>present: sir ben, ana, jun (IT), liza (permits)</p>
+          <p>- oct: 350 requests. permit ff-ups 4.8 days, complaints 6.5. standard = 3 days</p>
+          <p>- liza: list all pending permit ff-ups older than 3 days, give sir ben by fri nov 13</p>
+          <p>- jun: add "date received" column to request tracker. no date yet, will check w/ IT first</p>
+          <p>- ana: draft std acknowledgment reply for doc requests, show sir ben next mtg</p>
+          <p>- next mtg mon nov 16, 2pm</p>
+        </div>
+        <p class="tiny mt-s">Typed during the meeting. Short forms, no full sentences. This is normal.</p>
+      </div>
+      <div>
+        <div class="pbox">
+          <p><span class="lb">Role</span>You are a secretary preparing minutes for a city government office.</p>
+          <p><span class="lb">Task</span>Turn my rough notes into minutes of the meeting.</p>
+          <p><span class="lb">Context</span>Service Desk weekly meeting, Monday, 9 November 2026, 2:00 PM. My notes are below.</p>
+          <p><span class="lb">Format</span>A short summary, then a table of action items with Action, Owner and Due. Use only what is in my notes. If something is not stated, write "not stated".</p>
+        </div>
+        <div class="callout tip mt-s"><b>The key line:</b> "Use only what is in my notes. If something is not stated, write 'not stated'."</div>
+      </div>
+    </div>
+    <div class="notes">
+      <p>Now the worked example, job four: notes to minutes. On the left are Ana's rough notes from the Monday meeting, 9 November. Short forms, no full sentences. Mao gyud ni ang tinuod nga notes. This is what real notes look like.</p>
+      <p>Read the notes with the group. Three actions. <b>Liza</b> lists the pending permit follow-ups by Friday, 13 November. <b>Jun</b> adds a "date received" column, with <b>no date yet</b>, because he needs to check with IT first. <b>Ana</b> drafts the acknowledgment reply and shows it at the next meeting.</p>
+      <p>On the right, her prompt. Point to the key line: use only what is in my notes, and write "not stated" when something is missing. It lowers the risk of invention. It does not remove it, as the next slide shows.</p>
+    </div>
+  </section>
+
+  <!-- 9 · Worked example: the AI draft -->
+  <section class="slide" data-title="Worked example: the AI draft">
+    <div class="slide-head">
+      <div><p class="kicker">Worked example · step 2</p><h2 class="h2">What came back. Looks neat. Find two errors.</h2></div>
+      <span class="tag coral">Sample AI draft</span>
+    </div>
+    <div class="grid g2" style="grid-template-columns:1.25fr .75fr;align-items:start">
+      <div class="page">
+        <h5>MINUTES OF THE MEETING · Service Desk</h5>
+        <p>Monday, 9 November 2026, 2:00 PM · Present: Sir Ben (Section Chief), Ana, Jun (IT), Liza (Permits)</p>
+        <p><b>October review.</b> The Service Desk received 350 requests. Permit follow-ups averaged 4.8 days and Complaints averaged 6.5 days, against the standard of 3 working days.</p>
+        <table>
+          <tr><th>Action</th><th>Owner</th><th>Due</th></tr>
+          <tr><td>List all pending permit follow-ups older than 3 days and submit to Sir Ben</td><td>Ana</td><td>Fri, 13 Nov 2026</td></tr>
+          <tr><td>Add a "Date received" column to the request tracker</td><td>Jun</td><td>Wed, 11 Nov 2026</td></tr>
+          <tr><td>Draft a standard acknowledgment reply for document requests</td><td>Ana</td><td>Next meeting</td></tr>
+        </table>
+        <p><b>Next meeting:</b> Monday, 16 November 2026, 2:00 PM.</p>
+      </div>
+      <div>
+        <p class="small">Compare the table with Ana's notes on the previous slide. Type what you find in the chat.</p>
+        <div class="row mt-m"><button class="reveal-btn" data-target="ans-two">Show the two errors</button></div>
+        <div class="answer mt-s" id="ans-two">
+          <div class="callout warn"><b>Wrong name:</b> the pending list belongs to <b>Liza</b>, not Ana.</div>
+          <div class="callout warn mt-s"><b>Invented deadline:</b> the notes say "no date yet" for Jun. "Wed, 11 Nov" came from nowhere.</div>
+        </div>
+      </div>
+    </div>
+    <div class="notes">
+      <p>Here is what came back. It looks professional: a heading, a clean summary, a neat table. If you were busy, you would be tempted to send it. Give the group a minute to compare it with the notes. You can go back one slide if they need to see the notes again.</p>
+      <p>Reveal. Error one: a <b>wrong name</b>. The pending list was Liza's task, and the draft gives it to Ana. Error two: an <b>invented deadline</b>. Jun's task had no date yet, and the draft says Wednesday, 11 November. Nobody said that date. And yes, the prompt told it to write "not stated". It still filled the gap.</p>
+      <p>Ask: "What happens on Friday if these minutes go out as they are?" Liza thinks the list is not hers. Jun is "late" on a deadline he never agreed to. Small errors in minutes become real problems between people.</p>
+    </div>
+  </section>
+
+  <!-- 10 · Worked example: the human fix -->
+  <section class="slide" data-title="Worked example: the human fix">
+    <div class="slide-head">
+      <div><p class="kicker">Worked example · step 3</p><h2 class="h2">The human fix: check every row against the notes</h2></div>
+      <span class="tag green">Ready for Sir Ben</span>
+    </div>
+    <div class="grid g2" style="grid-template-columns:1.25fr .75fr;align-items:start">
+      <div class="page">
+        <table style="margin-top:0">
+          <tr><th>Action</th><th>Owner</th><th>Due</th></tr>
+          <tr><td>List all pending permit follow-ups older than 3 days and submit to Sir Ben</td><td><span class="del">Ana</span> <span class="ins">Liza</span></td><td>Fri, 13 Nov 2026</td></tr>
+          <tr><td>Add a "Date received" column to the request tracker</td><td>Jun</td><td><span class="del">Wed, 11 Nov 2026</span> <span class="ins">No date yet. Jun to check with IT first.</span></td></tr>
+          <tr><td>Draft a standard acknowledgment reply for document requests</td><td>Ana</td><td>Next meeting <span class="ins">(Mon, 16 Nov 2026)</span></td></tr>
+        </table>
+        <p><b>Next meeting:</b> Monday, 16 November 2026, 2:00 PM.</p>
+      </div>
+      <div>
+        <ol class="steps sm">
+          <li><b>Row by row:</b> does each action appear in my notes?</li>
+          <li><b>Owner:</b> is it the name I wrote?</li>
+          <li><b>Due:</b> did someone say this date? If not, write what was said.</li>
+          <li><b>Numbers:</b> 350, 4.8, 6.5 and 3 match the table.</li>
+          <li><b>Send to Sir Ben</b> to review before it is filed.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="callout gold mt-m"><b>The AI saved the typing. Ana saved the minutes.</b> Her check took a few minutes, and it is the part that made the document true.</div>
+    <div class="notes">
+      <p>Here is Ana's fix. She goes row by row with her notes beside the draft. Owner: Ana is struck out, <b>Liza</b> goes in. Due date for Jun: the invented Wednesday is struck out, and she writes what was really said, "no date yet, Jun to check with IT first". She also adds the real date of the next meeting, Monday, 16 November, which <b>is</b> in her notes.</p>
+      <p>The five-step check on the right works for any minutes: each action, each owner, each due date, each number, then send to the chief for review.</p>
+      <p>Read the gold line. The AI saved the typing. Ana saved the minutes. Ask: "Who is responsible if wrong minutes are filed, the AI or the person who prepared them?" The person. Always.</p>
+    </div>
+  </section>
+
+  <!-- 11 · Save it as a template -->
+  <section class="slide" data-title="Save it as a template">
+    <div class="slide-head">
+      <div><p class="kicker">Reuse · rung 1</p><h2 class="h2">A prompt that worked is worth saving</h2></div>
+      <span class="tag gold">Write once, use every week</span>
+    </div>
+    <div class="grid g2" style="align-items:start">
+      <div>
+        <div class="pbox">
+          <p><span class="lb">Role</span>You are a secretary preparing minutes for a city government office.</p>
+          <p><span class="lb">Task</span>Turn my rough notes into minutes of the meeting.</p>
+          <p><span class="lb">Context</span><span class="bl">[MEETING NAME]</span>, <span class="bl">[DATE AND TIME]</span>. My notes: <span class="bl">[PASTE NOTES]</span></p>
+          <p><span class="lb">Format</span>A short summary, then a table with Action, Owner and Due. Use only what is in my notes. If something is not stated, write "not stated".</p>
+        </div>
+        <p class="tiny mt-s">Ana's minutes prompt, with the changing parts turned into blanks.</p>
+      </div>
+      <div class="grid" style="gap:calc(var(--u)*1)">
+        <div class="card top"><h4><img class="logo" src="assets/logos/google-docs.svg" alt=""><img class="logo" src="assets/logos/microsoft-word.svg" alt="">A shared prompt file</h4><p>Keep your best prompts in one document the whole section can open. Name each one by its job: "Minutes", "Acknowledgment reply".</p></div>
+        <div class="card top"><h4><img class="logo" src="assets/logos/google-gemini.svg" alt=""><img class="logo mono" src="assets/logos/chatgpt.svg" alt="">A saved custom assistant</h4><p>Some tools let you save instructions as a custom assistant, such as Gems in Gemini or custom GPTs in ChatGPT. Availability depends on your plan and account.</p></div>
+        <div class="callout warn"><b>Two rules:</b> no personal data inside a saved prompt, and a saved prompt still needs the same Check every time.</div>
+      </div>
+    </div>
+    <div class="notes">
+      <p>Ana's minutes prompt worked, so she does not type it again next week. She turns the parts that change into blanks: the meeting name, the date and time, the notes. Everything else stays. That is rung 1 of the ladder, a <b>template</b>.</p>
+      <p>Where to keep it? The simplest place is a shared document, one file with the section's best prompts, each named by its job. Some tools also let you save instructions as a custom assistant, such as Gems in Gemini or custom GPTs in ChatGPT. Whether you have that depends on your plan and your account, so check with your ICT office.</p>
+      <p>Two rules. No personal data inside a saved prompt. And a saved prompt is not a checked document: the same Check happens every single time. Ask: "Which prompt from today would you save first?"</p>
+    </div>
+  </section>
+
+  <!-- 12 · Try it now: minutes from messy notes -->
+  <section class="slide" data-title="Try it now: minutes from messy notes">
+    <div class="slide-head">
+      <div><p class="kicker">Hands-on · in the portal</p><h2 class="h2">The next meeting: what must the minutes say?</h2></div>
+      <button class="timer" data-min="6">6:00</button>
+    </div>
+    <div class="try">
+      <div class="try-head"><span class="try-label">Try it now</span><span class="tiny">Read the notes, then answer in the portal</span></div>
+      <div class="grid g2" style="align-items:start">
+        <div class="rough">
+          <p class="hd">svc desk mtg, mon nov 16, 2pm</p>
+          <p>present: sir ben, ana, jun, liza</p>
+          <p>- ana showed acknowledgment reply. sir ben ok w/ 1 change: add svc desk phone no.</p>
+          <p>- ana to send final version to sir ben by wed nov 18</p>
+          <p>- jun: IT said ok. "date received" column goes in tracker by fri nov 20</p>
+          <p>- liza: call applicants on the pending permit list. no deadline set, report next mtg</p>
+          <p>- complaints: sir ben wants options. discuss next mtg, no decision yet</p>
+          <p>- next mtg mon nov 23, 2pm</p>
+        </div>
+        <div>
+          <ol class="asks">
+            <li>Who owns the "date received" column?</li>
+            <li>By when must Ana send the final reply?</li>
+            <li>What should the minutes show as the deadline for Liza's calls?</li>
+            <li>An AI draft of these minutes says: <b>"The team decided to assign a dedicated complaints officer."</b> What do you do with that line?</li>
+          </ol>
+          <div class="row mt-s"><button class="reveal-btn" data-target="ans-min">Show the answers</button></div>
+          <div class="answer mt-s" id="ans-min">
+            <div class="callout tip"><b>1</b> Jun. <b>2</b> Wednesday, 18 November 2026. <b>3</b> No deadline set, report at the next meeting. <b>4</b> Delete it: the notes say no decision yet.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="notes">
+      <p>Your turn. Start the <b>6-minute</b> timer and press Go live. These are Ana's notes from the following Monday, 16 November. The same notes appear in the portal, so phone users can read them there.</p>
+      <p>There are four questions. Three ask what the correct minutes must say: an owner, a date, and a deadline that was <b>not</b> set. The fourth shows one line from an AI draft and asks what to do with it.</p>
+      <p>Reveal when time is up. Jun owns the column. Ana's deadline is Wednesday, 18 November. Liza has no deadline, she reports at the next meeting. And the AI line is an invention: the notes say Sir Ben wants options and there is <b>no decision yet</b>. Ask: "Why is that invented line dangerous?" Because it reads like a decision of the office, and it sounds reasonable.</p>
+    </div>
+  </section>
+
+  <!-- 13 · Quick check -->
+  <section class="slide act" data-act="Portal activity" data-title="Quick check">
+    <div class="slide-head">
+      <div><p class="kicker">Quick check · click an answer</p><h2 class="h2">AI has turned your rough notes into neat minutes. Which check matters most before you send them?</h2></div>
+    </div>
+    <div class="qc g2">
+      <div class="opt"><span class="l">A</span><div>The table and headings look professional.<div class="why">No. A neat layout says nothing about whether the content is true.</div></div></div>
+      <div class="opt" data-correct><span class="l">B</span><div>Every name, date and action matches your own notes.<div class="why">Yes. Compare row by row with your notes. AI can swap an owner or invent a deadline.</div></div></div>
+      <div class="opt"><span class="l">C</span><div>The minutes are longer and more detailed than your notes.<div class="why">No. Extra detail that is not in your notes may be invented.</div></div></div>
+      <div class="opt"><span class="l">D</span><div>You asked the AI, and it said the minutes are accurate.<div class="why">No. It may simply confirm its own mistake. Check against your notes, outside the chat.</div></div></div>
+    </div>
+    <div class="notes">
+      <p>Let them answer in the portal first, then click to reveal. The answer is <b>B</b>.</p>
+      <p>Spend a moment on C and D. <b>C</b>: more detail feels like better minutes, but any detail that is not in your notes had to come from somewhere, and that somewhere is a guess. <b>D</b>: asking the AI to check itself is not a check. The real check is your own notes, row by row.</p>
+    </div>
+  </section>
+
+  <!-- 14 · Recap -->
+  <section class="slide statement" data-title="Recap">
+    <p class="kicker">Recap · Topic 2.2</p>
+    <h2 class="h2">AI writes the first draft. You write the final one.</h2>
+    <div class="recap mt-l">
+      <div class="card dark"><h4>Five paperwork jobs</h4><p>Memos and letters, routine replies, summaries, minutes, translations.</p></div>
+      <div class="card dark"><h4>Check against the source</h4><p>Every name, date, action and number must match your notes or the original.</p></div>
+      <div class="card dark"><h4>Save what works</h4><p>Turn a good prompt into a template with blanks. The Check still happens every time.</p></div>
+    </div>
+    <p class="lede mt-l">Next · <b style="color:var(--gold)">2.3 No-Code Workflows</b>: rung 3, where steps run on a trigger and a person approves.</p>
+    <div class="notes">
+      <p>Summarize: <b>AI writes the first draft, you write the final one</b>. Five jobs where it helps. One check that never changes: compare with your notes or the original. And when a prompt works, save it as a template.</p>
+      <p>You are now comfortable on rungs 1 and 2. For most offices, that alone saves real hours every week.</p>
+      <p>Next, Topic 2.3, we climb to rung 3: a workflow, where the steps run on a trigger and a person still approves. Padayon ta.</p>
+    </div>
+  </section>
+
+</div>
+<script src="assets/runtime.js?v=31e08e36"></script>
+<script src="assets/dpe.js?v=77026d04"></script>
+</body>
+</html>

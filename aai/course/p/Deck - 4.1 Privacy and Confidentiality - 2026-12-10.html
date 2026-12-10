@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base href="../">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4.1 Privacy and Confidentiality · Applied AI for Automation & Decision Support</title>
+<link rel="stylesheet" href="assets/base.css?v=7ec0fa28">
+<link rel="stylesheet" href="assets/animations/animations.css?v=cd8ec112">
+<link rel="stylesheet" href="assets/dpe.css?v=abcc599e">
+<style>
+/* 4.1 only: paste path diagram, chat bubbles, prompt boxes, sort cards */
+.path{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:calc(var(--u)*.8);align-items:stretch}
+.path .st{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:calc(var(--u)*1.3) calc(var(--u)*1.4);box-shadow:var(--shadow)}
+.path .st .n{font-size:calc(var(--u)*.9);font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mod)}
+.path .st h4{font-size:calc(var(--u)*1.5);margin:calc(var(--u)*.4) 0 calc(var(--u)*.4)}
+.path .st p{font-size:calc(var(--u)*1.25);color:var(--text-2);line-height:1.45}
+.path .st.out{border-color:var(--coral);background:var(--coral-soft)}
+.path .st.out .n{color:var(--coral-ink)}
+.path .ar{align-self:center;font-size:calc(var(--u)*2);color:var(--mod);display:flex}
+.chatw .body{display:flex;flex-direction:column;gap:calc(var(--u)*.8)}
+.bub{border-radius:calc(var(--u)*1);padding:calc(var(--u)*.9) calc(var(--u)*1.2);font-size:calc(var(--u)*1.3);line-height:1.45;max-width:96%}
+.bub.me{align-self:flex-end;background:var(--mod);color:#fff}
+.bub.ai{align-self:flex-start;background:var(--surface-2);color:var(--text-1)}
+.flag{background:var(--coral-soft);color:var(--coral-ink);font-weight:700;padding:0 .3em;border-radius:3px}
+.ok{background:var(--green-soft);color:var(--green-ink);font-weight:700;padding:0 .3em;border-radius:3px}
+.prompt{font-family:var(--font-mono);font-size:calc(var(--u)*1.2);line-height:1.55;background:#fff;border:1px solid var(--border-strong);border-radius:var(--radius);padding:calc(var(--u)*1) calc(var(--u)*1.2);color:var(--text-1)}
+.prompt.bad{border-color:var(--coral);background:var(--coral-soft)}
+.prompt.good{border-color:var(--green);background:var(--green-soft)}
+.lbl{font-size:calc(var(--u)*.95);font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:calc(var(--u)*.5);display:flex;align-items:center;gap:.4em}
+.lbl.bad{color:var(--coral-ink)}.lbl.good{color:var(--green-ink)}
+.snips{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*.7)}
+.snips .sn{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius);padding:calc(var(--u)*.7) calc(var(--u)*.9);font-size:calc(var(--u)*1.15);line-height:1.35;color:var(--text-1)}
+.snips .sn b{color:var(--mod);margin-right:.3em}
+.bins{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*.8)}
+.bins .callout{font-size:calc(var(--u)*1.15)}
+.law{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*1.6)}
+.law .card h4{font-size:calc(var(--u)*1.6)}
+</style>
+</head>
+<body class="m4" data-brand="Applied AI for Automation &amp; Decision Support · <b>Module 4</b> · 4.1 Privacy and Confidentiality">
+<div class="deck">
+
+  
+  <section class="slide cover" data-title="Cover">
+    <div class="cv-text">
+      <p class="kicker">Module 4 · Responsible and Ethical AI</p>
+      <h1 class="h1" data-anim="fade-up">Privacy and <span style="color:var(--gold)">Confidentiality</span></h1>
+      <p class="lede" data-anim="fade-up">What you paste, you share. Know what stays out of an AI tool.</p>
+      <div class="cv-meta">
+        <span class="tag ghost">Topic 4.1</span><span class="tag ghost">Next: 4.2 Accuracy, Bias and Accountability</span>
+      </div>
+    </div>
+    <div class="cv-img"><img src="images/m1/1-4-cover.jpg" alt="A padlock resting on a laptop keyboard"><div class="cv-num">4.1</div></div>
+    
+  </section>
+
+  
+  <section class="slide" data-title="Objectives">
+    <div class="slide-head">
+      <div><p class="kicker">By the end of this topic</p><h2 class="h2">You can do three things</h2></div>
+      <span class="tag">15 minutes</span>
+    </div>
+    <div class="obj anim-stagger-list">
+      <div class="card top"><span class="k">1</span><h4>Name what never goes in</h4><p>Personal data, confidential office records and passwords.</p></div>
+      <div class="card top"><span class="k">2</span><h4>Explain the rule behind it</h4><p>The Data Privacy Act of 2012 (RA 10173) and the National Privacy Commission, in two lines.</p></div>
+      <div class="card top"><span class="k">3</span><h4>Make a prompt safe</h4><p>Swap real details for placeholders, and use the account your office approved.</p></div>
+    </div>
+    <div class="callout mt-l"><b>Have ready:</b> the LMS portal, signed in. There is a 3-minute sorting activity and a Quick check.</div>
+    
+  </section>
+
+  
+  <section class="slide" data-title="The big idea">
+    <div class="split">
+      <div>
+        <p class="kicker">The big idea</p>
+        <h2 class="h2">What you paste, you <em class="mod">share</em>.</h2>
+        <ul class="ticks mt-l anim-stagger-list">
+          <li><b>Like the office bulletin board:</b> once it is pinned up, you no longer control who reads it.</li>
+          <li><b>A prompt leaves your computer.</b> It travels to the tool provider's servers to be answered.</li>
+          <li><b>The citizen trusted your office,</b> not an AI company, with their name and their problem.</li>
+          <li><b>The test:</b> would you pin this text on a public bulletin board? If not, do not paste it as it is.</li>
+        </ul>
+      </div>
+      <div class="media"><img src="images/m1/1-5-cover.jpg" alt="A woman typing a question into an AI chat on her laptop"></div>
+    </div>
+    
+  </section>
+
+  
+  <section class="slide" data-title="Where your prompt goes">
+    <div class="slide-head">
+      <div><p class="kicker">Why it matters</p><h2 class="h2">Where does a prompt go after you press Enter?</h2></div>
+      <span class="tag gold">Depends on the tool, plan and settings</span>
+    </div>
+    <div class="path anim-stagger-list">
+      <div class="st"><span class="n">Step 1</span><h4>Your screen</h4><p>You type or paste text, or upload a file, into the chat box.</p></div>
+      <div class="ar"><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></div>
+      <div class="st"><span class="n">Step 2</span><h4>The provider's servers</h4><p>The text is sent over the internet to the company that runs the tool. The answer is made there, not on your PC.</p></div>
+      <div class="ar"><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></div>
+      <div class="st out"><span class="n">Step 3</span><h4>What may happen next</h4><p>It may be kept in your chat history, stored for a time, or used to improve the service. The tool's terms and data settings decide.</p></div>
+    </div>
+    <div class="grid g2 mt-l">
+      <div class="callout warn"><b>Personal or free account:</b> you agreed to the provider's terms on your own. Your office did not review them.</div>
+      <div class="callout tip"><b>Office-approved account:</b> your office or ICT unit has checked the terms and decided what may be used there.</div>
+    </div>
+    
+  </section>
+
+  
+  <section class="slide" data-title="Never paste these">
+    <div class="slide-head">
+      <div><p class="kicker">The red list</p><h2 class="h2">Three things that never go into a public AI tool</h2></div>
+      <span class="tag coral">Never paste</span>
+    </div>
+    <div class="grid g3 anim-stagger-list">
+      <div class="card top"><span class="ic-badge"><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg></span><h4>Personal data</h4><p>Names together with ID numbers, home addresses, mobile numbers, birthdays.</p><p class="mt-s"><b>Most sensitive:</b> health records and details of cases or complaints about a person.</p></div>
+      <div class="card top"><span class="ic-badge"><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></svg></span><h4>Confidential office records</h4><p>Personnel files, payroll, investigation and case files, unreleased bids or budgets.</p><p class="mt-s"><b>Clue:</b> if it is marked confidential, or only some staff may open it, it stays out.</p></div>
+      <div class="card top"><span class="ic-badge"><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg></span><h4>Passwords and access</h4><p>Passwords, one-time PINs, login links and anything else that opens an account or a system.</p><p class="mt-s"><b>No exception:</b> not even "just to test", and not in a screenshot.</p></div>
+    </div>
+    <div class="callout mt-l"><b>Files and screenshots count too.</b> An uploaded spreadsheet, PDF or photo of a form is the same as pasting everything inside it.</div>
+    
+  </section>
+
+  
+  <section class="slide" data-title="The law in two lines">
+    <div class="slide-head">
+      <div><p class="kicker">The rule behind the habit</p><h2 class="h2">The Data Privacy Act, in two lines</h2></div>
+      <span class="tag coral">RA 10173</span>
+    </div>
+    <div class="law anim-stagger-list">
+      <div class="card top"><span class="tag">Line 1 · the law</span><h4 class="mt-s">Data Privacy Act of 2012 (RA 10173)</h4><p>It protects the personal information that organisations collect and use, in government and in the private sector. Your office must handle it with care and only for the purpose it was given.</p></div>
+      <div class="card top"><span class="tag">Line 2 · the regulator</span><h4 class="mt-s">National Privacy Commission (NPC)</h4><p>The NPC is the government body that enforces the law. It issues guidance, receives complaints and looks into data breaches.</p></div>
+    </div>
+    <div class="callout gold mt-l"><b>What it means at your desk:</b> a citizen gave their details so the office could act on a request. Pasting them into a public AI tool is a new use they did not expect. When unsure, ask your office's <b>data protection officer</b>.</div>
+    
+  </section>
+
+  
+  <section class="slide" data-title="Make it safe with placeholders">
+    <div class="slide-head">
+      <div><p class="kicker">Worked example · the Service Desk</p><h2 class="h2">Same help from AI, without the personal details</h2></div>
+      <span class="tag green">Anonymise first</span>
+    </div>
+    <div class="grid g2" style="align-items:start">
+      <div>
+        <p class="lbl bad"><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="m15 9-6 6" /><path d="m9 9 6 6" /></svg> Before · do not paste</p>
+        <div class="prompt bad">Rewrite this reply politely. <span class="flag">Mr. Ramon Villanueva</span> of <span class="flag">14 Mabini St., Zone 3</span>, mobile <span class="flag">0917 555 0142</span>, complained on 6 October that his <span class="flag">business permit</span> follow-up has had no answer for two weeks.</div>
+        <p class="tiny mt-s">Sample only. The name, address and number are made up.</p>
+      </div>
+      <div>
+        <p class="lbl good"><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="m9 12 2 2 4-4" /></svg> After · safe to paste</p>
+        <div class="prompt good">Rewrite this reply politely. <span class="ok">[Citizen A]</span> complained that a <span class="ok">permit follow-up</span> has had no answer for two weeks. Apologise, explain the next step, and give a date for our update. Keep it under 120 words.</div>
+        <p class="tiny mt-s">Ana puts the real name and address back in the final letter, in her own document.</p>
+      </div>
+    </div>
+    <ol class="steps sm mt-m">
+      <li><b>Remove</b> names, addresses, numbers and IDs. <b>Replace</b> them with placeholders: [Citizen A], [Employee A], [Office B].</li>
+      <li><b>Paste only what the task needs.</b> AI can fix the tone without knowing who the person is.</li>
+      <li><b>Put the real details back yourself,</b> after the AI draft is reviewed.</li>
+    </ol>
+    
+  </section>
+
+  
+  <section class="slide" data-title="Four safe habits">
+    <div class="slide-head">
+      <div><p class="kicker">Practical habits</p><h2 class="h2">Four habits before you paste</h2></div>
+    </div>
+    <div class="grid g4 anim-stagger-list">
+      <div class="card top"><div class="num">1</div><h4>Anonymise</h4><p>Use placeholders such as "Employee A". Share only what the task needs.</p></div>
+      <div class="card top"><div class="num">2</div><h4>Use the approved account</h4><p>Work in the AI tool and account your office approved, not a personal one.</p></div>
+      <div class="card top"><div class="num">3</div><h4>Check the data settings</h4><p>Look for the tool's privacy or data controls: chat history, and whether your chats help improve the service.</p></div>
+      <div class="card top"><div class="num">4</div><h4>Ask when unsure</h4><p>Your data protection officer or ICT unit decides. A two-minute question beats a breach report.</p></div>
+    </div>
+    <div class="grid g2 mt-l">
+      <div class="callout tip"><b>Sensitive by nature?</b> Health records, case files and passwords stay out even with the name removed.</div>
+      <div class="callout"><b>Routine, but with identifiers?</b> Remove the details first, then paste.</div>
+    </div>
+    
+  </section>
+
+  
+  <section class="slide" data-title="Try it now: safe to paste?">
+    <div class="slide-head">
+      <div><p class="kicker">Hands-on · in the portal</p><h2 class="h2">Sort 8 snippets into three bins</h2></div>
+      <button class="timer" data-min="3">3:00</button>
+    </div>
+    <div class="try">
+      <div class="try-head"><span class="try-label">Try it now</span><span class="tiny">Safe to paste · Remove details first · Never paste</span></div>
+      <div class="snips">
+        <div class="sn"><b>1</b>A blank memo template with no names</div>
+        <div class="sn"><b>2</b>A citizen's email asking for a permit update, with name and mobile number</div>
+        <div class="sn"><b>3</b>The password to the office email account</div>
+        <div class="sn"><b>4</b>October request counts by type, with no names</div>
+        <div class="sn"><b>5</b>An employee's medical certificate</div>
+        <div class="sn"><b>6</b>A travel order draft with the employee's name and ID number</div>
+        <div class="sn"><b>7</b>The file of an ongoing administrative case against a staff member</div>
+        <div class="sn"><b>8</b>The request log with requester names and addresses</div>
+      </div>
+      <div class="row mt-m"><button class="reveal-btn" data-target="ans-sort">Show the answers</button></div>
+      
+    </div>
+    
+  </section>
+
+  
+  <section class="slide act" data-act="Portal activity" data-title="Quick check">
+    <div class="slide-head">
+      <div><p class="kicker">Quick check · click an answer</p><h2 class="h2">Ana wants AI to help reword a reply to a complaint. The letter has the citizen's full name, address and mobile number. What is the best first step?</h2></div>
+    </div>
+    <div class="qc g2">
+      <div class="opt"><span class="l">A</span><div>Paste the whole letter; a popular tool is a safe tool</div></div>
+      <div class="opt"><span class="l">B</span><div>Replace the name and contact details with placeholders, then paste only what the task needs</div></div>
+      <div class="opt"><span class="l">C</span><div>Paste the whole letter, then delete the chat afterwards</div></div>
+      <div class="opt"><span class="l">D</span><div>Use her personal account so the office is not involved</div></div>
+    </div>
+    
+  </section>
+
+  
+  <section class="slide statement" data-title="Recap">
+    <p class="kicker">Recap · Topic 4.1</p>
+    <h2 class="h2">What you paste, you share. Remove the person, keep the task.</h2>
+    <div class="recap mt-l">
+      <div class="card dark"><h4>Never paste</h4><p>Personal data, confidential office records, passwords. Uploads and screenshots count.</p></div>
+      <div class="card dark"><h4>The rule</h4><p>Data Privacy Act of 2012 (RA 10173). The National Privacy Commission is the regulator.</p></div>
+      <div class="card dark"><h4>Four habits</h4><p>Anonymise, use the approved account, check the data settings, ask when unsure.</p></div>
+    </div>
+    <p class="lede mt-l">Next · <b style="color:var(--gold)">4.2 Accuracy, Bias and Accountability</b>, then the 10-item Course Quiz.</p>
+    
+  </section>
+
+</div>
+<script src="assets/runtime.js?v=31e08e36"></script>
+<script src="assets/dpe.js?v=77026d04"></script>
+</body>
+</html>
