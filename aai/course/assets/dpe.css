@@ -27,6 +27,7 @@ body.m1{--mod:#1366D6;--mod-soft:#E8F1FD;--mod-deep:#0B2545}
 body.m2{--mod:#2B579A;--mod-soft:#E9EFF8;--mod-deep:#14284B}
 body.m3{--mod:#16794A;--mod-soft:#E5F4EC;--mod-deep:#0D3B25}
 body.m4{--mod:#C2482B;--mod-soft:#FBEAE5;--mod-deep:#4A1B10;--mod-ink:#A8391F}
+body.m5{--mod:#0E7C86;--mod-soft:#E2F4F5;--mod-deep:#0A3A40;--mod-ink:#0B6770}
 
 html,body{background:#0B2545}
 .deck{background:var(--bg)}

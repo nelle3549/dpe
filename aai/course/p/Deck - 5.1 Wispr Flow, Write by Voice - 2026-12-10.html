@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base href="../">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5.1 Wispr Flow, Write by Voice · Applied AI for Automation &amp; Decision Support</title>
+<link rel="stylesheet" href="assets/base.css?v=7ec0fa28">
+<link rel="stylesheet" href="assets/animations/animations.css?v=cd8ec112">
+<link rel="stylesheet" href="assets/dpe.css?v=931c9cdf">
+<style>
+/* 5.1 spoken vs written bubbles, tables, key caps */
+.ba{display:grid;grid-template-columns:1fr auto 1fr;gap:calc(var(--u)*1.4);align-items:center}
+.ba .bx{border-radius:var(--radius-lg);padding:calc(var(--u)*1.3) calc(var(--u)*1.6);font-size:calc(var(--u)*1.3);line-height:1.5;box-shadow:var(--shadow)}
+.ba .bx .lb{display:block;font-size:calc(var(--u)*.9);font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.5em}
+.ba .said{background:var(--surface-2);color:var(--text-2);border:1px dashed var(--border-strong)}
+.ba .said .lb{color:var(--text-3)}
+.ba .typed{background:#fff;color:var(--text-1);border:1px solid var(--border)}
+.ba .typed .lb{color:var(--mod)}
+.ba .arrow{font-size:calc(var(--u)*2.4);color:var(--mod);font-weight:800}
+.tb{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow);font-size:calc(var(--u)*1.25)}
+.tb th{background:var(--mod);color:#fff;text-align:left;padding:calc(var(--u)*.7) calc(var(--u)*1.1);font-size:calc(var(--u)*1.05);letter-spacing:.04em}
+.tb td{padding:calc(var(--u)*.7) calc(var(--u)*1.1);border-top:1px solid var(--border);vertical-align:top;line-height:1.4}
+.tb td:first-child{font-weight:700;white-space:nowrap}
+kbd{font-family:var(--font-mono);font-size:.88em;background:#fff;border:1px solid var(--border-strong);border-bottom-width:2px;border-radius:.3em;padding:.05em .4em;white-space:nowrap}
+.uses .card h4{font-size:calc(var(--u)*1.4)}
+.uses .card p{font-size:calc(var(--u)*1.15)}
+.feat .card h4{font-size:calc(var(--u)*1.35)}
+.feat .card p{font-size:calc(var(--u)*1.1)}
+.note{font-size:calc(var(--u)*1.05);color:var(--text-3)}
+.tb.keys td:first-child{white-space:normal}
+.tb.keys td:not(:first-child),.tb.keys th:not(:first-child){white-space:nowrap}
+.grid .card .k{display:block;font-size:calc(var(--u)*.9);font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mod);margin-bottom:.4em}
+</style>
+</head>
+<body class="m5" data-brand="Applied AI for Automation &amp; Decision Support · <b>Bonus</b> · 5.1 Wispr Flow, Write by Voice">
+<div class="deck">
+
+  
+  <section class="slide cover" data-title="Cover">
+    <div class="cv-text">
+      <p class="kicker">Bonus module · Work by Voice</p>
+      <h1 class="h1" data-anim="fade-up">Wispr Flow: <span style="color:var(--gold)">Write by Voice</span></h1>
+      <p class="lede" data-anim="fade-up">Speak your email, memo or prompt. AI turns it into clean text. You read it before it goes out.</p>
+      <div class="cv-meta">
+        <span class="tag ghost">Topic 5.1</span><span class="tag ghost">Optional · about 15 minutes</span>
+      </div>
+    </div>
+    <div class="cv-img"><img src="images/m1/1-4-video-call.jpg" alt="A person on a video call at a laptop"><div class="cv-num">5.1</div></div>
+    
+  </section>
+
+  
+  <section class="slide" data-title="Objectives">
+    <div class="slide-head"><div><p class="kicker">By the end of this topic</p><h2 class="h2">You will be able to…</h2></div></div>
+    <div class="obj anim-stagger-list">
+      <div class="card top"><span class="k">Set up</span><h4>Install and try it</h4><p>Know what you need, the setup steps, and the shortcut that starts dictation.</p></div>
+      <div class="card top"><span class="k">Use</span><h4>Pick good uses</h4><p>Name office tasks where speaking is faster than typing, and the features that help.</p></div>
+      <div class="card top"><span class="k">Protect</span><h4>Use it safely</h4><p>Know its limits, its cost, and what you should never say into it.</p></div>
+    </div>
+    <div class="callout mt-l"><b>Have ready:</b> the LMS portal, signed in. This topic has one Quick check near the end.</div>
+    
+  </section>
+
+  
+  <section class="slide" data-title="The big idea">
+    <div class="slide-head"><div><p class="kicker">The big idea</p><h2 class="h2">You talk the way you talk. It writes the way you would <em class="mod">write</em>.</h2></div></div>
+    <div class="ba">
+      <div class="bx said"><span class="lb">What Ana says</span>"Um, good morning Sir Ben, so, the October report is, uh, almost done, I just need the, the complaints numbers from Liza, and, wait, not Wednesday, I can send it Thursday morning."</div>
+      <div class="arrow">→</div>
+      <div class="bx typed"><span class="lb">What appears in the email</span>Good morning, Sir Ben. The October report is almost done. I just need the complaints numbers from Liza. I can send it Thursday morning.</div>
+    </div>
+    <div class="callout mt-l"><b>Same standing rule:</b> AI is a copilot. You review, fact-check and own the result.</div>
+    
+  </section>
+
+  
+  <section class="slide" data-title="What Wispr Flow is">
+    <div class="slide-head">
+      <div><p class="kicker">What it is</p><h2 class="h2">An AI dictation tool that works in any app</h2></div>
+      <span class="tag gold">Details checked on wisprflow.ai, December 2026</span>
+    </div>
+    <div class="grid g4 anim-stagger-list">
+      <div class="card top"><h4>Cleans as you speak</h4><p>Takes out filler words, adds punctuation, and keeps your corrections, not your slips.</p></div>
+      <div class="card top"><h4>Formats the text</h4><p>Paragraphs, numbered lists and email layout, so the result is ready to send.</p></div>
+      <div class="card top"><h4>Learns your words</h4><p>Add names, offices and acronyms to its dictionary so it spells them right.</p></div>
+      <div class="card top"><h4>Works where you type</h4><p>Email, chat, documents, forms, AI chat boxes. The text goes where your cursor is.</p></div>
+    </div>
+    <div class="callout mt-m"><b>How it differs from ordinary dictation:</b> the built-in microphone button writes every word you say. Wispr Flow uses AI to tidy the words before they appear.</div>
+    
+  </section>
+
+  
+  <section class="slide" data-title="What you need">
+    <div class="slide-head"><div><p class="kicker">Before you install</p><h2 class="h2">What you need</h2></div></div>
+    <div class="split" style="grid-template-columns:1.25fr .75fr;flex:none">
+      <table class="tb">
+        <tr><th>Device</th><th>Needs</th></tr>
+        <tr><td>Mac</td><td>macOS 12 or later</td></tr>
+        <tr><td>Windows PC</td><td>Windows 10 or 11</td></tr>
+        <tr><td>iPhone</td><td>iOS 18.3 or later</td></tr>
+        <tr><td>Android phone</td><td>Android 13 or newer</td></tr>
+      </table>
+      <ul class="ticks">
+        <li><b>A working microphone.</b> The one in your laptop or phone is enough to start.</li>
+        <li><b>An internet connection.</b> It does not work offline.</li>
+        <li><b>An account.</b> Sign in with Google, Apple, Microsoft or email.</li>
+        <li><b>Permission.</b> On an office computer, ask your ICT office first.</li>
+      </ul>
+    </div>
+    <p class="note mt-m">Not supported, according to its help pages: Chromebooks, virtual machines and remote desktop.</p>
+    
+  </section>
+
+  
+  <section class="slide" data-title="Set it up in six steps">
+    <div class="slide-head">
+      <div><p class="kicker">Setup · Mac or Windows</p><h2 class="h2">Set it up in six steps</h2></div>
+      <span class="tag gold">Steps can differ by device and office settings</span>
+    </div>
+    <div class="grid g2">
+      <ol class="steps sm">
+        <li><b>Download</b> Flow from wisprflow.ai and install it.</li>
+        <li><b>Open it.</b> Its icon sits in the menu bar on Mac, or the system tray on Windows.</li>
+        <li><b>Sign in</b> through your browser.</li>
+      </ol>
+      <ol class="steps sm" style="counter-reset:st 3">
+        <li><b>Choose your data setting</b> on the Privacy screen. Read it; do not just click through.</li>
+        <li><b>Allow the microphone</b> (and Accessibility on a Mac), then test your microphone.</li>
+        <li><b>Pick your languages</b> and do the practice dictation.</li>
+      </ol>
+    </div>
+    <div class="callout mt-m"><b>On a phone:</b> install the app from the App Store or Google Play, sign in, and allow the microphone. On iPhone you speak through the Flow keyboard; on Android through a small floating button.</div>
+    
+  </section>
+
+  
+  <section class="slide" data-title="Your first dictation">
+    <div class="slide-head"><div><p class="kicker">Using it</p><h2 class="h2">Hold, speak, release, read</h2></div></div>
+    <div class="split" style="grid-template-columns:.9fr 1.1fr;flex:none">
+      <ol class="steps sm">
+        <li><b>Click where you want the text,</b> so the cursor is blinking.</li>
+        <li><b>Hold the shortcut</b> and speak naturally.</li>
+        <li><b>Release.</b> The cleaned text appears at your cursor.</li>
+        <li><b>Read it</b> and fix what is wrong before you send.</li>
+      </ol>
+      <table class="tb keys">
+        <tr><th>Default shortcut</th><th>Mac</th><th>Windows</th></tr>
+        <tr><td>Hold to talk</td><td><kbd>Fn</kbd></td><td><kbd>Ctrl</kbd> + <kbd>Win</kbd></td></tr>
+        <tr><td>Hands-free: press to start, press to stop</td><td><kbd>Fn</kbd> + <kbd>Space</kbd></td><td><kbd>Ctrl</kbd> + <kbd>Win</kbd> + <kbd>Space</kbd></td></tr>
+        <tr><td>Cancel</td><td><kbd>Esc</kbd></td><td><kbd>Esc</kbd></td></tr>
+      </table>
+    </div>
+    <p class="note mt-m">You can change the shortcuts in Settings. Hands-free dictation stops by itself after about 20 minutes.</p>
+    
+  </section>
+
+  
+  <section class="slide" data-title="Features worth knowing">
+    <div class="slide-head">
+      <div><p class="kicker">Features</p><h2 class="h2">Six features worth knowing</h2></div>
+      <span class="tag gold">Availability depends on your plan and device</span>
+    </div>
+    <div class="grid g3 feat anim-stagger-list">
+      <div class="card top"><span class="k">Accuracy</span><h4>Dictionary</h4><p>Add names, places and acronyms once. It uses them the next time you speak.</p></div>
+      <div class="card top"><span class="k">Speed</span><h4>Snippets</h4><p>Save text you use often, such as your office address, so you do not have to say it in full each time.</p></div>
+      <div class="card top"><span class="k">Reach</span><h4>100+ languages</h4><p>Choose the languages you speak in Settings. Choosing only the one you are using gives better results.</p></div>
+      <div class="card top"><span class="k">Long messages</span><h4>Hands-free</h4><p>Start once, speak without holding a key, stop when you are done.</p></div>
+      <div class="card top"><span class="k">Editing · paid plans</span><h4>Command Mode</h4><p>Select text and say what to change, for example "make this shorter". It is off until you turn it on.</p></div>
+      <div class="card top"><span class="k">Meetings</span><h4>Notetaker</h4><p>Records a meeting and writes notes from it. Tell everyone before you record.</p></div>
+    </div>
+    
+  </section>
+
+  
+  <section class="slide" data-title="Where it helps at work">
+    <div class="slide-head"><div><p class="kicker">Use cases</p><h2 class="h2">Where speaking beats typing</h2></div></div>
+    <div class="grid g3 uses anim-stagger-list">
+      <div class="card top"><h4>Replies to email and chat</h4><p>Say the reply, read it, send it. Good for the routine replies from Topic 2.2.</p></div>
+      <div class="card top"><h4>First drafts</h4><p>Talk through a memo or a report section while the ideas are fresh, then edit.</p></div>
+      <div class="card top"><h4>Prompts for AI</h4><p>Speak a full Role, Task, Context, Format prompt. Spoken prompts tend to carry more context.</p></div>
+      <div class="card top"><h4>Notes after a meeting</h4><p>Dictate what was agreed while you still remember it. Check names, dates and owners.</p></div>
+      <div class="card top"><h4>Notes in the field</h4><p>On your phone after a site visit or an inspection, when typing is slow.</p></div>
+      <div class="card top"><h4>When typing is hard</h4><p>For slow typists, tired hands, or anyone who thinks better out loud.</p></div>
+    </div>
+    
+  </section>
+
+  
+  <section class="slide" data-title="Tips for clean results">
+    <div class="split">
+      <div>
+        <p class="kicker">Good habits</p>
+        <h2 class="h2">Five tips for clean results</h2>
+        <ul class="ticks mt-l anim-stagger-list">
+          <li><b>Find a quiet spot</b> and keep the microphone close.</li>
+          <li><b>Think first, then speak</b> in full sentences.</li>
+          <li><b>Say the shape you want:</b> "three bullet points", "new paragraph".</li>
+          <li><b>Teach it your names</b> in the Dictionary.</li>
+          <li><b>Read before you send.</b> Check names, numbers and dates.</li>
+        </ul>
+      </div>
+      <div class="media"><img src="images/m2/2-6-laptop.jpg" alt="Hands typing on a laptop"></div>
+    </div>
+    
+  </section>
+
+  
+  <section class="slide" data-title="Limits, cost and privacy">
+    <div class="slide-head">
+      <div><p class="kicker">Before you rely on it</p><h2 class="h2">Limits, cost and privacy</h2></div>
+      <span class="tag gold">Prices as of December 2026. Check the pricing page.</span>
+    </div>
+    <div class="grid g3 anim-stagger-list">
+      <div class="card top"><span class="k">Limits</span><h4>It can mishear</h4><p>Names, numbers and mixed languages are where it slips. It needs the internet. Other people can hear what you dictate.</p></div>
+      <div class="card top"><span class="k">Cost</span><h4>Free to start</h4><p>The free plan has a weekly word limit. The paid Pro plan is listed at US$15 a month, or US$12 a month when paid yearly.</p></div>
+      <div class="card top"><span class="k">Privacy</span><h4>Your voice leaves your device</h4><p>Speech is processed online. Review Settings, then Data and Privacy. Do not dictate personal data or confidential records.</p></div>
+    </div>
+    <div class="callout warn mt-m"><b>Same rule as Topic 4.1:</b> if you would not paste it into a public AI tool, do not say it into one. Ask your ICT office or data protection officer when unsure.</div>
+    <div class="callout mt-s"><b>Free options already on your device:</b> voice typing in Windows (<kbd>Win</kbd> + <kbd>H</kbd>), Dictation on a Mac, Voice typing in <img class="logo" src="assets/logos/google-docs.svg" alt="">Google Docs, and the microphone key on your phone keyboard.</div>
+    
+  </section>
+
+  
+  <section class="slide" data-title="Try it: speak a short update">
+    <div class="slide-head">
+      <div><p class="kicker">Optional practice · on your own device</p><h2 class="h2">Speak a three-sentence update</h2></div>
+      <button class="timer" data-min="3">3:00</button>
+    </div>
+    <div class="try">
+      <div class="try-head"><span class="try-label">Try it now</span><span class="tiny">No install needed</span></div>
+      <div class="grid g2">
+        <ol class="steps sm">
+          <li><b>Open any dictation:</b> the web demo at wisprflow.ai/demo, or the microphone key on your phone keyboard.</li>
+          <li><b>Say a made-up update</b> to your section chief in three sentences: what is done, what is pending, and when you will finish.</li>
+          <li><b>Read the result.</b> Count what you had to fix.</li>
+        </ol>
+        <div>
+          <div class="callout"><b>Use made-up details only.</b> No real names, no office records.</div>
+          <div class="callout tip mt-s"><b>Share in the chat:</b> how many fixes did you need? Was it faster than typing?</div>
+        </div>
+      </div>
+    </div>
+    
+  </section>
+
+  
+  <section class="slide act" data-act="Portal activity" data-title="Quick check">
+    <div class="slide-head">
+      <div><p class="kicker">Quick check · click an answer</p><h2 class="h2">You dictated a reply to a citizen and the text is now in the email box. What do you do before you send it?</h2></div>
+    </div>
+    <div class="qc g2">
+      <div class="opt"><span class="l">A</span><div>Send it right away. The AI already cleaned it.</div></div>
+      <div class="opt"><span class="l">B</span><div>Read it, fix any wrong names, numbers and dates, then send.</div></div>
+      <div class="opt"><span class="l">C</span><div>Dictate the whole reply a second time to be sure.</div></div>
+      <div class="opt"><span class="l">D</span><div>Add the citizen's ID number by voice so the reply is complete.</div></div>
+    </div>
+    
+  </section>
+
+  
+  <section class="slide statement" data-title="Recap">
+    <p class="kicker">Recap · Bonus topic 5.1</p>
+    <h2 class="h2">Speak the draft. Read it before it leaves.</h2>
+    <div class="recap mt-l">
+      <div class="card dark"><h4>Set up</h4><p>Install, sign in, choose your data setting, allow the microphone, practise.</p></div>
+      <div class="card dark"><h4>Use</h4><p>Hold, speak, release, read. Add your names to the Dictionary.</p></div>
+      <div class="card dark"><h4>Protect</h4><p>Nothing personal or confidential by voice. Ask ICT before installing at work.</p></div>
+    </div>
+    
+  </section>
+
+</div>
+<script src="assets/runtime.js?v=31e08e36"></script>
+<script src="assets/dpe.js?v=77026d04"></script>
+</body>
+</html>

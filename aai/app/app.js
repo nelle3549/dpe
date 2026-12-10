@@ -12,6 +12,7 @@
   var C = window.DPE_CONFIG, CAT = window.CATALOG;
   // a module that runs across both days: { m3: { at: '3.5', hours: ['3 hours', '3 hours'] } }. None since 4 Nov 2026: Day 2 is Modules 3 and 4
   var DAY_SPLIT = {};
+  var CORE = CAT.filter(function (m) { return !m.bonus; });   // bonus modules are optional: not in the hours, the progress or the grade
   var NS = C.ns || '';   // prefix for rows keyed by topic id alone (slide_progress, fac_timing), so two courses can share one database
   var sb = supabase.createClient(C.supabaseUrl, C.supabaseAnonKey, { auth: { persistSession: true, detectSessionInUrl: true } });
   var $app = document.getElementById('app'), $modal = document.getElementById('modal-root');
@@ -599,8 +600,8 @@
   }
   // home hero: the course, as on the course index page, then a strip for you: the greeting, your progress and your next lesson
   function homeHero() {
-    var p = S.profile, adm = isAdmin(), vw = isViewer(), all = [].concat.apply([], CAT.map(function (m) { return m.topics; }));
-    var hrs = CAT.reduce(function (n, m) { return n + parseFloat(m.hours); }, 0);
+    var p = S.profile, adm = isAdmin(), vw = isViewer(), all = [].concat.apply([], CORE.map(function (m) { return m.topics; }));
+    var hrs = CORE.reduce(function (n, m) { return n + parseFloat(m.hours); }, 0);
     var days = CAT.map(function (m) { return m.day; }).filter(function (d, i, a) { return a.indexOf(d) === i; }).length;
     var quizzes = all.reduce(function (n, t) { return n + t.activities.filter(function (a) { return a.kind === 'quiz'; }).length; }, 0);
     var sub, n, lbl, go = '';
@@ -629,7 +630,7 @@
       '<h1>Applied AI for <span>Automation &amp; Decision Support</span></h1>' +
       '<p class="lede">Put AI to work on routine office tasks and on the numbers behind your decisions: how generative AI works, prompts that get usable results, simple automation, analysis you can trust, and responsible, ethical use.</p>' +
       '<p class="rp">Resource Person: <b>Engr. Ronelle Pabellan</b> · Live on Zoom · Friday, 11 December 2026, 8:00 AM to 12:00 NN</p>' +
-      '<div class="stats"><div><b>' + hrs + ' hours</b><span>one morning</span></div><div><b>' + CAT.length + '</b><span>modules</span></div>' +
+      '<div class="stats"><div><b>' + hrs + ' hours</b><span>one morning</span></div><div><b>' + CORE.length + '</b><span>modules</span></div>' +
         '<div><b>' + all.length + '</b><span>topic decks</span></div><div><b>' + quizzes + '</b><span>course quiz</span></div></div>' +
       '<div class="me"><div class="mt"><h2>Hi, <span>' + esc(p.first_name) + '</span></h2><p>' + sub + '</p></div>' + go +
         '<div class="mbar" role="progressbar" aria-valuemin="0" aria-valuemax="' + all.length + '" aria-valuenow="' + n + '" aria-label="' + esc(lbl) + '"><i style="width:' + Math.round(n / all.length * 100) + '%"></i></div>' +
@@ -819,7 +820,8 @@
     document.getElementById('prev').onclick = function () { send('ArrowLeft'); };
     $nx.onclick = function () { if ($nx.dataset.end && !$nx.dataset.more) location.hash = back || '#/'; else send('ArrowRight'); };
     // last slide: a third button to the next lesson (where you left off in it), or "opens later" while the class hasn't reached it
-    var all = [].concat.apply([], CAT.map(function (m) { return m.topics; })), nt = all[all.map(function (t) { return t.id; }).indexOf(tid) + 1];
+    var all = [].concat.apply([], CAT.map(function (m) { return m.topics; })), ix = all.map(function (t) { return t.id; }).indexOf(tid), nt = TOPIC[tid].m.bonus ? null : all[ix + 1];
+    if (nt && TOPIC[nt.id].m.bonus) nt = null;   // the course ends at its last graded topic; the bonus module is opened from home
     var $nl = document.getElementById('nextl');
     if (nt && !back) {
       var ok = isAdmin() || topicOpen(nt.id), ls = isAdmin() ? null : lessonState(nt);
@@ -1192,7 +1194,7 @@
   function answering(aid) { return !!(ACT[aid] && S.acts[aid] && S.acts[aid].status === 'live'); }
   // the Next button's label on a deck's last slide
   function endLabel(b) { return b.dataset.back ? 'Activity ›' : b.dataset.nt ? 'Next topic ›' : 'Home ›'; }
-  function nextTopic(tid) { var all = []; CAT.forEach(function (m) { all = all.concat(m.topics); }); var i = all.findIndex(function (t) { return t.id === tid; }); return all[i + 1] || null; }
+  function nextTopic(tid) { var all = []; CORE.forEach(function (m) { all = all.concat(m.topics); }); var i = all.findIndex(function (t) { return t.id === tid; }); return i < 0 ? null : all[i + 1] || null; }
   async function markTopic(tid, status) {   // 'live' (only one at a time; opens the topic to the class) or 'ended' (completed)
     var cid = S.profile.cohort_id, cur = liveTopic();
     if (status === 'live') {
@@ -1479,7 +1481,7 @@
     var adm = isAdmin();
     var r = await sb.rpc('people_report');
     if (r.error) { toast(errMsg(r.error)); return vHome(); }
-    var d = r.data, ps = d.people, at = d.attempts, all = [].concat.apply([], CAT.map(function (m) { return m.topics; }));
+    var d = r.data, ps = d.people, at = d.attempts, all = [].concat.apply([], CORE.map(function (m) { return m.topics; }));
     var acts = [].concat.apply([], all.map(function (t) { return t.activities; })).filter(function (a) { return a.kind !== 'lab'; });
     var cname = d.cohorts.map(function (c) { return c.name; }).join(', ');
     var ended = {}, given = {};   // per class: activities the facilitator closed; quizzes that have been opened

@@ -3,61 +3,175 @@
   "date": "2026-12-10",
   "modules": [
     {
-      "id": "m1", "n": "Module 1", "hours": "1 hour", "day": "Friday, 11 December",
+      "id": "m1",
+      "n": "Module 1",
+      "hours": "1 hour",
+      "day": "Friday, 11 December",
       "title": "AI at Work: the Fundamentals",
       "desc": "What generative AI really does, where it goes wrong, and how to write prompts that give you something you can use.",
       "topics": [
-        {"id": "1.1", "title": "How Generative AI Works", "dur": "20 min",
-         "desc": "Generative AI in plain words: what it is good at, where it fails, and how it differs from ordinary automation.",
-         "parts": ["It predicts words, it does not look up facts", "Strengths, limits and hallucinations", "Copilot, not pilot"]},
-        {"id": "1.2", "title": "Prompting That Works", "dur": "25 min",
-         "desc": "Turn a vague request into a clear prompt with Role, Task, Context and Format, then check the result.",
-         "parts": ["The Role, Task, Context, Format formula", "Weak prompt vs strong prompt", "Hands-on: fix a weak prompt"]}
+        {
+          "id": "1.1",
+          "title": "How Generative AI Works",
+          "dur": "20 min",
+          "desc": "Generative AI in plain words: what it is good at, where it fails, and how it differs from ordinary automation.",
+          "parts": [
+            "It predicts words, it does not look up facts",
+            "Strengths, limits and hallucinations",
+            "Copilot, not pilot"
+          ]
+        },
+        {
+          "id": "1.2",
+          "title": "Prompting That Works",
+          "dur": "25 min",
+          "desc": "Turn a vague request into a clear prompt with Role, Task, Context and Format, then check the result.",
+          "parts": [
+            "The Role, Task, Context, Format formula",
+            "Weak prompt vs strong prompt",
+            "Hands-on: fix a weak prompt"
+          ]
+        }
       ]
     },
     {
-      "id": "m2", "n": "Module 2", "hours": "1 hour", "day": "Friday, 11 December",
+      "id": "m2",
+      "n": "Module 2",
+      "hours": "1 hour",
+      "day": "Friday, 11 December",
       "title": "AI-Powered Automation",
       "desc": "Find the routine tasks worth automating, let AI draft your everyday paperwork, and see how no-code workflows chain the steps together.",
       "topics": [
-        {"id": "2.1", "title": "Finding Tasks to Automate", "dur": "20 min",
-         "desc": "Audit your week, spot the repeated and low-risk tasks, and decide what must stay human.",
-         "parts": ["The task audit", "The automation ladder", "Hands-on: sort the tasks"]},
-        {"id": "2.2", "title": "Automating Documents and Messages", "dur": "25 min",
-         "desc": "Memos, replies, summaries, minutes and translations: let AI write the first draft and keep your prompts as templates.",
-         "parts": ["Drafts, summaries and translations", "Reusable prompt templates", "Hands-on: minutes from messy notes"]},
-        {"id": "2.3", "title": "No-Code Workflows", "dur": "20 min",
-         "desc": "Trigger, steps, human approval, action: how a simple workflow runs a routine request from form to reply.",
-         "parts": ["From form to approved reply", "The tools, in general terms", "Rules for a safe workflow"]}
+        {
+          "id": "2.1",
+          "title": "Finding Tasks to Automate",
+          "dur": "20 min",
+          "desc": "Audit your week, spot the repeated and low-risk tasks, and decide what must stay human.",
+          "parts": [
+            "The task audit",
+            "The automation ladder",
+            "Hands-on: sort the tasks"
+          ]
+        },
+        {
+          "id": "2.2",
+          "title": "Automating Documents and Messages",
+          "dur": "25 min",
+          "desc": "Memos, replies, summaries, minutes and translations: let AI write the first draft and keep your prompts as templates.",
+          "parts": [
+            "Drafts, summaries and translations",
+            "Reusable prompt templates",
+            "Hands-on: minutes from messy notes"
+          ]
+        },
+        {
+          "id": "2.3",
+          "title": "No-Code Workflows",
+          "dur": "20 min",
+          "desc": "Trigger, steps, human approval, action: how a simple workflow runs a routine request from form to reply.",
+          "parts": [
+            "From form to approved reply",
+            "The tools, in general terms",
+            "Rules for a safe workflow"
+          ]
+        }
       ]
     },
     {
-      "id": "m3", "n": "Module 3", "hours": "1 hour", "day": "Friday, 11 December",
+      "id": "m3",
+      "n": "Module 3",
+      "hours": "1 hour",
+      "day": "Friday, 11 December",
       "title": "AI for Decision Support",
       "desc": "Use AI to read your numbers and documents, check what it tells you, and turn the insight into a brief your head of office can decide on.",
       "topics": [
-        {"id": "3.1", "title": "From Data to Insight", "dur": "25 min",
-         "desc": "Ask AI to summarise a table, suggest formulas and spot trends, then run three checks before you believe it.",
-         "parts": ["AI as your analyst's helper", "The three checks", "Hands-on: check the AI summary"]},
-        {"id": "3.2", "title": "Answers Grounded in Your Documents", "dur": "15 min",
-         "desc": "Get answers that come only from the documents you provide, with citations you can click and check.",
-         "parts": ["Why grounded answers matter", "Add sources, ask, check the citation", "Good uses and limits"]},
-        {"id": "3.3", "title": "From Insight to Decision Brief", "dur": "20 min",
-         "desc": "AI lists the options, pros, cons and risks. You weigh them, recommend, and the responsible officer decides.",
-         "parts": ["Decision support, not decision making", "The one-page decision brief", "Hands-on: build the brief"]}
+        {
+          "id": "3.1",
+          "title": "From Data to Insight",
+          "dur": "25 min",
+          "desc": "Ask AI to summarise a table, suggest formulas and spot trends, then run three checks before you believe it.",
+          "parts": [
+            "AI as your analyst's helper",
+            "The three checks",
+            "Hands-on: check the AI summary"
+          ]
+        },
+        {
+          "id": "3.2",
+          "title": "Answers Grounded in Your Documents",
+          "dur": "15 min",
+          "desc": "Get answers that come only from the documents you provide, with citations you can click and check.",
+          "parts": [
+            "Why grounded answers matter",
+            "Add sources, ask, check the citation",
+            "Good uses and limits"
+          ]
+        },
+        {
+          "id": "3.3",
+          "title": "From Insight to Decision Brief",
+          "dur": "20 min",
+          "desc": "AI lists the options, pros, cons and risks. You weigh them, recommend, and the responsible officer decides.",
+          "parts": [
+            "Decision support, not decision making",
+            "The one-page decision brief",
+            "Hands-on: build the brief"
+          ]
+        }
       ]
     },
     {
-      "id": "m4", "n": "Module 4", "hours": "1 hour", "day": "Friday, 11 December",
+      "id": "m4",
+      "n": "Module 4",
+      "hours": "1 hour",
+      "day": "Friday, 11 December",
       "title": "Responsible and Ethical AI",
       "desc": "Protect personal and confidential data, check what AI produces, and stay responsible for every output you sign.",
       "topics": [
-        {"id": "4.1", "title": "Privacy and Confidentiality", "dur": "15 min",
-         "desc": "What never goes into a public AI tool, and the habits that keep personal data and office records safe.",
-         "parts": ["The Data Privacy Act in two lines", "Remove names before you paste", "Hands-on: safe to paste?"]},
-        {"id": "4.2", "title": "Accuracy, Bias and Accountability", "dur": "30 min",
-         "desc": "Check every fact, watch for bias, say when AI helped, and remember who signs. Ends with the 10-item Course Quiz.",
-         "parts": ["Check, check for bias, say when AI helped", "Your AI use checklist", "The 10-item Course Quiz"]}
+        {
+          "id": "4.1",
+          "title": "Privacy and Confidentiality",
+          "dur": "15 min",
+          "desc": "What never goes into a public AI tool, and the habits that keep personal data and office records safe.",
+          "parts": [
+            "The Data Privacy Act in two lines",
+            "Remove names before you paste",
+            "Hands-on: safe to paste?"
+          ]
+        },
+        {
+          "id": "4.2",
+          "title": "Accuracy, Bias and Accountability",
+          "dur": "30 min",
+          "desc": "Check every fact, watch for bias, say when AI helped, and remember who signs. Ends with the 10-item Course Quiz.",
+          "parts": [
+            "Check, check for bias, say when AI helped",
+            "Your AI use checklist",
+            "The 10-item Course Quiz"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m5",
+      "n": "Bonus",
+      "bonus": true,
+      "hours": "15 minutes",
+      "day": "Friday, 11 December",
+      "title": "Work by Voice",
+      "desc": "An optional extra: speak your emails, drafts and prompts, and let an AI dictation tool turn them into clean text. Not part of the Course Quiz.",
+      "topics": [
+        {
+          "id": "5.1",
+          "title": "Wispr Flow, Write by Voice",
+          "dur": "15 min",
+          "desc": "What Wispr Flow is, how to set it up, the features worth knowing, where it helps at work, and how to use it safely.",
+          "parts": [
+            "Set up and first dictation",
+            "Features and use cases",
+            "Limits, cost and privacy"
+          ]
+        }
       ]
     }
   ]

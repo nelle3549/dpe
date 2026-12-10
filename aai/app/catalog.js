@@ -7,6 +7,7 @@ window.CATALOG = [
   "day": "Friday, 11 December",
   "title": "AI at Work: the Fundamentals",
   "desc": "What generative AI really does, where it goes wrong, and how to write prompts that give you something you can use.",
+  "bonus": false,
   "topics": [
    {
     "id": "1.1",
@@ -33,7 +34,7 @@ window.CATALOG = [
      }
     ],
     "files": [],
-    "v": "d759c4cb"
+    "v": "7acbcbce"
    },
    {
     "id": "1.2",
@@ -69,7 +70,7 @@ window.CATALOG = [
      }
     ],
     "files": [],
-    "v": "f18a312f"
+    "v": "5b200b73"
    }
   ]
  },
@@ -80,6 +81,7 @@ window.CATALOG = [
   "day": "Friday, 11 December",
   "title": "AI-Powered Automation",
   "desc": "Find the routine tasks worth automating, let AI draft your everyday paperwork, and see how no-code workflows chain the steps together.",
+  "bonus": false,
   "topics": [
    {
     "id": "2.1",
@@ -115,7 +117,7 @@ window.CATALOG = [
      }
     ],
     "files": [],
-    "v": "ce2267d6"
+    "v": "8cb7592d"
    },
    {
     "id": "2.2",
@@ -151,7 +153,7 @@ window.CATALOG = [
      }
     ],
     "files": [],
-    "v": "3db9cf30"
+    "v": "e835e62f"
    },
    {
     "id": "2.3",
@@ -178,7 +180,7 @@ window.CATALOG = [
      }
     ],
     "files": [],
-    "v": "a74412d9"
+    "v": "cfebc024"
    }
   ]
  },
@@ -189,6 +191,7 @@ window.CATALOG = [
   "day": "Friday, 11 December",
   "title": "AI for Decision Support",
   "desc": "Use AI to read your numbers and documents, check what it tells you, and turn the insight into a brief your head of office can decide on.",
+  "bonus": false,
   "topics": [
    {
     "id": "3.1",
@@ -224,7 +227,7 @@ window.CATALOG = [
      }
     ],
     "files": [],
-    "v": "bb8b9157"
+    "v": "6df15f83"
    },
    {
     "id": "3.2",
@@ -251,7 +254,7 @@ window.CATALOG = [
      }
     ],
     "files": [],
-    "v": "2bce4682"
+    "v": "1c1498e3"
    },
    {
     "id": "3.3",
@@ -287,7 +290,7 @@ window.CATALOG = [
      }
     ],
     "files": [],
-    "v": "7be29166"
+    "v": "e998433e"
    }
   ]
  },
@@ -298,6 +301,7 @@ window.CATALOG = [
   "day": "Friday, 11 December",
   "title": "Responsible and Ethical AI",
   "desc": "Protect personal and confidential data, check what AI produces, and stay responsible for every output you sign.",
+  "bonus": false,
   "topics": [
    {
     "id": "4.1",
@@ -333,7 +337,7 @@ window.CATALOG = [
      }
     ],
     "files": [],
-    "v": "15145cf3"
+    "v": "6658985b"
    },
    {
     "id": "4.2",
@@ -369,7 +373,45 @@ window.CATALOG = [
      }
     ],
     "files": [],
-    "v": "6af10680"
+    "v": "f5305587"
+   }
+  ]
+ },
+ {
+  "id": "m5",
+  "n": "Bonus",
+  "hours": "15 minutes",
+  "day": "Friday, 11 December",
+  "title": "Work by Voice",
+  "desc": "An optional extra: speak your emails, drafts and prompts, and let an AI dictation tool turn them into clean text. Not part of the Course Quiz.",
+  "bonus": true,
+  "topics": [
+   {
+    "id": "5.1",
+    "title": "Wispr Flow, Write by Voice",
+    "dur": "15 min",
+    "desc": "What Wispr Flow is, how to set it up, the features worth knowing, where it helps at work, and how to use it safely.",
+    "parts": [
+     "Set up and first dictation",
+     "Features and use cases",
+     "Limits, cost and privacy"
+    ],
+    "deck": "Deck - 5.1 Wispr Flow, Write by Voice - 2026-12-10.html",
+    "video": null,
+    "slides": 14,
+    "activities": [
+     {
+      "id": "aai5.1-qc",
+      "kind": "check",
+      "title": "Quick check: before you send a dictated reply",
+      "slide": "Quick check",
+      "minutes": 1,
+      "slideNo": 13,
+      "files": []
+     }
+    ],
+    "files": [],
+    "v": "76e1f819"
    }
   ]
  }

@@ -1,0 +1,27 @@
+{
+  "topic": "5.1",
+  "title": "Wispr Flow, Write by Voice",
+  "activities": [
+    {
+      "id": "aai5.1-qc",
+      "slide": "Quick check",
+      "kind": "check",
+      "title": "Quick check: before you send a dictated reply",
+      "minutes": 1,
+      "intro": "Pick one answer.",
+      "blocks": [
+        {
+          "type": "mcq",
+          "id": "q",
+          "prompt": "You dictated a reply to a citizen and the text is now in the email box. What do you do before you send it?",
+          "options": [
+            "Send it right away. The AI already cleaned it.",
+            "Read it, fix any wrong names, numbers and dates, then send.",
+            "Dictate the whole reply a second time to be sure.",
+            "Add the citizen's ID number by voice so the reply is complete."
+          ]
+        }
+      ]
+    }
+  ]
+}

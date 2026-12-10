@@ -2,7 +2,7 @@
 :root{
   --navy:#0B2545;--navy-2:#13315C;--gold:#F4B400;--bg:#F4F7FB;--surface:#fff;
   --text-1:#0B2545;--text-2:#3E4C63;--text-3:#5B677C;--border:rgba(11,37,69,.12);
-  --m1:#1366D6;--m2:#2B579A;--m3:#16794A;--m4:#C2482B;--good:#147A50;--bad:#C62828;--warn:#9A5B00;
+  --m1:#1366D6;--m2:#2B579A;--m3:#16794A;--m4:#C2482B;--m5:#0E7C86;--good:#147A50;--bad:#C62828;--warn:#9A5B00;
   --good-bg:#E3F5EC;--bad-bg:#FDECEC;--info-bg:#EAF2FD;--info-line:#BBD3F6;--warn-bg:#FFF8E1;--warn-line:#F4D27A;
   --shadow:0 2px 8px rgba(11,37,69,.06),0 12px 28px rgba(11,37,69,.06);
   --r:16px;

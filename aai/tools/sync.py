@@ -148,7 +148,7 @@ def slide_no(slides, a):
 course = json.load(open(f'{SRC}/Decks/course.json', encoding='utf-8'))
 mods = []
 for m in course['modules']:
-    mod = dict(id=m['id'], n=m['n'], hours=m['hours'], day=m['day'], title=m['title'], desc=m['desc'], topics=[])
+    mod = dict(id=m['id'], n=m['n'], hours=m['hours'], day=m['day'], title=m['title'], desc=m['desc'], bonus=bool(m.get('bonus')), topics=[])
     for t in m['topics']:
         tid, title = t['id'], t['title']
         deck = f'Deck - {tid} {title} - {course["date"]}.html'
