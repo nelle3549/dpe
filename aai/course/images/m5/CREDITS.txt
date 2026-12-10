@@ -1,3 +1,5 @@
 Product screenshots in this folder (wispr-*.jpg) come from the official Wispr Flow media kit
 (https://wisprflow.ai/media-kit, 'Product UI - Wispr.zip'), downloaded 10 December 2026 and resized.
 They show Wispr's own sample content. Used to illustrate the product in the training deck 5.1.
+wispr-poster-dictation.jpg: press image 'Dictation without the mistakes' from the same media kit ('Collateral - Wispr.zip').
+wispr-banner-tall.jpg, wispr-banner-wide.jpg: the official Wispr Flow logo (Logo Kit, same media kit) placed on the brand's dark background. Made 10 Dec 2026 because no official logo-only banner was found.
