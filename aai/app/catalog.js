@@ -83,7 +83,7 @@ window.CATALOG = [
     "id": "2.1",
     "title": "Finding Tasks to Automate",
     "dur": "20 min",
-    "desc": "Audit your week, spot the repetitive and low-risk tasks, and decide what must stay human.",
+    "desc": "Audit your week, spot the repeated and low-risk tasks, and decide what must stay human.",
     "parts": [
      "The task audit",
      "The automation ladder",
@@ -105,7 +105,7 @@ window.CATALOG = [
      {
       "id": "aai2.1-qc",
       "kind": "check",
-      "title": "Quick check: which rung of the ladder?",
+      "title": "Quick check: which level of the ladder?",
       "slide": "Quick check",
       "minutes": 1,
       "slideNo": 11,
@@ -224,7 +224,7 @@ window.CATALOG = [
     "id": "3.2",
     "title": "Answers Grounded in Your Documents",
     "dur": "15 min",
-    "desc": "Get answers that come only from the documents you provide, with citations you can click and verify.",
+    "desc": "Get answers that come only from the documents you provide, with citations you can click and check.",
     "parts": [
      "Why grounded answers matter",
      "Add sources, ask, check the citation",
@@ -250,7 +250,7 @@ window.CATALOG = [
     "id": "3.3",
     "title": "From Insight to Decision Brief",
     "dur": "20 min",
-    "desc": "AI lists the options, pros, cons and risks. You weigh them, recommend, and the accountable officer decides.",
+    "desc": "AI lists the options, pros, cons and risks. You weigh them, recommend, and the responsible officer decides.",
     "parts": [
      "Decision support, not decision making",
      "The one-page decision brief",
@@ -289,7 +289,7 @@ window.CATALOG = [
   "hours": "1 hour",
   "day": "Friday, 11 December",
   "title": "Responsible and Ethical AI",
-  "desc": "Protect personal and confidential data, verify what AI produces, and stay accountable for every output you sign.",
+  "desc": "Protect personal and confidential data, check what AI produces, and stay responsible for every output you sign.",
   "topics": [
    {
     "id": "4.1",
@@ -298,7 +298,7 @@ window.CATALOG = [
     "desc": "What never goes into a public AI tool, and the habits that keep personal data and office records safe.",
     "parts": [
      "The Data Privacy Act in two lines",
-     "Anonymise before you paste",
+     "Remove names before you paste",
      "Hands-on: safe to paste?"
     ],
     "deck": "Deck - 4.1 Privacy and Confidentiality - 2026-12-10.html",
@@ -330,9 +330,9 @@ window.CATALOG = [
     "id": "4.2",
     "title": "Accuracy, Bias and Accountability",
     "dur": "30 min",
-    "desc": "Verify every fact, watch for bias, say when AI helped, and remember who signs. Ends with the 10-item Course Quiz.",
+    "desc": "Check every fact, watch for bias, say when AI helped, and remember who signs. Ends with the 10-item Course Quiz.",
     "parts": [
-     "Verify, check for bias, disclose",
+     "Check, check for bias, say when AI helped",
      "Your AI use checklist",
      "The 10-item Course Quiz"
     ],

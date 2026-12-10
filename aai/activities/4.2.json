@@ -95,7 +95,7 @@
             "Trust it; a citation means it is correct",
             "Ask the same question again and compare",
             "Reword the answer so it sounds like you",
-            "Click the citation and verify the quote in the source"
+            "Click the citation and check the quote in the source"
           ]
         },
         {
@@ -105,7 +105,7 @@
           "options": [
             "Complaints took an average of 6.5 days in October; the standard is 3 working days",
             "The complaints team is clearly too slow",
-            "A triage step is surely the best fix",
+            "A sorting step is surely the best fix",
             "People who complain are hard to please"
           ]
         },

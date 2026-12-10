@@ -21,7 +21,7 @@
       "desc": "Find the routine tasks worth automating, let AI draft your everyday paperwork, and see how no-code workflows chain the steps together.",
       "topics": [
         {"id": "2.1", "title": "Finding Tasks to Automate", "dur": "20 min",
-         "desc": "Audit your week, spot the repetitive and low-risk tasks, and decide what must stay human.",
+         "desc": "Audit your week, spot the repeated and low-risk tasks, and decide what must stay human.",
          "parts": ["The task audit", "The automation ladder", "Hands-on: sort the tasks"]},
         {"id": "2.2", "title": "Automating Documents and Messages", "dur": "25 min",
          "desc": "Memos, replies, summaries, minutes and translations: let AI write the first draft and keep your prompts as templates.",
@@ -40,24 +40,24 @@
          "desc": "Ask AI to summarise a table, suggest formulas and spot trends, then run three checks before you believe it.",
          "parts": ["AI as your analyst's helper", "The three checks", "Hands-on: check the AI summary"]},
         {"id": "3.2", "title": "Answers Grounded in Your Documents", "dur": "15 min",
-         "desc": "Get answers that come only from the documents you provide, with citations you can click and verify.",
+         "desc": "Get answers that come only from the documents you provide, with citations you can click and check.",
          "parts": ["Why grounded answers matter", "Add sources, ask, check the citation", "Good uses and limits"]},
         {"id": "3.3", "title": "From Insight to Decision Brief", "dur": "20 min",
-         "desc": "AI lists the options, pros, cons and risks. You weigh them, recommend, and the accountable officer decides.",
+         "desc": "AI lists the options, pros, cons and risks. You weigh them, recommend, and the responsible officer decides.",
          "parts": ["Decision support, not decision making", "The one-page decision brief", "Hands-on: build the brief"]}
       ]
     },
     {
       "id": "m4", "n": "Module 4", "hours": "1 hour", "day": "Friday, 11 December",
       "title": "Responsible and Ethical AI",
-      "desc": "Protect personal and confidential data, verify what AI produces, and stay accountable for every output you sign.",
+      "desc": "Protect personal and confidential data, check what AI produces, and stay responsible for every output you sign.",
       "topics": [
         {"id": "4.1", "title": "Privacy and Confidentiality", "dur": "15 min",
          "desc": "What never goes into a public AI tool, and the habits that keep personal data and office records safe.",
-         "parts": ["The Data Privacy Act in two lines", "Anonymise before you paste", "Hands-on: safe to paste?"]},
+         "parts": ["The Data Privacy Act in two lines", "Remove names before you paste", "Hands-on: safe to paste?"]},
         {"id": "4.2", "title": "Accuracy, Bias and Accountability", "dur": "30 min",
-         "desc": "Verify every fact, watch for bias, say when AI helped, and remember who signs. Ends with the 10-item Course Quiz.",
-         "parts": ["Verify, check for bias, disclose", "Your AI use checklist", "The 10-item Course Quiz"]}
+         "desc": "Check every fact, watch for bias, say when AI helped, and remember who signs. Ends with the 10-item Course Quiz.",
+         "parts": ["Check, check for bias, say when AI helped", "Your AI use checklist", "The 10-item Course Quiz"]}
       ]
     }
   ]

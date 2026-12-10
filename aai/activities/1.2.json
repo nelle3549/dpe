@@ -8,7 +8,7 @@
       "kind": "task",
       "title": "Label the parts, then fix a weak prompt",
       "minutes": 5,
-      "intro": "Part 1: a sample prompt has four sentences. Say which part of the formula each one is: Role, Task, Context or Format. Part 2: rewrite a weak prompt. All details are fictional.",
+      "intro": "Part 1: a sample prompt has four sentences. Say which part of the formula each one is: Role, Task, Context or Format. Part 2: rewrite a weak prompt. All details are made-up.",
       "blocks": [
         {
           "type": "mcq",

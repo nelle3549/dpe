@@ -48,19 +48,19 @@
       "id": "aai2.1-qc",
       "slide": "Quick check",
       "kind": "check",
-      "title": "Quick check: which rung of the ladder?",
+      "title": "Quick check: which level of the ladder?",
       "minutes": 1,
       "intro": "Pick one answer.",
       "blocks": [
         {
           "type": "mcq",
           "id": "q",
-          "prompt": "A new request form comes in, AI drafts a reply, and Ana must click approve before it is sent. Which rung of the ladder is this?",
+          "prompt": "A new request form comes in, AI drafts a reply, and Ana must click approve before it is sent. Which level of the ladder is this?",
           "options": [
-            "Rung 1: Template",
-            "Rung 2: Assistant",
-            "Rung 3: Workflow",
-            "Rung 4: Agent"
+            "Level 1: Template",
+            "Level 2: Assistant",
+            "Level 3: Workflow",
+            "Level 4: Agent"
           ]
         }
       ]
